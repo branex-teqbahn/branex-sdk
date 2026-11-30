@@ -53,6 +53,8 @@ class TestPlay(unittest.TestCase):
         self.assertIn("if (KEY && !isKey(KEY)) return", page)
         self.assertIn("Prices and your other numbers are not memories", page)
         self.assertIn("history.replaceState", page)            # a key handed over by branex ui leaves the address at once
+        self.assertIn("offerSender(l.from)", page)              # customer:sam joins Send as once sam has written in
+        self.assertIn("familyHint(", page)                      # a bare sam, refused, is told to try customer:sam
 
     def test_without_a_story_the_page_has_none(self):
         _, spec = lib("help-desk")

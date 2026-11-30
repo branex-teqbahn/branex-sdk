@@ -126,6 +126,16 @@ document.title = (SPEC.name || SPEC.brane) + " · BraneX";
 const SUGGEST = [...new Set([...SPEC.senders.flatMap(s => s.endsWith(":*") ? [s.slice(0, -1) + "ana", s.slice(0, -1) + "ben"] : [s]), "stranger"])];
 const FIRST = SUGGEST[0];
 SUGGEST.forEach(s => $("senders").insertAdjacentHTML("beforeend", `<option value="${esc(s)}">`));
+// everyone the journal shows coming through the membrane joins the list: customer:sam, once sam has written in
+const FAMILIES = SPEC.senders.filter(s => s.endsWith(":*")).map(s => s.slice(0, -1));
+const offered = new Set(SUGGEST);
+// a bare name the membrane refused, where a family would let it in: sam, when customer:* may send
+const familyHint = who => who && !who.includes(":") && FAMILIES.length && !SPEC.senders.includes(who)
+  ? `<div class="hint">A ${esc(FAMILIES[0].slice(0, -1))} writes in as <b>${esc(FAMILIES[0])}</b> and a name. Try <b>${esc(FAMILIES[0] + who)}</b> in Send as.</div>` : "";
+const offerSender = who => {
+  if (!who || offered.has(who) || !(FAMILIES.some(f => who.startsWith(f) && who.length > f.length) || SPEC.senders.includes(who))) return;
+  offered.add(who); $("senders").insertAdjacentHTML("beforeend", `<option value="${esc(who)}">`);
+};
 $("sender").value = FIRST;
 // a datalist only offers what matches the text: clear it on focus so every sender shows
 $("sender").onfocus = e => { if (!e.target.disabled) { e.target.dataset.was = e.target.value; e.target.value = ""; } };
@@ -238,7 +248,7 @@ $("send").onclick = async () => {
     const r = await asSender({ type: "message", kind: $("kind").value, fields });
     const counted = (SPEC.counters || {})[$("kind").value];
     if (counted && r.decision === "accepted") { seen($("kind").value, counted, fields[counted]); refreshCounter(); }
-    $("sendout").innerHTML = r.decision === "accepted" ? `#${r.seq} accepted, to <b>${esc(r.to)}</b>` : `<span style="color:var(--refused)">${esc(reason(r))}</span>`;
+    $("sendout").innerHTML = r.decision === "accepted" ? `#${r.seq} accepted, to <b>${esc(r.to)}</b>` : `<span style="color:var(--refused)">${esc(reason(r))}</span>` + familyHint($("sender").value.trim());
   } catch (e) { $("sendout").textContent = "BraneX could not be reached at " + HOST; }
 };
 
@@ -249,7 +259,8 @@ $("recall").onclick = async () => {
   try {
     const r = await asSender({ type: "recall", graph: $("graph").value, question: $("question").value, k: 5 });
     if (r.decision === "refused" || r.ok === false) { $("recallout").innerHTML = `<span style="color:var(--refused)">${esc(reason(r))}</span>`; return; }
-    $("recallout").innerHTML = `<table>${(r.memories || []).map(m => `<tr><td class="mono">${m.score.toFixed(3)}</td><td>${esc(m.memory.sender)}</td><td>${esc(m.memory.kind)}</td><td>${esc(fieldsText(m.memory.fields))}</td></tr>`).join("")}</table>`;
+    const ms = r.memories || [];
+    $("recallout").innerHTML = (ms.length ? `<div class="hint">The ${ms.length} memories closest in meaning to your question, closest first. To find one sender, ask about them by name.</div>` : `<div class="hint">Nothing remembered here yet. A message is remembered only once the membrane and the gates accept it.</div>`) + `<table>${ms.map(m => `<tr><td class="mono">${m.score.toFixed(3)}</td><td>${esc(m.memory.sender)}</td><td>${esc(m.memory.kind)}</td><td>${esc(fieldsText(m.memory.fields))}</td></tr>`).join("")}</table>`;
   } catch (e) { $("recallout").textContent = "BraneX could not be reached at " + HOST; }
 };
 
@@ -377,6 +388,7 @@ async function poll() {
       const counted = (SPEC.counters || {})[l.kind];
       if (counted && l.fields) seen(l.kind, counted, l.fields[counted]);
       const fields = fieldsText(l.fields);
+      offerSender(l.from);
       $("journal").insertAdjacentHTML("afterbegin", `<tr class="${esc(l.decision)}"><td class="mono">${l.seq}</td><td>${esc(l.from)}</td><td>${esc(l.to || "")}</td><td>${esc(l.kind)}</td><td><span class="tag">${esc(l.decision)}</span></td><td>${l.decision === "accepted" ? esc(fields) : (fields ? `<span class="mono">${esc(fields)}</span> · ` : "") + esc(l.reason)}</td></tr>`);
       if (first) continue;
       const from = cy.$id("a:" + l.from).length ? cy.$id("a:" + l.from) : senderNode(l.from);
