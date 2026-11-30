@@ -253,7 +253,7 @@ def cmd_guide(path: str, samples: str, live: bool, out: str) -> int:
     return make(p, spec, samples, live, out)
 
 
-def cmd_ui(path: str, out: str) -> int:
+def cmd_ui(path: str, out: str, show: bool = True) -> int:
     from . import client
     from .ui import render
     p = Path(path)
@@ -291,11 +291,34 @@ def cmd_ui(path: str, out: str) -> int:
         except ValueError:
             pass
     target.write_text(render(spec, client.host_url(), rel, story), encoding="utf-8")
-    print(f"wrote {target}. Open it in a browser: it talks to {client.host_url()} through messages only")
-    if story:
-        print(f"  its story, {len(story['steps'])} steps from {ds.name}, plays on the page: press Play, and watch each message move")
-    if wrote_onto:
-        print(f"wrote {onto}, from the spec: the page's Ontology button opens it. branex simulate or branex ontology add what the journal shows")
+    opener = {"darwin": "open", "win32": "start \"\""}.get(sys.platform, "xdg-open")
+    from .keys import current
+    key = current()
+    opened = False
+    if show and sys.stdout.isatty():
+        import webbrowser
+        url = target.resolve().as_uri() + (f"#key={key}" if key.startswith("bxk_") else "")
+        try:
+            opened = webbrowser.open(url)
+        except Exception:
+            opened = False
+    if opened:
+        print(f"{spec.brane_id}'s page is open in your browser" + (", with your key from ~/.branex/key already in it." if key else ".") + "\n")
+        if story:
+            print(f"  Press Play its story: {len(story['steps'])} steps, each message moving through the door.")
+        print(f"  To open it again later: {opener} {target}")
+        if key:
+            print("  Your browser keeps your key for every Brane's page. If a page ever asks for it, run branex ui again.")
+    else:
+        print(f"{spec.brane_id}'s page is ready.\n")
+        print(f"  1. Open it, {opener} {target}, and put your key from ~/.branex/key in the Key box")
+        print("     (branex ui in your terminal, without --no-open, opens it with your key already in it)")
+        if story:
+            print(f"  2. Press Play its story: {len(story['steps'])} steps, each message moving through the door")
+    if not key:
+        print("\n  You have no Builder's key yet: branex key new --name <you>, then ask for early access (see the README)")
+    print(f"\nThe page talks to {client.host_url()} through messages only. Its Ontology button opens {onto}"
+          + (", written now from the spec" if wrote_onto else ""))
     return 0
 
 
@@ -751,6 +774,7 @@ def main(argv=None) -> int:
     gp.add_argument("spec"); gp.add_argument("--samples", default=""); gp.add_argument("--live", action="store_true"); gp.add_argument("--out", default="")
     up = sub.add_parser("ui", help="generate a local frontend from a .brane spec")
     up.add_argument("spec"); up.add_argument("--out", default="")
+    up.add_argument("--no-open", action="store_true", help="write the page only: don't open it in your browser")
     pp = sub.add_parser("report", help="run a report the spec names, through the membrane")
     pp.add_argument("brane"); pp.add_argument("sender"); pp.add_argument("name"); pp.add_argument("--cap", type=int, default=100)
     rp = sub.add_parser("recall", help="ask a Brane's memory, through its membrane")
@@ -795,7 +819,7 @@ def main(argv=None) -> int:
     if a.cmd == "key":
         return cmd_key(a.action, a.name, a.force)
     if a.cmd == "ui":
-        return cmd_ui(a.spec, a.out)
+        return cmd_ui(a.spec, a.out, not a.no_open)
     if a.cmd == "simulate":
         return cmd_simulate(a.spec, a.dataset)
     if a.cmd == "ontology":

@@ -9,6 +9,7 @@
 :root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--muted:#6b6a65;--line:#e4e2dc;--accent:#1f7a6d;--accent-soft:#e3f1ee;--refused:#b3261e;--refused-soft:#fbe9e7;--held:#9a6700;--held-soft:#fff4d6}
 @media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--muted:#9c9a92;--line:#33322f;--accent:#4fb8a8;--accent-soft:#1d3532;--refused:#f2867c;--refused-soft:#3a201d;--held:#e2b34c;--held-soft:#3a3020}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#keyhint{margin:0 20px 8px;padding:10px 14px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:10px;font-size:14px}#keyhint code{font-family:ui-monospace,Menlo,monospace;font-size:13px}@media (max-width:900px){#keyhint{margin:0 16px 8px}}
 header{padding:18px 20px 10px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
 h1{margin:0;font-size:20px}header p{margin:2px 0 0;color:var(--muted);max-width:640px}
 .who{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;max-width:100%}.who label{color:var(--muted)}.pair{display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
@@ -60,6 +61,7 @@ button:disabled{opacity:.45;cursor:default}
     <span class="pair"><label for="devkey">Key</label><input id="devkey" type="password" size="14" placeholder="Builder's key" autocomplete="new-password" data-1p-ignore data-lpignore="true"></span>
   </div>
 </header>
+<div id="keyhint" hidden><span id="keyhintwhat"><b>Start here.</b> Put your Builder's key in the <b>Key</b> box above. It is in <code>~/.branex/key</code> on your machine (on a Mac, <code>pbcopy &lt; ~/.branex/key</code> copies it without showing it). Then press <b>Play its story</b>.</span></div>
 <main>
   <section class="card"><h2>The Brane, its agents and its flows</h2><div id="cy"></div>
     <div class="legend"><span><i style="background:var(--accent)"></i>through the membrane</span><span><i></i>between agents</span><span><i style="border-top:2px dashed var(--muted);background:none"></i>remembered</span><span><i style="background:var(--refused)"></i>refused</span></div>
@@ -75,6 +77,7 @@ button:disabled{opacity:.45;cursor:default}
     <section class="card" id="recallcard"><h2>Recall from memory</h2>
       <div class="row"><select id="graph"></select></div>
       <div class="row"><input id="question" placeholder="ask the memory a question"><button id="recall">Recall</button></div>
+      <div class="hint">Recall finds what your agents remembered, by meaning, with how close each memory is. Prices and your other numbers are not memories. They live in Constants, further down.</div>
       <div class="out" id="recallout"></div>
     </section>
     <section class="card" id="reportcard"><h2>Reports</h2><div class="row" id="reports"></div><div class="out" id="reportout"></div></section>
@@ -146,12 +149,28 @@ document.querySelectorAll("#guide .tab").forEach(t => t.onclick = () => showGuid
 // the key is remembered for this Brane only: pages opened from files share one store, and one Builder's key must never fill another's page
 // one Builder's key per browser, for every Brane's page (an older page kept it per Brane)
 const KEYSLOT = "branex.key";
-let KEY = (() => { try { return localStorage.getItem(KEYSLOT) || localStorage.getItem(KEYSLOT + "." + SPEC.brane) } catch (e) { return null } })() || "";
+// branex ui opens the page with the Builder's key after #, which never leaves this browser: the page keeps it, as if
+// typed into the Key box, and takes it out of the address at once
+const HANDED = (location.hash.match(/(?:^#|&)key=(bxk_[0-9a-f]{64})(?:&|$)/) || [])[1] || "";
+if (location.hash) { try { history.replaceState(null, "", location.pathname + location.search) } catch (e) {} }
+if (HANDED) { try { localStorage.setItem(KEYSLOT, HANDED) } catch (e) {} }
+let KEY = HANDED || (() => { try { return localStorage.getItem(KEYSLOT) || localStorage.getItem(KEYSLOT + "." + SPEC.brane) } catch (e) { return null } })() || "";
 $("devkey").value = KEY;
-$("devkey").onchange = e => { KEY = e.target.value.trim(); for (const k in sessions) delete sessions[k]; quick(); try { localStorage.setItem(KEYSLOT, KEY) } catch (e) {} if (SPEC.constants.length) loadConstants(); };
+// a Builder's key is bxk_ and 64 hex characters. Anything else in the box (most often the fingerprint line that
+// branex key show prints, which is what a Builder shares) is never sent, and the page says why
+const isKey = k => /^bxk_[0-9a-f]{64}$/.test(k);
+const NOTAKEY = "That isn't a Builder's key. Your key starts with bxk_, and it is in ~/.branex/key on your machine (on a Mac, pbcopy < ~/.branex/key copies it without showing it). The line branex key show prints is its fingerprint, the part you share, and the page never sends it. Nothing was sent";
+const START = $("keyhintwhat").innerHTML;
+const keyHint = () => {
+  $("keyhint").hidden = !!KEY && isKey(KEY);
+  $("keyhintwhat").innerHTML = KEY && !isKey(KEY) ? "<b>Check the Key box.</b> " + esc(NOTAKEY.replace(" Nothing was sent", "")) : START;
+};
+keyHint();
+$("devkey").onchange = e => { KEY = e.target.value.trim(); keyHint(); for (const k in sessions) delete sessions[k]; quick(); try { localStorage.setItem(KEYSLOT, KEY) } catch (e) {} if (SPEC.constants.length) loadConstants(); };
 const plainHttp = u => /^http:\/\//i.test(u) && !/^http:\/\/(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|[^/:]+\.local)/i.test(u);   // a key never travels unencrypted
 async function call(method, path, body) {
   if (plainHttp(HOST)) return { ok: false, problems: ["BraneX answers only over HTTPS: use https:// in the BraneX box, so your key never travels unencrypted. Nothing was sent"] };
+  if (KEY && !isKey(KEY)) return { ok: false, problems: [NOTAKEY] };
   const headers = { "Content-Type": "application/json" }; if (KEY) headers["x-branex-key"] = KEY;
   const r = await fetch(HOST + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
   const text = await r.text();
@@ -185,7 +204,12 @@ async function asSender(body) {
   if (r.ok === false && /session has ended/.test(reason(r))) delete sessions[who];
   return r;
 }
-const reason = r => r.reason || (r.problems || []).join("; ");
+const reason = r => {
+  const why = r.reason || (r.problems || []).join("; ");
+  return /key is not known here/.test(why)
+    ? "BraneX doesn't know the key in the Key box yet. If your terminal works with your key, this box holds another one: paste your key again from ~/.branex/key (it starts with bxk_). If your key is new, it works a few minutes after your early-access request is answered"
+    : why;
+};
 
 // ---- send ----
 const outsideKinds = [...new Set(SPEC.outside.map(o => o.kind))];

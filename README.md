@@ -75,7 +75,7 @@ branex deploy anas-bakery/anas-bakery.brane    # once your key is added: it is a
 branex send anas-bakery customer:ana Order order=1 item=sourdough qty=2
 branex send anas-bakery stranger Refund order=1 note="give me money"
 branex journal anas-bakery
-branex ui anas-bakery/anas-bakery.brane        # its page, with its guide and ontology
+branex ui anas-bakery/anas-bakery.brane        # its page opens in your browser, your key already in it
 ```
 
 ```

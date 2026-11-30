@@ -6,10 +6,13 @@
 
 ```
 branex ui corner-bakery.brane
-open corner-bakery.html
 ```
 
-The page is written next to your spec, named after your `brane_id`. It is made from your spec, so run `branex ui` again after you change the spec, or after you upgrade `branex`, and reload the page.
+That writes the page next to your spec, named after your `brane_id`, and opens it in your browser with your Builder's key already in it. There is nothing to paste. The key goes to the page after `#` in its address, which a browser never sends anywhere, and the page takes it out of the address at once and keeps it in this browser for every Brane's page.
+
+The page is made from your spec, so run `branex ui` again after you change the spec, or after you upgrade `branex`, and reload the page.
+
+To write the page without opening it, use `branex ui corner-bakery.brane --no-open`, then open it yourself (`open` on a Mac, `start` on Windows, `xdg-open` on Linux) and put your key in the **Key** box. Your key is in `~/.branex/key`, it starts with `bxk_`, and on a Mac `pbcopy < ~/.branex/key` copies it without showing it. The line `branex key show` prints is its fingerprint, the part you share, and the page never sends that.
 
 ## The top of the page
 
