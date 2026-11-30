@@ -109,6 +109,7 @@ def make(spec_path: Path, spec: Spec, dataset: str) -> int:
     if data.get("about"):
         print(data["about"])
     print(f"playing {len(steps)} steps from {dp.name} into {spec.brane_id}, through the door at {client.host_url()}")
+    print(f"  if its page is open (branex ui {spec_path}), it lights up as each message arrives")
     run_live(spec, steps)
     width = len(str(len(steps)))
     for i, s in enumerate(steps, 1):

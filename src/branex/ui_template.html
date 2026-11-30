@@ -41,6 +41,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 #onto .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}#onto .bar .sp{flex:1}#onto .bar a{color:var(--accent)}
 #onto iframe{flex:1;border:0;width:100%;background:#fff}
 __INSIGHT_CSS__
+.play{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.play .say{flex:1;min-width:220px;color:var(--muted);font-size:13px}.play .say b{color:var(--ink)}.play .n{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:8px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;background:var(--muted)}
 </style>
 </head>
@@ -61,6 +62,7 @@ __INSIGHT_CSS__
 <main>
   <section class="card"><h2>The Brane, its agents and its flows</h2><div id="cy"></div>
     <div class="legend"><span><i style="background:var(--accent)"></i>through the membrane</span><span><i></i>between agents</span><span><i style="border-top:2px dashed var(--muted);background:none"></i>remembered</span><span><i style="background:var(--refused)"></i>refused</span></div>
+    <div class="play" id="playbar"><button id="play">Play its story</button><button class="ghost" id="pause" hidden>Pause</button><span class="n" id="playn"></span><span class="say" id="playsay"></span></div>
   </section>
   <div class="stack">
     <section class="card"><h2>Send a message</h2>
@@ -102,6 +104,7 @@ __INSIGHT_JS__
 </script>
 <script>
 const SPEC = __SPEC__;
+const STORY = __STORY__;
 // money is kept in minor units (850); shown beside it in the Brane's currency (8.50 USD)
 const isMoney = k => k === "cents" || k.endsWith("_cents");
 function money(m) { const d = SPEC.digits ?? 2, p = 10 ** d, a = Math.abs(m); return (m < 0 ? "-" : "") + Math.floor(a / p) + (d ? "." + String(a % p).padStart(d, "0") : "") + " " + SPEC.currency; }
@@ -375,6 +378,53 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-copy
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { lastNew = Date.now(); poll(); } });
 // anything this page sends: be quick again
 const quick = () => { lastNew = Date.now(); pollWait = 1500; nextPoll(400); };
+
+// ---- play: the Brane's story, one message at a time, through the door, while the diagram shows each one move ----
+const PACE = 2600;   // long enough for one message's flashes, and the agents' sends after it, to be seen
+let playing = false, paused = false, at = 0, tally = { accepted: 0, refused: 0, other: 0 };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+if (!STORY || !(STORY.steps || []).length) $("playbar").style.display = "none";
+else if (SPEC.members) {
+  $("play").disabled = true;
+  $("playsay").innerHTML = `This Brane signs its members in by token, so its story plays from a terminal, where test tokens are made: <code>branex simulate</code>. Keep this page open: it lights up as each message arrives.`;
+} else $("playsay").textContent = STORY.about || `${STORY.steps.length} steps, from dataset.json`;
+function stepBody(s) {
+  if (s.send) return { type: "message", kind: s.send, fields: s.fields || {} };
+  if (s.report) return { type: "report", report: s.report, cap: 100 };
+  return { type: "recall", graph: s.recall, question: s.question || "", k: s.k || 3 };
+}
+async function asWho(who, body) {
+  if (!sessions[who]) {
+    const s = await door({ type: "session", brane: SPEC.brane, sender: who });
+    if (s.ok === false) return s;
+    sessions[who] = s.session_id;
+  }
+  const r = await door({ brane: SPEC.brane, session_id: sessions[who], ...body });
+  if (r.ok === false && /session has ended/.test(reason(r))) delete sessions[who];
+  return r;
+}
+async function play() {
+  if (!KEY) { $("playsay").textContent = "Enter your Builder's key above, under Key: the story goes through the door with it."; return; }
+  playing = true; paused = false; $("pause").hidden = false; $("pause").textContent = "Pause"; $("play").disabled = true;
+  if (at >= STORY.steps.length) { at = 0; tally = { accepted: 0, refused: 0, other: 0 }; }
+  while (at < STORY.steps.length) {
+    if (paused) { playing = false; $("play").disabled = false; $("play").textContent = "Resume"; return; }
+    const s = STORY.steps[at];
+    $("playn").textContent = `${at + 1}/${STORY.steps.length}`;
+    $("playsay").innerHTML = `<b>${esc(s.as)}</b> · ${esc(s.say || s.send || s.report || s.recall)}`;
+    try {
+      const r = await asWho(s.as, stepBody(s));
+      if (r.decision === "accepted") tally.accepted++; else if (r.decision === "refused") tally.refused++; else tally.other++;
+    } catch (e) { $("playsay").textContent = "BraneX could not be reached at " + HOST + ". Paused"; paused = true; continue; }
+    quick(); at++;
+    await sleep(PACE);
+  }
+  playing = false; $("pause").hidden = true; $("play").disabled = false; $("play").textContent = "Play again";
+  $("playn").textContent = "";
+  $("playsay").innerHTML = `Played ${STORY.steps.length} steps: ${tally.accepted} accepted, ${tally.refused} refused${tally.other ? `, ${tally.other} not answered` : ""}. Every one is in the journal below, with its reason. Played again, a number the story already used is refused: it belongs to whoever used it first.`;
+}
+$("play").onclick = () => { if (!playing) play(); };
+$("pause").onclick = () => { if (playing) { paused = true; $("pause").hidden = true; } };
 poll();
 
 // ---- insight: who, where, when and what, across your own Branes ----

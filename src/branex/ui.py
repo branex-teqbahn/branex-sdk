@@ -183,11 +183,12 @@ def render_insight(host: str) -> str:
     return page.replace("__HOST__", host.rstrip("/"))
 
 
-def render(spec: Spec, host: str, ontology: str = "") -> str:
+def render(spec: Spec, host: str, ontology: str = "", story: dict | None = None) -> str:
     page = resources.files("branex").joinpath("ui_template.html").read_text(encoding="utf-8")
     data = json.dumps(model(spec)).replace("</", "<\\/")
     title = (spec.flow.get("name") or spec.brane_id).replace("<", "").replace("&", "and")
     gdata = json.dumps(guides()).replace("</", "<\\/")
     page = page.replace("__INSIGHT_CSS__", _part("insight.css")).replace("__INSIGHT_JS__", _part("insight.js"))
     page = page.replace("__ONTOLOGY__", json.dumps(ontology).replace("</", "<\\/"))
+    page = page.replace("__STORY__", json.dumps(story).replace("</", "<\\/"))
     return page.replace("__GUIDES__", gdata).replace("__SPEC__", data).replace("__HOST__", host.rstrip("/")).replace("__TITLE__", title)

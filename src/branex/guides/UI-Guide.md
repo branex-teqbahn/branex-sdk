@@ -65,6 +65,14 @@ Every message, newest first: its number, who sent it, who received it, its kind,
 | refused | Refused at the membrane, or by an agent's rule |
 | held | A rule could not answer, so a message was not sent |
 
+## Play its story
+
+Every Brane in the Library comes with a story, its `dataset.json`: a few dozen messages, reports and recalls from the people it serves. Under the diagram, **Play its story** sends them through the door one at a time, about every two and a half seconds, each as the sender it names. The line beside the button says who is speaking and what they say, and the diagram lights each message as it crosses the membrane and moves between agents. **Pause** stops after the current message; **Resume** goes on from there. At the end it says how many were accepted and how many refused, and every one is in the journal, with its reason.
+
+Play it again and the story's own numbers come back: an order or a ticket number that's already used is refused, because it belongs to whoever used it first. That's the Brane working, not the story failing.
+
+It needs your Builder's key. A Brane that signs its members in by token plays its story from a terminal instead, where test tokens are made: run `branex simulate`, and keep the page open to watch each message arrive. `branex simulate` also ends with a summary and the observed layer of the ontology, which the page's Ontology button then shows.
+
 ## Constants
 
 Your business numbers: the currency, prices, rates and hours from `## CONSTANTS`. The card lists each one with its kind, and shows the spec's default beside any you have changed. Pick one, type a new value and press **Set**: a bare amount such as `7.00` takes the Brane's currency. It needs your Builder's key, and is used from the next message on.

@@ -279,8 +279,21 @@ def cmd_ui(path: str, out: str) -> int:
             ontology.make(p, spec, "", True, "")
         wrote_onto = onto.is_file()
     rel = os.path.relpath(onto, target.resolve().parent if target.parent != Path("") else Path(".")).replace(os.sep, "/")
-    target.write_text(render(spec, client.host_url(), rel), encoding="utf-8")
+    story = None
+    ds = p.parent / "dataset.json"
+    if ds.is_file():
+        import json
+        from .guide import check_steps
+        try:
+            data = json.loads(ds.read_text(encoding="utf-8"))
+            if not check_steps(spec, data.get("steps", [])):
+                story = {"about": data.get("about", ""), "steps": data.get("steps", [])}
+        except ValueError:
+            pass
+    target.write_text(render(spec, client.host_url(), rel, story), encoding="utf-8")
     print(f"wrote {target}. Open it in a browser: it talks to {client.host_url()} through messages only")
+    if story:
+        print(f"  its story, {len(story['steps'])} steps from {ds.name}, plays on the page: press Play, and watch each message move")
     if wrote_onto:
         print(f"wrote {onto}, from the spec: the page's Ontology button opens it. branex simulate or branex ontology add what the journal shows")
     return 0
