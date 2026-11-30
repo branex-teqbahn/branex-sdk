@@ -43,6 +43,8 @@ Security isn't added. It follows:
 - **A model may propose. Only a rule decides,** and every rule ships with its own tests.
 - **A record that doesn't change.** Every message, accepted or refused, with its reason, in order, for good.
 
+<p align="center"><img src="docs/img/architecture.svg" width="760" alt="A dome with one door, POST /message. Outside it: your sign-in, your frontend, models at the edge and other systems, all reaching the Brane only through that door. Inside: the membrane says who may send what, actors and agents move messages, rules decide, and Presence keeps the journal, memory, tables and constants. Beside the dome, the decision model proposes a value and how sure it is; a rule decides."></p>
+
 ## 2. Close to zero code
 
 <p align="center"><img src="docs/img/one-file.svg" width="900" alt="A Builder writes one spec file and its rules. One message, deploy, brings it alive. From the same file every Brane gets a living Brane behind one door, its page, its story, its ontology, its record, and its pause and return. Fourteen starts in the Library are fourteen spec files and no new engine code."></p>
