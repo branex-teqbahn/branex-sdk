@@ -19,4 +19,4 @@ This issue is public, and that's fine: the line below is your key's fingerprint,
 
 ---
 
-What happens next: a Wright adds your line and says so here. Then `branex deploy` works for you, three Branes at a time.
+What happens next: within a few minutes your key is added, named by your GitHub account, and this issue says so and closes. Then `branex deploy` works for you, three Branes at a time. If anything needs a person, a Wright replies here.
