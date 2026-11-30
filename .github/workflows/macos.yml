@@ -1,5 +1,5 @@
 name: macos
-# macOS on its own: GitHub's free Apple Silicon runners can queue for a long time, so this check
+# macOS on its own: GitHub's free macOS runners can queue for a long time, so this check
 # waits as long as it needs without turning ci.yml's badge red or holding a package back.
 on:
   push:
@@ -13,7 +13,9 @@ concurrency:
   cancel-in-progress: true
 jobs:
   sdk:
-    runs-on: macos-latest
+    # Intel: GitHub's free Apple Silicon runners went unassigned for 15 minutes on every run. For pure Python
+    # the SDK behaves the same on either, and Intel machines are far easier to come by.
+    runs-on: macos-15-intel
     env:
       PY: "3.12"
     steps:
