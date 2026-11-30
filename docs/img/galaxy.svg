@@ -2,8 +2,8 @@
   <title id="t">An interior that grows: from a first spec to a galaxy of actors</title>
   <desc id="d">Three moments of one Brane. On the first day, the spec gives a few actors under the dome. Over the first months, new versions of the spec add actors and agents, redeployed with everything kept, while messages fill its memory and books. In time the interior is a galaxy of actors and agents, each owning its state, all speaking only in messages. Underneath runs the journal, growing with every message that crossed the door.</desc>
   <style>
-    :root { --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --card:#ffffff; --accent:#1f7a6d; --soft:#eef6f4; --mem:#3d6fb6; --memsoft:#e8eff9; --turn:#b8651b; }
-    @media (prefers-color-scheme: dark) { :root { --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --card:#1b1f24; --accent:#4fb8a8; --soft:#13282a; --mem:#8fb4ec; --memsoft:#17222f; --turn:#f0a050; } }
+    :root { --bg:#fbfaf7; --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --card:#ffffff; --accent:#1f7a6d; --soft:#eef6f4; --mem:#3d6fb6; --memsoft:#e8eff9; --turn:#b8651b; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#161b22; --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --card:#1b1f24; --accent:#4fb8a8; --soft:#13282a; --mem:#8fb4ec; --memsoft:#17222f; --turn:#f0a050; } }
     text { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
     .title { font-size: 20px; font-weight: 700; }
     .thm { font-size: 13.5px; font-style: italic; fill: var(--muted); }
@@ -17,7 +17,9 @@
     .head { fill: var(--muted); }
     .j { fill: var(--accent); opacity: .75; }
     .door { fill: var(--turn); }
+    .bg { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
   </style>
+  <rect class="bg" x="0.5" y="0.5" width="959" height="329" rx="14"/>
   <text class="title" x="20" y="34">An interior that grows</text>
   <text class="thm" x="20" y="56">Shaped by the spec and by every message that crosses the door: a galaxy of actors, each owning its state.</text>
 

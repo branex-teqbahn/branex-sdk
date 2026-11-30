@@ -2,8 +2,8 @@
   <title id="t">One order flows through a Brane; a stranger is refused at the membrane</title>
   <desc id="d">customer:ana sends an Order. It crosses the membrane to counter, which sends Bake to baker and Paid to ledger, with the amount worked out by a rule. baker sends Baked to courier, courier sends Delivered to ledger. A stranger sends a Refund and is refused at the membrane, unread. Every step is written to the journal.</desc>
   <style>
-    :root { --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --card:#ffffff; --accent:#1f7a6d; --soft:#eef6f4; --turn:#b8651b; --turnsoft:#fbefe2; --deny:#b3261e; }
-    @media (prefers-color-scheme: dark) { :root { --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --card:#1b1f24; --accent:#4fb8a8; --soft:#13282a; --turn:#f0a050; --turnsoft:#2d2116; --deny:#f2867c; } }
+    :root { --bg:#fbfaf7; --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --card:#ffffff; --accent:#1f7a6d; --soft:#eef6f4; --turn:#b8651b; --turnsoft:#fbefe2; --deny:#b3261e; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#161b22; --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --card:#1b1f24; --accent:#4fb8a8; --soft:#13282a; --turn:#f0a050; --turnsoft:#2d2116; --deny:#f2867c; } }
     text { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
     .m { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; fill: var(--muted); }
     .lab { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; }
@@ -20,7 +20,9 @@
     .j { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; fill: var(--ink); }
     .jt { fill: var(--turn); } .jr { fill: var(--deny); }
     .panel { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+    .bg { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
   </style>
+  <rect class="bg" x="0.5" y="0.5" width="959" height="379" rx="14"/>
 <rect class="sender" x="16" y="104" width="118" height="32" rx="16"/><text class="lab" x="75" y="125" text-anchor="middle">customer:ana</text>
 <rect class="sender" x="16" y="264" width="118" height="32" rx="16"/><text class="lab" x="75" y="285" text-anchor="middle">stranger</text>
 <path class="dome" d="M200 360 C 170 250, 170 120, 230 40 L 700 40 C 760 120, 760 250, 730 360 Z"/>

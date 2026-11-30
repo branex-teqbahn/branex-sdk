@@ -2,8 +2,8 @@
   <title id="t">One file, and everything else from the same core</title>
   <desc id="d">A Builder writes one spec file and its rules, with their tests. One message, deploy, brings it alive. From the same file, BraneX gives every Brane the rest: a living Brane behind one door, its page, its simulation, its ontology, its record and its guides. The fourteen starts in the Library are fourteen spec files and no new engine code. A fix needed twice moves down into BraneX, written once, for every Brane.</desc>
   <style>
-    :root { --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --card:#ffffff; --accent:#1f7a6d; --soft:#eef6f4; --turn:#b8651b; --turnsoft:#fbefe2; }
-    @media (prefers-color-scheme: dark) { :root { --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --card:#1b1f24; --accent:#4fb8a8; --soft:#13282a; --turn:#f0a050; --turnsoft:#2d2116; } }
+    :root { --bg:#fbfaf7; --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --card:#ffffff; --accent:#1f7a6d; --soft:#eef6f4; --turn:#b8651b; --turnsoft:#fbefe2; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#161b22; --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --card:#1b1f24; --accent:#4fb8a8; --soft:#13282a; --turn:#f0a050; --turnsoft:#2d2116; } }
     text { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
     .title { font-size: 20px; font-weight: 700; }
     .thm { font-size: 13.5px; font-style: italic; fill: var(--muted); }
@@ -21,7 +21,9 @@
     .head { fill: var(--accent); }
     .band { fill: var(--turnsoft); stroke: var(--turn); stroke-width: 1.5; }
     .bandt { font-size: 13px; }
+    .bg { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
   </style>
+  <rect class="bg" x="0.5" y="0.5" width="959" height="469" rx="14"/>
   <text class="title" x="20" y="34">One file. Everything else is the same core.</text>
   <text class="thm" x="20" y="56">You write the spec and its rules. BraneX gives every Brane the rest, from that same file.</text>
 

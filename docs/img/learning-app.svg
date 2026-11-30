@@ -2,8 +2,8 @@
   <title id="t">Every Library archetype is a learning app</title>
   <desc id="d">A message comes through the one door and waits at the membrane, which checks who may send it. The agent asks the decision model, which proposes an answer and how sure it is. Rules decide: a gate passes or refuses, a figure works out a number. The Brane keeps the case in relational tables and remembers it in semantic memory. Reports and recall read what it has learned. Every step is journaled. The Builder reads the journal and reports, and tunes a threshold, a constant or a question; the redeployed Brane keeps its state and memory, and decides better.</desc>
   <style>
-    :root { --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --card:#ffffff; --accent:#1f7a6d; --soft:#eef6f4; --turn:#b8651b; --turnsoft:#fbefe2; --model:#5b4fc4; --modelsoft:#efedfb; --mem:#3d6fb6; --memsoft:#e9f0fa; }
-    @media (prefers-color-scheme: dark) { :root { --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --card:#1b1f24; --accent:#4fb8a8; --soft:#13282a; --turn:#f0a050; --turnsoft:#2d2116; --model:#a99cf5; --modelsoft:#211e36; --mem:#8fb4ec; --memsoft:#17222f; } }
+    :root { --bg:#fbfaf7; --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --card:#ffffff; --accent:#1f7a6d; --soft:#eef6f4; --turn:#b8651b; --turnsoft:#fbefe2; --model:#5b4fc4; --modelsoft:#efedfb; --mem:#3d6fb6; --memsoft:#e9f0fa; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#161b22; --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --card:#1b1f24; --accent:#4fb8a8; --soft:#13282a; --turn:#f0a050; --turnsoft:#2d2116; --model:#a99cf5; --modelsoft:#211e36; --mem:#8fb4ec; --memsoft:#17222f; } }
     text { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
     .title { font-size: 20px; font-weight: 700; }
     .thm { font-size: 13.5px; font-style: italic; fill: var(--muted); }
@@ -18,7 +18,9 @@
     .mem { fill: var(--memsoft); stroke: var(--mem); stroke-width: 1.8; }
     .flow { stroke: var(--accent); stroke-width: 2; fill: none; }
     .loop { stroke: var(--turn); stroke-width: 2; fill: none; stroke-dasharray: 6 5; }
+    .bg { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
   </style>
+  <rect class="bg" x="0.5" y="0.5" width="959" height="469" rx="14"/>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker>
     <marker id="at" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--turn)"/></marker>

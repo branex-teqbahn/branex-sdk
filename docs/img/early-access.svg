@@ -2,8 +2,8 @@
   <title id="t">Early access: what every Builder gets</title>
   <desc id="d">Three Branes per key; 300 memories, 2,000 kept rows and 60 asks of the decision model an hour per Brane; 120 calls a minute. Reports wait their turn rather than fail. Every limit says so in the journal when it is reached.</desc>
   <style>
-    :root { --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --card:#ffffff; --accent:#1f7a6d; --soft:#d7ece8; --turn:#b8651b; --turnsoft:#fbefe2; --other:#cfccc4; --free:#efede8; --deny:#b3261e; }
-    @media (prefers-color-scheme: dark) { :root { --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --card:#1b1f24; --accent:#4fb8a8; --soft:#1d3b37; --turn:#f0a050; --turnsoft:#2d2116; --other:#4a4843; --free:#26282c; --deny:#f2867c; } }
+    :root { --bg:#fbfaf7; --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --card:#ffffff; --accent:#1f7a6d; --soft:#d7ece8; --turn:#b8651b; --turnsoft:#fbefe2; --other:#cfccc4; --free:#efede8; --deny:#b3261e; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#161b22; --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --card:#1b1f24; --accent:#4fb8a8; --soft:#1d3b37; --turn:#f0a050; --turnsoft:#2d2116; --other:#4a4843; --free:#26282c; --deny:#f2867c; } }
     text { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
     .cap { font-size: 12px; letter-spacing: .1em; font-weight: 600; fill: var(--muted); }
     .h { font-size: 18px; font-weight: 600; }
@@ -11,7 +11,9 @@
     .p { font-size: 13px; fill: var(--muted); }
     .m { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; fill: var(--muted); }
     .card { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+    .bg { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
   </style>
+  <rect class="bg" x="0.5" y="0.5" width="959" height="249" rx="14"/>
 <rect class="card" x="20" y="20" width="176" height="170" rx="12"/>
 <text class="big" x="38" y="76" style="fill:var(--accent)">3</text>
 <text class="h" style="font-size:15px" x="38" y="104">Branes per key</text>

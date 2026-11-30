@@ -2,8 +2,8 @@
   <title id="t">BraneX architecture: a dome with one door</title>
   <desc id="d">The Actor is its state space; the Message is the boundary. A Brane is a dome over the whole system. Outside it: people's identity in your own sign-in, your UI, models that propose, and other systems. All of them reach the Brane through one door, POST /message, and nothing but a message gets through. A message waits at the membrane to be interpreted. Under the dome: the membrane decides who may send what; actors and agents move messages; inflections, rules tested at deploy, decide; Presence keeps the journal, semantic memory, relational tables and constants. Beside the dome, on BraneX's own hardware, the decision model answers a Brane's questions with a value and a probability, a proposal that rides on the message for the rules. Underneath: BraneX runs and manages Branes, in Rust, on the actor model and Plan 9 thinking.</desc>
   <style>
-    :root { --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --card:#ffffff; --accent:#1f7a6d; --soft:#eef6f4; --turn:#b8651b; --turnsoft:#fbefe2; --model:#5b4fc4; --modelsoft:#efedfb; --who:#3d6fb6; --whosoft:#e9f0fa; }
-    @media (prefers-color-scheme: dark) { :root { --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --card:#1b1f24; --accent:#4fb8a8; --soft:#13282a; --turn:#f0a050; --turnsoft:#2d2116; --model:#a99cf5; --modelsoft:#211e36; --who:#8fb4ec; --whosoft:#17222f; } }
+    :root { --bg:#fbfaf7; --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --card:#ffffff; --accent:#1f7a6d; --soft:#eef6f4; --turn:#b8651b; --turnsoft:#fbefe2; --model:#5b4fc4; --modelsoft:#efedfb; --who:#3d6fb6; --whosoft:#e9f0fa; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#161b22; --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --card:#1b1f24; --accent:#4fb8a8; --soft:#13282a; --turn:#f0a050; --turnsoft:#2d2116; --model:#a99cf5; --modelsoft:#211e36; --who:#8fb4ec; --whosoft:#17222f; } }
     text { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
     .cap { font-size: 12px; letter-spacing: .1em; font-weight: 600; }
     .h { font-size: 15px; font-weight: 600; }
@@ -28,7 +28,9 @@
     .door { fill: var(--accent); }
     .env { fill: var(--card); stroke: var(--accent); stroke-width: 1.5; }
     .dm { fill: var(--modelsoft); stroke: var(--model); stroke-width: 2; }
+    .bg { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
   </style>
+  <rect class="bg" x="0.5" y="0.5" width="959" height="719" rx="14"/>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="uit" d="M0 0 L10 5 L0 10 z"/></marker>
     <marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="whot" d="M0 0 L10 5 L0 10 z"/></marker>

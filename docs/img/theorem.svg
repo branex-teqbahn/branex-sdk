@@ -2,8 +2,8 @@
   <title id="t">The Theorem: shape, sovereignty, Presence, inflection</title>
   <desc id="d">Four domes in a row. Shape: a boundary is drawn. Sovereignty: the boundary closes and only messages cross. Presence: an interior of actors and memory lives inside. Inflection: inside, the parts turn together. Without shape, no sovereignty. Without sovereignty, no Presence. Without Presence, no inflection.</desc>
   <style>
-    :root { --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --accent:#1f7a6d; --soft:#e3f1ee; --turn:#b8651b; --deny:#b3261e; }
-    @media (prefers-color-scheme: dark) { :root { --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --accent:#4fb8a8; --soft:#16302c; --turn:#f0a050; --deny:#f2867c; } }
+    :root { --bg:#fbfaf7; --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --accent:#1f7a6d; --soft:#e3f1ee; --turn:#b8651b; --deny:#b3261e; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#161b22; --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --accent:#4fb8a8; --soft:#16302c; --turn:#f0a050; --deny:#f2867c; } }
     text { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
     .n { font-size: 13px; fill: var(--muted); letter-spacing: .08em; }
     .h { font-size: 22px; font-weight: 600; }
@@ -19,7 +19,9 @@
     .link { stroke: var(--accent); stroke-width: 1.6; opacity: .7; }
     .curve { stroke: var(--turn); stroke-width: 3; fill: none; }
     .turn { fill: var(--turn); }
+    .bg { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
   </style>
+  <rect class="bg" x="0.5" y="0.5" width="959" height="329" rx="14"/>
 
   <!-- 1. Shape: a boundary is drawn -->
   <g transform="translate(20,0)">
