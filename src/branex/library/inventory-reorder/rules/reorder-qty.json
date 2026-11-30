@@ -1,0 +1,82 @@
+{
+  "id": "reorder-qty",
+  "name": "Reorder up to twice the minimum when stock falls below it",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "on_hand",
+      "type": "number"
+    },
+    {
+      "name": "min",
+      "type": "number?"
+    }
+  ],
+  "logic": {
+    "if": {
+      "op": "==",
+      "l": {
+        "var": "min"
+      },
+      "r": {
+        "null": null
+      }
+    },
+    "then": {
+      "null": null
+    },
+    "else": {
+      "if": {
+        "op": "<",
+        "l": {
+          "var": "on_hand"
+        },
+        "r": {
+          "var": "min"
+        }
+      },
+      "then": {
+        "op": "-",
+        "l": {
+          "op": "*",
+          "l": {
+            "var": "min"
+          },
+          "r": {
+            "const": 2
+          }
+        },
+        "r": {
+          "var": "on_hand"
+        }
+      },
+      "else": {
+        "const": 0
+      }
+    }
+  },
+  "output": "number?",
+  "tests": [
+    {
+      "in": {
+        "on_hand": 4,
+        "min": 10
+      },
+      "out": 16
+    },
+    {
+      "in": {
+        "on_hand": 12,
+        "min": 10
+      },
+      "out": 0
+    },
+    {
+      "in": {
+        "on_hand": 4,
+        "min": null
+      },
+      "out": null
+    }
+  ]
+}

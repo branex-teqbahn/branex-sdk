@@ -1,0 +1,267 @@
+{
+  "about": "A month of returns at a small clothing shop: damage, wrong sizes, changed minds, and a few unhappy customers, logged at the returns desk.",
+  "steps": [
+    {
+      "say": "Ana returns the linen shirt",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 1,
+        "customer": "ana",
+        "item": "linen shirt",
+        "days_since": 5,
+        "note": "It arrived with a torn seam along the sleeve."
+      }
+    },
+    {
+      "say": "Dee returns the denim jacket",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 4,
+        "customer": "dee",
+        "item": "denim jacket",
+        "days_since": 5,
+        "note": "Changed my mind, I don't want it any more."
+      }
+    },
+    {
+      "say": "Cy returns the raincoat",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 3,
+        "customer": "cy",
+        "item": "raincoat",
+        "days_since": 45,
+        "note": "Changed my mind."
+      }
+    },
+    {
+      "say": "Eli returns the running shoes",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 7,
+        "customer": "eli",
+        "item": "running shoes",
+        "days_since": 3,
+        "note": "Too small, I need a size up."
+      }
+    },
+    {
+      "say": "Fae returns the wool scarf",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 9,
+        "customer": "fae",
+        "item": "wool scarf",
+        "days_since": 10,
+        "note": "You sent me a green one, I ordered grey."
+      }
+    },
+    {
+      "say": "Gus returns the leather belt",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 12,
+        "customer": "gus",
+        "item": "leather belt",
+        "days_since": 2,
+        "note": "The colour is nothing like the photo on your site."
+      }
+    },
+    {
+      "say": "Hiro returns the backpack",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 15,
+        "customer": "hiro",
+        "item": "backpack",
+        "days_since": 20,
+        "note": "The zip broke on the first day. Really disappointed, this was a gift."
+      }
+    },
+    {
+      "say": "Isla returns the summer dress",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 18,
+        "customer": "isla",
+        "item": "summer dress",
+        "days_since": 6,
+        "note": "Fits badly around the shoulders."
+      }
+    },
+    {
+      "say": "Jax returns the hiking boots",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 21,
+        "customer": "jax",
+        "item": "hiking boots",
+        "days_since": 29,
+        "note": "Changed my mind, found a cheaper pair."
+      }
+    },
+    {
+      "say": "Kim returns the silk tie",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 24,
+        "customer": "kim",
+        "item": "silk tie",
+        "days_since": 1,
+        "note": "Arrived stained. This is the second time this has happened and I am furious."
+      }
+    },
+    {
+      "say": "Leo returns the rain boots",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 27,
+        "customer": "leo",
+        "item": "rain boots",
+        "days_since": 12,
+        "note": "Wrong item, I got children's boots."
+      }
+    },
+    {
+      "say": "Mia returns the knit sweater",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 30,
+        "customer": "mia",
+        "item": "knit sweater",
+        "days_since": 8,
+        "note": "Smaller than the size chart says."
+      }
+    },
+    {
+      "say": "Ned returns the sun hat",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 33,
+        "customer": "ned",
+        "item": "sun hat",
+        "days_since": 60,
+        "note": "Never wore it."
+      }
+    },
+    {
+      "say": "Ola returns the travel mug",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 36,
+        "customer": "ola",
+        "item": "travel mug",
+        "days_since": 4,
+        "note": "The lid leaks."
+      }
+    },
+    {
+      "say": "Pat returns the yoga mat",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 39,
+        "customer": "pat",
+        "item": "yoga mat",
+        "days_since": 7,
+        "note": "Not what I expected, it is much thinner than described."
+      }
+    },
+    {
+      "say": "Rae returns the gloves",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 42,
+        "customer": "rae",
+        "item": "gloves",
+        "days_since": 14,
+        "note": "Changed my mind."
+      }
+    },
+    {
+      "say": "Sam returns the watch strap",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 45,
+        "customer": "sam",
+        "item": "watch strap",
+        "days_since": 3,
+        "note": "The buckle snapped off. Absolutely unacceptable for the price."
+      }
+    },
+    {
+      "say": "Tess returns the linen trousers",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 48,
+        "customer": "tess",
+        "item": "linen trousers",
+        "days_since": 9,
+        "note": "Too long, need a shorter size."
+      }
+    },
+    {
+      "say": "Ugo returns the canvas tote",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 51,
+        "customer": "ugo",
+        "item": "canvas tote",
+        "days_since": 2,
+        "note": "Sent the wrong colour."
+      }
+    },
+    {
+      "say": "Vic returns the socks",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 54,
+        "customer": "vic",
+        "item": "socks",
+        "days_since": 11,
+        "note": "meh"
+      }
+    },
+    {
+      "say": "The owner sees returns by reason",
+      "as": "owner",
+      "report": "returns-by-reason"
+    },
+    {
+      "say": "The owner sees who is unhappy",
+      "as": "owner",
+      "report": "unhappy-customers"
+    },
+    {
+      "say": "The owner asks the memory about damage",
+      "as": "owner",
+      "recall": "returns",
+      "question": "which items arrived damaged?"
+    },
+    {
+      "say": "The owner asks the memory about sizing",
+      "as": "owner",
+      "recall": "returns",
+      "question": "which items run small?"
+    }
+  ]
+}

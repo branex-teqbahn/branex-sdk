@@ -1,0 +1,43 @@
+{
+  "steps": [
+    {
+      "say": "Ana signs in with your sign-in, and orders two sourdough loaves",
+      "as": "customer:ana",
+      "send": "Order",
+      "fields": {
+        "order": 1,
+        "item": "sourdough",
+        "qty": 2
+      }
+    },
+    {
+      "say": "Ana asks for a refund of her own order",
+      "as": "customer:ana",
+      "send": "Refund",
+      "fields": {
+        "order": 1,
+        "note": "One loaf was burnt."
+      }
+    },
+    {
+      "say": "Ben asks for a refund of Ana's order",
+      "as": "customer:ben",
+      "send": "Refund",
+      "fields": {
+        "order": 1,
+        "note": "Refund me instead."
+      }
+    },
+    {
+      "say": "A staff member, signed in as owner, sees the takings",
+      "as": "owner:mo",
+      "report": "takings"
+    },
+    {
+      "say": "The owner asks the memory about Ana",
+      "as": "owner:mo",
+      "recall": "customers",
+      "question": "who orders sourdough?"
+    }
+  ]
+}

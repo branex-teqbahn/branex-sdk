@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A security problem
+    url: https://github.com/branex-teqbahn/branex-sdk/security/advisories/new
+    about: Tell the Wrights privately, not in an issue. See SECURITY.md.
+  - name: How we work
+    url: https://github.com/branex-teqbahn/branex-sdk/blob/main/CODE_OF_CONDUCT.md
+    about: The Wrights write and own every line, so this repository takes no pull requests. Everything comes as an issue.

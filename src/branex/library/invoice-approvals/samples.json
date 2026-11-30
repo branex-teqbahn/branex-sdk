@@ -1,0 +1,37 @@
+{
+  "steps": [
+    {
+      "say": "The clerk enters a small software invoice",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 1,
+        "vendor": "Figma",
+        "amount_cents": 12000,
+        "description": "Monthly design software subscription, 8 seats"
+      }
+    },
+    {
+      "say": "The clerk enters a large consulting invoice",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 2,
+        "vendor": "Northwind Consulting",
+        "amount_cents": 90000,
+        "description": "Strategy workshop, two days"
+      }
+    },
+    {
+      "say": "The owner sees what waits for a person",
+      "as": "owner",
+      "report": "waiting-for-a-person"
+    },
+    {
+      "say": "The owner asks the memory about consulting",
+      "as": "owner",
+      "recall": "invoices",
+      "question": "what have we spent on consulting?"
+    }
+  ]
+}

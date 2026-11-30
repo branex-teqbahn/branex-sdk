@@ -1,0 +1,60 @@
+{
+  "steps": [
+    {
+      "say": "Ana borrows the drill for three days",
+      "as": "member:ana",
+      "send": "Borrow",
+      "fields": {
+        "tool": "drill",
+        "days": 3
+      }
+    },
+    {
+      "say": "Cy tries to return a drill he never borrowed",
+      "as": "member:cy",
+      "send": "Return",
+      "fields": {
+        "tool": "drill",
+        "note": "all good"
+      }
+    },
+    {
+      "say": "Ana returns the drill",
+      "as": "member:ana",
+      "send": "Return",
+      "fields": {
+        "tool": "drill",
+        "note": "Works fine, a bit dusty."
+      }
+    },
+    {
+      "say": "Ben borrows the ladder",
+      "as": "member:ben",
+      "send": "Borrow",
+      "fields": {
+        "tool": "ladder",
+        "days": 2
+      }
+    },
+    {
+      "say": "Ben returns the ladder, with a broken rung",
+      "as": "member:ben",
+      "send": "Return",
+      "fields": {
+        "tool": "ladder",
+        "note": "One rung snapped when I stood on it."
+      }
+    },
+    {
+      "say": "The keeper sees the fees",
+      "as": "keeper",
+      "report": "fees"
+    },
+    {
+      "say": "The keeper asks the memory about damage",
+      "as": "keeper",
+      "recall": "returns",
+      "question": "which tools came back damaged?"
+    }
+  ]
+}

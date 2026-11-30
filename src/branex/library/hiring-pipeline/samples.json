@@ -1,0 +1,35 @@
+{
+  "steps": [
+    {
+      "say": "A frontend engineer applies",
+      "as": "candidate:a1",
+      "send": "Application",
+      "fields": {
+        "id": 1,
+        "role": "Frontend engineer",
+        "summary": "Five years building React apps and a design system used by forty engineers."
+      }
+    },
+    {
+      "say": "Someone applies with almost nothing to go on",
+      "as": "candidate:a2",
+      "send": "Application",
+      "fields": {
+        "id": 2,
+        "role": "Generalist",
+        "summary": "I like people and I learn fast."
+      }
+    },
+    {
+      "say": "The reviewer sees the applications by team",
+      "as": "reviewer",
+      "report": "by-team"
+    },
+    {
+      "say": "The reviewer asks the memory about React",
+      "as": "reviewer",
+      "recall": "applications",
+      "question": "who has built React apps?"
+    }
+  ]
+}

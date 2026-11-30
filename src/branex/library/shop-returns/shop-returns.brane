@@ -1,0 +1,96 @@
+## FLOW
+name: Shop Returns
+desc: |
+  The returns desk logs each return with the days since the sale, from the shop's own till, and the
+  customer's own words. The decision model names the reason and the customer's tone; rules keep the
+  return window and the restocking fee.
+brane_id: shop-returns
+
+## POD
+commissioner: An online clothing shop
+domain: Retail / Returns
+acceptance_test: |
+  "Arrived with a torn seam" after 5 days: accepted, no restocking fee.
+  "Changed my mind" after 5 days: 15% restocking. "Didn't suit me" is too unclear for the model,
+  so it is refused for a person to read. Anything past 30 days is held for a person. The days come
+  from the shop's till, never from the customer: a message's content grants nothing.
+
+## MEMBRANE
+returns-desk may send    ReturnRequest
+owner        may recall  returns
+owner        may report  returns-by-reason, unhappy-customers
+
+## MESSAGES
+message: ReturnRequest
+fields: order_no: int, customer: text, item: text, days_since: int, note: text
+
+message: Accept
+fields: order_no: int, customer: text, item: text, reason: text, tone: text, restock_pct: float
+
+## CONSTANTS
+returns.days: 30
+restock.percent: 15 %
+
+## QUESTIONS
+question: reason
+type: choice
+about: item, note
+instructions: Why is the customer returning this?
+options: damaged = it arrived damaged or faulty, wrong-item = not what was ordered, wrong-size = the size or fit is wrong, not-as-described = it differs from the description, changed-mind = they no longer want it or don't like it
+
+question: tone
+type: choice
+about: note
+instructions: How does the customer sound in their note?
+options: calm = matter-of-fact or polite, disappointed = let down or sorry it went wrong, angry = furious or demanding or calling it unacceptable
+
+## GRAPHS
+graph: returns
+label: Returns
+description: |
+  Every return note: ask it what customers say about an item.
+
+## AGENTS
+agent: counter
+role: worker
+accepts: ReturnRequest
+sends: warehouse
+writes: returns
+ask ReturnRequest: reason, tone
+gate ReturnRequest: sure-of-reason, p = reason_p, owner = requests[order_no].sender
+on ReturnRequest: keep requests by order_no, remember returns, send Accept to warehouse
+figure Accept.restock_pct: restocking-fee, reason = reason, days = days_since, window = constants.returns.days, pct = constants.restock.percent
+
+agent: warehouse
+role: worker
+accepts: Accept
+on Accept: keep accepted by order_no
+
+## RULES
+rule: sure-of-reason
+file: rules/sure-of-reason.json
+
+rule: restocking-fee
+file: rules/restocking-fee.json
+
+## REPORTS
+report: returns-by-reason
+sql: |
+  SELECT reason, count(*) AS returns, round(avg(restock_pct), 1) AS restock_pct
+  FROM warehouse_accepted GROUP BY reason ORDER BY returns DESC
+
+report: unhappy-customers
+sql: |
+  SELECT order_no, customer, item, reason, tone FROM warehouse_accepted
+  WHERE tone = 'angry' ORDER BY order_no
+
+## NOTES
+note: who-decides
+text: |
+  The returns desk sends each return: the days since the sale come from the shop's till, so no
+  customer can type their way back inside the window. The model names the reason and the tone
+  (calm, disappointed or angry). Tone is a judgment, so it is a soft signal: unhappy-customers lists the
+  ones it calls angry, for the owner to read the note, and no rule acts on it. sure-of-reason needs 50%
+  on the reason, or a person reads the note. restocking-fee charges
+  restock.percent only for changed-mind, and nothing otherwise. Past returns.days the figure
+  can't answer, so the return is held for a person, never quietly refused.

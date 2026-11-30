@@ -1,0 +1,63 @@
+{
+  "id": "weekend-first",
+  "name": "Weekend volunteers first (1), others next (2)",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "w",
+      "type": "number?"
+    }
+  ],
+  "logic": {
+    "if": {
+      "op": "==",
+      "l": {
+        "var": "w"
+      },
+      "r": {
+        "null": null
+      }
+    },
+    "then": {
+      "null": null
+    },
+    "else": {
+      "if": {
+        "op": ">=",
+        "l": {
+          "var": "w"
+        },
+        "r": {
+          "const": 0.5
+        }
+      },
+      "then": {
+        "const": 1
+      },
+      "else": {
+        "const": 2
+      }
+    }
+  },
+  "output": "number?",
+  "tests": [
+    {
+      "in": {
+        "w": 0.9
+      },
+      "out": 1
+    },
+    {
+      "in": {
+        "w": 0.2
+      },
+      "out": 2
+    },
+    {
+      "in": {
+        "w": null
+      },
+      "out": null
+    }
+  ]
+}

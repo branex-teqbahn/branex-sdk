@@ -1,0 +1,274 @@
+{
+  "id": "response-time",
+  "name": "Response time in hours: 4 for any named risk; an ordinary repair by urgency, and within a day unless the model is sure it is ordinary",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "level",
+      "type": "number?"
+    },
+    {
+      "name": "risk",
+      "type": "verdict"
+    },
+    {
+      "name": "sure",
+      "type": "number?"
+    }
+  ],
+  "logic": {
+    "if": {
+      "op": "==",
+      "l": {
+        "var": "risk"
+      },
+      "r": {
+        "null": null
+      }
+    },
+    "then": {
+      "const": 4
+    },
+    "else": {
+      "if": {
+        "op": "==",
+        "l": {
+          "var": "risk"
+        },
+        "r": {
+          "verdict": "none"
+        }
+      },
+      "then": {
+        "if": {
+          "op": ">=",
+          "l": {
+            "var": "sure"
+          },
+          "r": {
+            "const": 0.8
+          }
+        },
+        "then": {
+          "if": {
+            "op": "==",
+            "l": {
+              "var": "level"
+            },
+            "r": {
+              "null": null
+            }
+          },
+          "then": {
+            "null": null
+          },
+          "else": {
+            "if": {
+              "op": ">=",
+              "l": {
+                "var": "level"
+              },
+              "r": {
+                "const": 2.3
+              }
+            },
+            "then": {
+              "const": 4
+            },
+            "else": {
+              "if": {
+                "op": ">=",
+                "l": {
+                  "var": "level"
+                },
+                "r": {
+                  "const": 1.7
+                }
+              },
+              "then": {
+                "const": 24
+              },
+              "else": {
+                "if": {
+                  "op": ">=",
+                  "l": {
+                    "var": "level"
+                  },
+                  "r": {
+                    "const": 1.0
+                  }
+                },
+                "then": {
+                  "const": 72
+                },
+                "else": {
+                  "const": 168
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "min": [
+            {
+              "if": {
+                "op": "==",
+                "l": {
+                  "var": "level"
+                },
+                "r": {
+                  "null": null
+                }
+              },
+              "then": {
+                "null": null
+              },
+              "else": {
+                "if": {
+                  "op": ">=",
+                  "l": {
+                    "var": "level"
+                  },
+                  "r": {
+                    "const": 2.3
+                  }
+                },
+                "then": {
+                  "const": 4
+                },
+                "else": {
+                  "if": {
+                    "op": ">=",
+                    "l": {
+                      "var": "level"
+                    },
+                    "r": {
+                      "const": 1.7
+                    }
+                  },
+                  "then": {
+                    "const": 24
+                  },
+                  "else": {
+                    "if": {
+                      "op": ">=",
+                      "l": {
+                        "var": "level"
+                      },
+                      "r": {
+                        "const": 1.0
+                      }
+                    },
+                    "then": {
+                      "const": 72
+                    },
+                    "else": {
+                      "const": 168
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "const": 24
+            }
+          ]
+        }
+      },
+      "else": {
+        "const": 4
+      }
+    }
+  },
+  "output": "number?",
+  "tests": [
+    {
+      "in": {
+        "level": 0.5,
+        "risk": "gas",
+        "sure": 0.6
+      },
+      "out": 4
+    },
+    {
+      "in": {
+        "level": 1.2,
+        "risk": "electrical",
+        "sure": 0.95
+      },
+      "out": 4
+    },
+    {
+      "in": {
+        "level": 1.2,
+        "risk": null,
+        "sure": null
+      },
+      "out": 4
+    },
+    {
+      "in": {
+        "level": 2.5,
+        "risk": "none",
+        "sure": 0.9
+      },
+      "out": 4
+    },
+    {
+      "in": {
+        "level": 1.8,
+        "risk": "none",
+        "sure": 0.9
+      },
+      "out": 24
+    },
+    {
+      "in": {
+        "level": 1.2,
+        "risk": "none",
+        "sure": 0.9
+      },
+      "out": 72
+    },
+    {
+      "in": {
+        "level": 0.4,
+        "risk": "none",
+        "sure": 0.95
+      },
+      "out": 168
+    },
+    {
+      "in": {
+        "level": 1.2,
+        "risk": "none",
+        "sure": 0.7
+      },
+      "out": 24
+    },
+    {
+      "in": {
+        "level": 2.5,
+        "risk": "none",
+        "sure": 0.7
+      },
+      "out": 4
+    },
+    {
+      "in": {
+        "level": 1.2,
+        "risk": "none",
+        "sure": null
+      },
+      "out": 24
+    },
+    {
+      "in": {
+        "level": null,
+        "risk": "none",
+        "sure": 0.9
+      },
+      "out": null
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "price-of",
+  "name": "The item's price from the price list; no price, and the order waits for a person",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "price",
+      "type": "number?"
+    }
+  ],
+  "logic": {
+    "var": "price"
+  },
+  "output": "number?",
+  "tests": [
+    {
+      "in": {
+        "price": 850
+      },
+      "out": 850
+    },
+    {
+      "in": {
+        "price": null
+      },
+      "out": null
+    }
+  ]
+}

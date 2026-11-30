@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" role="img" aria-labelledby="t d">
+  <title id="t">One order flows through a Brane; a stranger is refused at the membrane</title>
+  <desc id="d">customer:ana sends an Order. It crosses the membrane to counter, which sends Bake to baker and Paid to ledger, with the amount worked out by a rule. baker sends Baked to courier, courier sends Delivered to ledger. A stranger sends a Refund and is refused at the membrane, unread. Every step is written to the journal.</desc>
+  <style>
+    :root { --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --card:#ffffff; --accent:#1f7a6d; --soft:#eef6f4; --turn:#b8651b; --turnsoft:#fbefe2; --deny:#b3261e; }
+    @media (prefers-color-scheme: dark) { :root { --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --card:#1b1f24; --accent:#4fb8a8; --soft:#13282a; --turn:#f0a050; --turnsoft:#2d2116; --deny:#f2867c; } }
+    text { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; fill: var(--muted); }
+    .lab { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; }
+    .cap { font-size: 12px; letter-spacing: .1em; font-weight: 600; fill: var(--muted); }
+    .dome { fill: var(--soft); stroke: var(--accent); stroke-width: 3; }
+    .edge { stroke: var(--line); stroke-width: 2; fill: none; }
+    .actor { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+    .sender { fill: var(--card); stroke: var(--muted); stroke-width: 1.5; }
+    .rule { fill: var(--turnsoft); stroke: var(--turn); stroke-width: 2; }
+    .ruleflash { fill: var(--turn); }
+    .denyflash { stroke: var(--deny); stroke-width: 6; fill: none; }
+    .dot { fill: var(--accent); }
+    .bad { fill: var(--deny); }
+    .j { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; fill: var(--ink); }
+    .jt { fill: var(--turn); } .jr { fill: var(--deny); }
+    .panel { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+  </style>
+<rect class="sender" x="16" y="104" width="118" height="32" rx="16"/><text class="lab" x="75" y="125" text-anchor="middle">customer:ana</text>
+<rect class="sender" x="16" y="264" width="118" height="32" rx="16"/><text class="lab" x="75" y="285" text-anchor="middle">stranger</text>
+<path class="dome" d="M200 360 C 170 250, 170 120, 230 40 L 700 40 C 760 120, 760 250, 730 360 Z"/>
+<text class="cap" x="250" y="66" style="fill:var(--accent)">THE BRANE</text>
+<path class="edge" d="M134 120 C 220 120, 250 200, 308 200"/>
+<path class="edge" d="M346 186 L 462 118"/>
+<path class="edge" d="M346 214 L 460 262"/>
+<path class="edge" d="M500 262 L 608 286"/>
+<path class="edge" d="M502 110 L 608 110"/>
+<path class="edge" d="M630 132 L 630 268"/>
+<path class="edge" d="M134 280 L 182 280" stroke-dasharray="4 4"/>
+<text class="m" x="232" y="150">Order</text>
+<text class="m" x="375" y="149">Bake</text>
+<text class="m" x="537" y="96">Baked</text>
+<text class="m" x="658" y="200">Delivered</text>
+<text class="m" x="466" y="304">Paid</text>
+<text class="m" x="136" y="268">Refund</text>
+<path class="rule" d="M480 244 l20 18 l-20 18 l-20 -18 z"/>
+<path class="ruleflash" opacity="0" d="M480 244 l20 18 l-20 18 l-20 -18 z"><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0.0000;0.2214;0.2286;0.3286;1.0000"/></path>
+<text class="m" x="506" y="256" style="fill:var(--turn)">figure</text><text class="m" x="506" y="272">order-total</text>
+<circle class="actor" cx="330" cy="200" r="22"/><text class="lab" x="330" y="240" text-anchor="middle">counter</text>
+<circle class="actor" cx="480" cy="110" r="22"/><text class="lab" x="480" y="150" text-anchor="middle">baker</text>
+<circle class="actor" cx="630" cy="110" r="22"/><text class="lab" x="630" y="150" text-anchor="middle">courier</text>
+<circle class="actor" cx="630" cy="290" r="22"/><text class="lab" x="630" y="330" text-anchor="middle">ledger</text>
+<path class="denyflash" opacity="0" d="M188 250 C 182 270, 182 290, 188 310"><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;0;0" keyTimes="0.0000;0.7071;0.7143;0.8286;1.0000"/></path>
+<circle class="dot" r="6" opacity="0"><animateMotion dur="7.0s" repeatCount="indefinite" path="M134 120 C 220 120, 250 200, 308 200" keyPoints="0;0;1;1" keyTimes="0.0000;0.0000;0.1429;1.0000" calcMode="linear"/><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.0000;0.0029;0.1429;0.1457;1.0000"/></circle>
+<circle class="dot" r="6" opacity="0"><animateMotion dur="7.0s" repeatCount="indefinite" path="M346 186 L 462 118" keyPoints="0;0;1;1" keyTimes="0.0000;0.1500;0.2714;1.0000" calcMode="linear"/><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.1500;0.1529;0.2714;0.2743;1.0000"/></circle>
+<circle class="dot" r="6" opacity="0"><animateMotion dur="7.0s" repeatCount="indefinite" path="M346 214 L 460 262" keyPoints="0;0;1;1" keyTimes="0.0000;0.1500;0.2214;1.0000" calcMode="linear"/><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.1500;0.1529;0.2214;0.2243;1.0000"/></circle>
+<circle class="dot" r="6" opacity="0"><animateMotion dur="7.0s" repeatCount="indefinite" path="M500 262 L 608 286" keyPoints="0;0;1;1" keyTimes="0.0000;0.2429;0.3429;1.0000" calcMode="linear"/><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.2429;0.2457;0.3429;0.3457;1.0000"/></circle>
+<circle class="dot" r="6" opacity="0"><animateMotion dur="7.0s" repeatCount="indefinite" path="M502 110 L 608 110" keyPoints="0;0;1;1" keyTimes="0.0000;0.2929;0.4286;1.0000" calcMode="linear"/><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.2929;0.2957;0.4286;0.4314;1.0000"/></circle>
+<circle class="dot" r="6" opacity="0"><animateMotion dur="7.0s" repeatCount="indefinite" path="M630 132 L 630 268" keyPoints="0;0;1;1" keyTimes="0.0000;0.4357;0.5714;1.0000" calcMode="linear"/><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.4357;0.4386;0.5714;0.5743;1.0000"/></circle>
+<circle class="bad" r="6" opacity="0"><animateMotion dur="7.0s" repeatCount="indefinite" path="M134 280 L 182 280" keyPoints="0;0;1;1" keyTimes="0.0000;0.6143;0.7143;1.0000" calcMode="linear"/><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.6143;0.6171;0.7143;0.7171;1.0000"/></circle>
+<circle class="bad" r="6" opacity="0"><animateMotion dur="7.0s" repeatCount="indefinite" path="M182 280 L 110 300" keyPoints="0;0;1;1" keyTimes="0.0000;0.7143;0.8000;1.0000" calcMode="linear"/><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0.0000;0.7143;0.7171;0.8000;0.8029;1.0000"/></circle>
+<rect class="panel" x="760" y="40" width="190" height="320" rx="10"/>
+<text class="cap" x="776" y="66">JOURNAL</text>
+<g opacity="0"><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0.0000;0.1429;0.1571;0.9571;1.0000"/><text class="j" x="776" y="94">#1  Order  qty=2</text><text class="m" style="font-size:11px" x="790" y="110">customer:ana → counter</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0.0000;0.2857;0.3000;0.9571;1.0000"/><text class="j" x="776" y="138">#2  Bake</text><text class="m" style="font-size:11px" x="790" y="154">counter → baker</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0.0000;0.3429;0.3571;0.9571;1.0000"/><text class="j jt" x="776" y="182">#3  Paid  cents=1700</text><text class="m" style="font-size:11px" x="790" y="198">counter → ledger</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0.0000;0.4286;0.4429;0.9571;1.0000"/><text class="j" x="776" y="226">#4  Baked</text><text class="m" style="font-size:11px" x="790" y="242">baker → courier</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0.0000;0.5714;0.5857;0.9571;1.0000"/><text class="j" x="776" y="270">#5  Delivered</text><text class="m" style="font-size:11px" x="790" y="286">courier → ledger</text></g>
+<g opacity="0"><animate attributeName="opacity" dur="7.0s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0.0000;0.7143;0.7286;0.9571;1.0000"/><text class="j jr" x="776" y="314">#6  Refund  REFUSED</text><text class="m" style="font-size:11px" x="790" y="330">stranger · unread</text></g>
+</svg>

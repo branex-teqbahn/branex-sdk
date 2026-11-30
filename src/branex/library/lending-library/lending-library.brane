@@ -1,0 +1,97 @@
+## FLOW
+name: Tool Library
+desc: |
+  Members borrow tools and bring them back with a note. The decision model reads the note and
+  names the tool's condition; a rule sets any fee. Only the member who borrowed may return.
+brane_id: lending-library
+
+## POD
+commissioner: A community tool library
+domain: Sharing / Lending
+acceptance_test: |
+  Ana borrows the drill and returns it "works fine, a bit dusty": no fee.
+  Ben returns the ladder "one rung snapped": a fee. Cy can't return Ana's drill.
+
+## MEMBRANE
+member:*     may send    Borrow, Return
+keeper       may recall  returns
+keeper       may report  on-loan, fees
+
+## MESSAGES
+message: Borrow
+fields: tool: text, days: int
+
+message: Return
+fields: tool: text, note: text
+
+message: Fee
+fields: tool: text, condition: text, cents: int
+
+## CONSTANTS
+currency: USD
+replace.drill: 40.00 USD
+replace.ladder: 90.00 USD
+replace.saw: 60.00 USD
+
+## QUESTIONS
+question: condition
+type: choice
+about: note
+instructions: What condition is the tool in, from the note the member wrote?
+options: good = as good as before or just dusty, worn = worn from normal use such as scuffs or a dull edge, damaged = a part is chipped or bent or loose but the tool still works, broken = it no longer works or a part has broken off or snapped
+
+## GRAPHS
+graph: returns
+label: Returns
+description: |
+  Every return note: ask it how a tool has been treated over time.
+
+## AGENTS
+agent: desk
+role: worker
+accepts: Borrow, Return
+sends: till
+writes: returns
+gate Borrow: known-tool, price = constants.replace[tool]
+on Borrow: keep loans by tool
+ask Return: condition
+gate Return: own-loan, owner = loans[tool].sender
+on Return: keep returns by tool, remember returns, send Fee to till
+figure Fee.cents: condition-fee, condition = condition, sure = condition_p, replace = constants.replace[tool]
+
+agent: till
+role: worker
+accepts: Fee
+on Fee: keep fees by tool
+
+## RULES
+rule: known-tool
+file: rules/known-tool.json
+
+rule: own-loan
+file: rules/own-loan.json
+
+rule: condition-fee
+file: rules/condition-fee.json
+
+## REPORTS
+report: on-loan
+sql: |
+  SELECT l.tool, l.sender AS member, l.days FROM desk_loans l
+  LEFT JOIN desk_returns r ON r.tool = l.tool WHERE r.tool IS NULL ORDER BY l.tool
+
+report: fees
+sql: |
+  SELECT f.seq, f.tool, f.condition, f.cents / any_value(c.scale) AS fee, any_value(c.unit) AS currency
+  FROM "Fee" f CROSS JOIN (SELECT scale, unit FROM constants WHERE name = 'currency') c
+  GROUP BY f.seq, f.tool, f.condition, f.cents ORDER BY f.seq
+
+## NOTES
+note: who-decides
+text: |
+  The model reads the return note and names the condition: good, worn, damaged or broken. It names
+  well but judges poorly, so the fee follows the name: nothing for good or worn, half the replacement
+  price for damaged, the full price for broken. A damaged or broken tool the model is less than 60%
+  sure of is held for the keeper to look at, never charged on a guess. known-tool lends only tools
+  the library has a replacement price for. own-loan lets only the borrower return a tool. Every fee
+  is kept, one per return: the fees report reads them all.

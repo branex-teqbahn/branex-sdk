@@ -1,0 +1,202 @@
+{
+  "about": "A term of tutoring requests: exams coming up get longer sessions, everything else an hour.",
+  "steps": [
+    {
+      "say": "Sam asks for help",
+      "as": "student:sam",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 1,
+        "note": "I keep getting quadratic equations wrong and my exam is next week."
+      }
+    },
+    {
+      "say": "Lee asks for help",
+      "as": "student:lee",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 2,
+        "note": "Can you help me get better at writing essays?"
+      }
+    },
+    {
+      "say": "Ana asks for help",
+      "as": "student:ana",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 3,
+        "note": "I do not understand photosynthesis for my biology test on Friday."
+      }
+    },
+    {
+      "say": "Ben asks for help",
+      "as": "student:ben",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 4,
+        "note": "I want to practise speaking French."
+      }
+    },
+    {
+      "say": "Cy asks for help",
+      "as": "student:cy",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 5,
+        "note": "I never know how to plan my revision."
+      }
+    },
+    {
+      "say": "Dia asks for help",
+      "as": "student:dia",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 6,
+        "note": "Help with fractions please."
+      }
+    },
+    {
+      "say": "Eo asks for help",
+      "as": "student:eo",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 7,
+        "note": "Chemistry mock exam in three days, balancing equations is hard."
+      }
+    },
+    {
+      "say": "Fin asks for help",
+      "as": "student:fin",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 8,
+        "note": "My personal statement for university needs work."
+      }
+    },
+    {
+      "say": "Gia asks for help",
+      "as": "student:gia",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 9,
+        "note": "Spanish verbs, I keep mixing them up. Test on Monday."
+      }
+    },
+    {
+      "say": "Hal asks for help",
+      "as": "student:hal",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 10,
+        "note": "I get distracted and cannot focus when studying."
+      }
+    },
+    {
+      "say": "Ida asks for help",
+      "as": "student:ida",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 11,
+        "note": "Physics: forces and motion, I have a final next week."
+      }
+    },
+    {
+      "say": "Jun asks for help",
+      "as": "student:jun",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 12,
+        "note": "I need to read more and understand novels better."
+      }
+    },
+    {
+      "say": "Kai asks for help",
+      "as": "student:kai",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 13,
+        "note": "German vocabulary for my holiday."
+      }
+    },
+    {
+      "say": "Liv asks for help",
+      "as": "student:liv",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 14,
+        "note": "Algebra homework, nothing urgent."
+      }
+    },
+    {
+      "say": "Mo asks for help",
+      "as": "student:mo",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 15,
+        "note": "I have five exams in two weeks and do not know where to start."
+      }
+    },
+    {
+      "say": "Nia asks for help",
+      "as": "student:nia",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 16,
+        "note": "Poetry analysis for English coursework."
+      }
+    },
+    {
+      "say": "Oli asks for help",
+      "as": "student:oli",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 17,
+        "note": "help"
+      }
+    },
+    {
+      "say": "Pax asks for help",
+      "as": "student:pax",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 18,
+        "note": "Statistics for my nursing course exam next Thursday."
+      }
+    },
+    {
+      "say": "Qi asks for help",
+      "as": "student:qi",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 19,
+        "note": "Learning Mandarin characters."
+      }
+    },
+    {
+      "say": "Rex asks for help",
+      "as": "student:rex",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 20,
+        "note": "Geometry proofs."
+      }
+    },
+    {
+      "say": "The tutor sees sessions by subject",
+      "as": "tutor",
+      "report": "sessions-by-subject"
+    },
+    {
+      "say": "The tutor asks who has an exam coming up",
+      "as": "tutor",
+      "recall": "requests",
+      "question": "who has an exam coming up?"
+    },
+    {
+      "say": "The tutor asks about languages",
+      "as": "tutor",
+      "recall": "requests",
+      "question": "who is learning a language?"
+    }
+  ]
+}

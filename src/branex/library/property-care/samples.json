@@ -1,0 +1,35 @@
+{
+  "steps": [
+    {
+      "say": "A tenant reports water coming through the ceiling",
+      "as": "tenant:4b",
+      "send": "Repair",
+      "fields": {
+        "id": 1,
+        "unit": "4B",
+        "problem": "Water is dripping through the kitchen ceiling from the flat above."
+      }
+    },
+    {
+      "say": "Another tenant reports a loose cupboard hinge",
+      "as": "tenant:7a",
+      "send": "Repair",
+      "fields": {
+        "id": 2,
+        "unit": "7A",
+        "problem": "A kitchen cupboard door hinge is loose."
+      }
+    },
+    {
+      "say": "The manager sees the open jobs",
+      "as": "manager",
+      "report": "open-jobs"
+    },
+    {
+      "say": "The manager asks the memory about leaks",
+      "as": "manager",
+      "recall": "repairs",
+      "question": "anything about water or leaks?"
+    }
+  ]
+}

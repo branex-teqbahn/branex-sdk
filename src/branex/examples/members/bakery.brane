@@ -1,0 +1,141 @@
+## FLOW
+name: Corner Bakery
+desc: |
+  Takes orders, bakes, delivers, keeps the books, and remembers its customers.
+brane_id: members-bakery
+
+## POD
+commissioner: Ana's Bakery
+domain: Retail / Food
+acceptance_test: |
+  An order is baked and delivered. A refund for someone else's order is refused.
+
+## MEMBRANE
+customer:*   may send  Order, Refund
+supplier     may send  Restock
+owner:*      may send  Menu, Close
+owner:*      may recall  customers, menu
+owner:*      may report  sales-by-item, takings, best-customers
+
+## MEMBERS
+issuer: https://bakery.example.com
+audience: members-bakery
+secret: registered
+sender: customer:{sub}
+roles: claim role, staff -> owner
+require: yes
+
+## MESSAGES
+message: Order
+fields: order: int, item: text, qty: int
+
+message: Refund
+fields: order: int, note: text
+
+message: Restock
+fields: flour_kg: int
+
+message: Menu
+fields: item: text, note: text
+
+message: Close
+
+message: Bake
+fields: order: int, item: text, qty: int, price_cents: int
+
+message: Baked
+fields: order: int
+
+message: Delivered
+fields: order: int
+
+message: Paid
+fields: order: int, cents: int
+
+## CONSTANTS
+currency: USD
+price.sourdough: 8.50 USD
+price.croissant: 3.75 USD
+price.rye: 6.50 USD
+
+## GRAPHS
+graph: customers
+label: Customers
+description: |
+  One memory per customer: what they order, when, and what they said.
+
+graph: menu
+label: Menu
+description: |
+  The items and how each is made. Prices live in the constants, where only your key changes them.
+
+## AGENTS
+agent: counter
+role: worker
+accepts: Order, Refund, Close
+sends: baker, ledger
+writes: customers
+on Order: keep orders by order, remember customers, send Bake to baker, send Paid to ledger
+gate Order: new-order, owner = orders[order].sender
+on Refund: keep refunds by order
+gate Refund: refund-own-order, owner = orders[order].sender
+figure Bake.price_cents: price-of, price = constants.price[item]
+figure Paid.cents: order-total, price_cents = constants.price[item]
+
+agent: menu-keeper
+role: worker
+accepts: Menu
+writes: menu
+on Menu: remember menu
+
+agent: baker
+role: worker
+accepts: Bake, Restock
+sends: courier
+on Bake: send Baked to courier
+on Restock: keep restocks by flour_kg
+
+agent: courier
+role: worker
+accepts: Baked
+sends: ledger
+on Baked: send Delivered to ledger
+
+agent: ledger
+role: worker
+accepts: Paid, Delivered
+on Paid: keep payments by order
+on Delivered: keep deliveries by order
+
+## RULES
+rule: new-order
+file: rules/new-order.json
+
+rule: refund-own-order
+file: rules/refund-own-order.json
+
+rule: order-total
+file: rules/order-total.json
+
+rule: price-of
+file: rules/price-of.json
+
+## REPORTS
+report: sales-by-item
+sql: |
+  SELECT item, count(*) AS orders, sum(qty) AS pieces
+  FROM "Order" GROUP BY item ORDER BY pieces DESC
+
+report: takings
+sql: |
+  SELECT count(*) AS payments, sum(p.cents) / any_value(c.scale) AS amount, any_value(c.unit) AS currency
+  FROM "Paid" p CROSS JOIN (SELECT scale, unit FROM constants WHERE name = 'currency') c
+
+report: best-customers
+sql: |
+  SELECT sender AS customer, count(*) AS orders, sum(qty) AS pieces
+  FROM "Order" GROUP BY sender ORDER BY orders DESC, pieces DESC
+
+## NOTES
+note: owner_is_sender
+text: An order belongs to whoever sent it, never to what a message claims.

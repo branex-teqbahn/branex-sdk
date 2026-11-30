@@ -1,0 +1,62 @@
+[
+  {
+    "name": "help-desk",
+    "domain": "Service and support",
+    "line": "Routes tickets to the right team with a priority; holds what the model isn't sure of"
+  },
+  {
+    "name": "pet-clinic",
+    "domain": "Service and support",
+    "line": "Sorts visit requests by kind and how soon; a person sees anything for today"
+  },
+  {
+    "name": "property-care",
+    "domain": "Service and support",
+    "line": "Turns tenants' repair requests into jobs for the right trade, with a response time"
+  },
+  {
+    "name": "invoice-approvals",
+    "domain": "Commerce and money",
+    "line": "Approves ordinary invoices under your limit; anything with a warning sign goes to a person"
+  },
+  {
+    "name": "lending-library",
+    "domain": "Commerce and money",
+    "line": "Lends tools to members; reads the return note and sets any fee"
+  },
+  {
+    "name": "shop-returns",
+    "domain": "Commerce and money",
+    "line": "Reads why a customer returns something; a rule sets the restocking fee"
+  },
+  {
+    "name": "hiring-pipeline",
+    "domain": "People and work",
+    "line": "Routes applications to the right team's reviewer; the model never rejects anyone"
+  },
+  {
+    "name": "volunteer-match",
+    "domain": "People and work",
+    "line": "Places volunteers where their skills fit, and remembers what each can do"
+  },
+  {
+    "name": "tutoring",
+    "domain": "People and work",
+    "line": "Books tutoring sessions at the right length, and remembers what each student found hard"
+  },
+  {
+    "name": "field-inspections",
+    "domain": "Operations",
+    "line": "Classifies hazards from inspectors' notes and sets the fix-by date"
+  },
+  {
+    "name": "event-bookings",
+    "domain": "Operations",
+    "line": "Books events within capacity, works out the deposit, and flags special needs"
+  },
+  {
+    "name": "inventory-reorder",
+    "domain": "Operations",
+    "line": "Turns stock counts into reorders, and reads staff notes for problems"
+  }
+]

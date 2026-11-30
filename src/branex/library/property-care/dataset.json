@@ -1,0 +1,205 @@
+{
+  "about": "A month of repair requests across one building: leaks, sparks, cold radiators, and the odd scuff.",
+  "steps": [
+    {
+      "say": "The tenant in 4B reports: water is dripping through the kitchen ceiling from the flat above",
+      "as": "tenant:4b",
+      "send": "Repair",
+      "fields": {
+        "id": 1,
+        "unit": "4B",
+        "problem": "Water is dripping through the kitchen ceiling from the flat above."
+      }
+    },
+    {
+      "say": "The tenant in 7A reports: a kitchen cupboard door hinge is loose",
+      "as": "tenant:7a",
+      "send": "Repair",
+      "fields": {
+        "id": 2,
+        "unit": "7A",
+        "problem": "A kitchen cupboard door hinge is loose."
+      }
+    },
+    {
+      "say": "The tenant in 2C reports: no hot water since last night, the boiler shows an error",
+      "as": "tenant:2c",
+      "send": "Repair",
+      "fields": {
+        "id": 3,
+        "unit": "2C",
+        "problem": "No hot water since last night, the boiler shows an error."
+      }
+    },
+    {
+      "say": "The tenant in 5D reports: the bathroom light flickers and the switch feels hot",
+      "as": "tenant:5d",
+      "send": "Repair",
+      "fields": {
+        "id": 4,
+        "unit": "5D",
+        "problem": "The bathroom light flickers and the switch feels hot."
+      }
+    },
+    {
+      "say": "The tenant in 1A reports: there are mice droppings under the sink",
+      "as": "tenant:1a",
+      "send": "Repair",
+      "fields": {
+        "id": 5,
+        "unit": "1A",
+        "problem": "There are mice droppings under the sink."
+      }
+    },
+    {
+      "say": "The tenant in 3B reports: the fridge stopped cooling and food is going off",
+      "as": "tenant:3b",
+      "send": "Repair",
+      "fields": {
+        "id": 6,
+        "unit": "3B",
+        "problem": "The fridge stopped cooling and food is going off."
+      }
+    },
+    {
+      "say": "The tenant in 6C reports: the front door lock is stiff and hard to turn",
+      "as": "tenant:6c",
+      "send": "Repair",
+      "fields": {
+        "id": 7,
+        "unit": "6C",
+        "problem": "The front door lock is stiff and hard to turn."
+      }
+    },
+    {
+      "say": "The tenant in 8A reports: the toilet keeps running after flushing",
+      "as": "tenant:8a",
+      "send": "Repair",
+      "fields": {
+        "id": 8,
+        "unit": "8A",
+        "problem": "The toilet keeps running after flushing."
+      }
+    },
+    {
+      "say": "The tenant in 2A reports: sparks came out of the socket when I plugged in the kettle",
+      "as": "tenant:2a",
+      "send": "Repair",
+      "fields": {
+        "id": 9,
+        "unit": "2A",
+        "problem": "Sparks came out of the socket when I plugged in the kettle."
+      }
+    },
+    {
+      "say": "The tenant in 9D reports: the radiators in the bedroom stay cold",
+      "as": "tenant:9d",
+      "send": "Repair",
+      "fields": {
+        "id": 10,
+        "unit": "9D",
+        "problem": "The radiators in the bedroom stay cold."
+      }
+    },
+    {
+      "say": "The tenant in 5A reports: a window will not close properly and it is cold",
+      "as": "tenant:5a",
+      "send": "Repair",
+      "fields": {
+        "id": 11,
+        "unit": "5A",
+        "problem": "A window will not close properly and it is cold."
+      }
+    },
+    {
+      "say": "The tenant in 7C reports: the washing machine leaks water onto the floor",
+      "as": "tenant:7c",
+      "send": "Repair",
+      "fields": {
+        "id": 12,
+        "unit": "7C",
+        "problem": "The washing machine leaks water onto the floor."
+      }
+    },
+    {
+      "say": "The tenant in 3D reports: a small scuff on the hallway wall",
+      "as": "tenant:3d",
+      "send": "Repair",
+      "fields": {
+        "id": 13,
+        "unit": "3D",
+        "problem": "A small scuff on the hallway wall."
+      }
+    },
+    {
+      "say": "The tenant in 6A reports: the shower drain is blocked and the water does not go down",
+      "as": "tenant:6a",
+      "send": "Repair",
+      "fields": {
+        "id": 14,
+        "unit": "6A",
+        "problem": "The shower drain is blocked and the water does not go down."
+      }
+    },
+    {
+      "say": "The tenant in 8C reports: smell of gas near the cooker",
+      "as": "tenant:8c",
+      "send": "Repair",
+      "fields": {
+        "id": 15,
+        "unit": "8C",
+        "problem": "Smell of gas near the cooker."
+      }
+    },
+    {
+      "say": "The tenant in 9A reports: the smoke alarm beeps every minute",
+      "as": "tenant:9a",
+      "send": "Repair",
+      "fields": {
+        "id": 16,
+        "unit": "9A",
+        "problem": "The smoke alarm beeps every minute."
+      }
+    },
+    {
+      "say": "The manager marks the ceiling leak done",
+      "as": "manager",
+      "send": "Done",
+      "fields": {
+        "id": 1,
+        "note": "Plumber fixed the pipe upstairs"
+      }
+    },
+    {
+      "say": "The manager marks the hot water done",
+      "as": "manager",
+      "send": "Done",
+      "fields": {
+        "id": 3,
+        "note": "Boiler pressure reset"
+      }
+    },
+    {
+      "say": "The manager sees the open jobs",
+      "as": "manager",
+      "report": "open-jobs"
+    },
+    {
+      "say": "The manager sees the repairs by unit",
+      "as": "manager",
+      "report": "repairs-by-unit"
+    },
+    {
+      "say": "The manager asks the memory about water",
+      "as": "manager",
+      "recall": "repairs",
+      "question": "anything about water or leaks?"
+    },
+    {
+      "say": "The manager asks the memory about danger",
+      "as": "manager",
+      "recall": "repairs",
+      "question": "anything that could be dangerous?"
+    }
+  ]
+}

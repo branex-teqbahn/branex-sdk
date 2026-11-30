@@ -1,0 +1,258 @@
+{
+  "about": "A month of invoices for a small agency: routine software and supplies, big consulting bills, and two that look wrong.",
+  "steps": [
+    {
+      "say": "The clerk enters Pixelboard's invoice for $120.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 1,
+        "vendor": "Pixelboard",
+        "amount_cents": 12000,
+        "description": "Monthly design software subscription, 8 seats"
+      }
+    },
+    {
+      "say": "The clerk enters Northwind Consulting's invoice for $900.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 2,
+        "vendor": "Northwind Consulting",
+        "amount_cents": 90000,
+        "description": "Strategy workshop, two days"
+      }
+    },
+    {
+      "say": "The clerk enters Paper Mill Supply's invoice for $86.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 3,
+        "vendor": "Paper Mill Supply",
+        "amount_cents": 8600,
+        "description": "Printer paper and toner for the office"
+      }
+    },
+    {
+      "say": "The clerk enters Blue Line Rail's invoice for $243.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 4,
+        "vendor": "Blue Line Rail",
+        "amount_cents": 24300,
+        "description": "Train tickets for the sales team to the trade fair"
+      }
+    },
+    {
+      "say": "The clerk enters CityNet Fibre's invoice for $79.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 5,
+        "vendor": "CityNet Fibre",
+        "amount_cents": 7900,
+        "description": "Office internet, monthly"
+      }
+    },
+    {
+      "say": "The clerk enters Hotel Arlen's invoice for $418.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 6,
+        "vendor": "Hotel Arlen",
+        "amount_cents": 41800,
+        "description": "Three nights for two staff at the trade fair"
+      }
+    },
+    {
+      "say": "The clerk enters ChatterBox's invoice for $67.50",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 7,
+        "vendor": "ChatterBox",
+        "amount_cents": 6750,
+        "description": "Team chat subscription, monthly"
+      }
+    },
+    {
+      "say": "The clerk enters J. Okafor Design's invoice for $320.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 8,
+        "vendor": "J. Okafor Design",
+        "amount_cents": 32000,
+        "description": "Freelance illustrations for the website"
+      }
+    },
+    {
+      "say": "The clerk enters Volt Energy's invoice for $214.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 9,
+        "vendor": "Volt Energy",
+        "amount_cents": 21400,
+        "description": "Office electricity, quarterly"
+      }
+    },
+    {
+      "say": "The clerk enters Desk & Co's invoice for $489.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 10,
+        "vendor": "Desk & Co",
+        "amount_cents": 48900,
+        "description": "Two standing desks"
+      }
+    },
+    {
+      "say": "The clerk enters CodeHarbor's invoice for $44.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 11,
+        "vendor": "CodeHarbor",
+        "amount_cents": 4400,
+        "description": "Code hosting, monthly"
+      }
+    },
+    {
+      "say": "The clerk enters Quick Gift Cards Ltd's invoice for $450.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 12,
+        "vendor": "Quick Gift Cards Ltd",
+        "amount_cents": 45000,
+        "description": "Gift cards, urgent, pay today to this new account"
+      }
+    },
+    {
+      "say": "The clerk enters Brightside Translations's invoice for $155.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 13,
+        "vendor": "Brightside Translations",
+        "amount_cents": 15500,
+        "description": "Translating the product guide into Spanish"
+      }
+    },
+    {
+      "say": "The clerk enters SkyHop Airlines's invoice for $612.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 14,
+        "vendor": "SkyHop Airlines",
+        "amount_cents": 61200,
+        "description": "Return flights for the founder to a client meeting"
+      }
+    },
+    {
+      "say": "The clerk enters Paper Mill Supply's invoice for $32.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 15,
+        "vendor": "Paper Mill Supply",
+        "amount_cents": 3200,
+        "description": "Pens and notebooks"
+      }
+    },
+    {
+      "say": "The clerk enters Atlas Legal LLP's invoice for $1,500.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 16,
+        "vendor": "Atlas Legal LLP",
+        "amount_cents": 150000,
+        "description": "Contract review for the new office lease"
+      }
+    },
+    {
+      "say": "The clerk enters Phoneline Plus's invoice for $59.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 17,
+        "vendor": "Phoneline Plus",
+        "amount_cents": 5900,
+        "description": "Office phone line, monthly"
+      }
+    },
+    {
+      "say": "The clerk enters Unknown Vendor 4471's invoice for $99.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 18,
+        "vendor": "Unknown Vendor 4471",
+        "amount_cents": 9900,
+        "description": "Services rendered"
+      }
+    },
+    {
+      "say": "The clerk enters Canvas Suite's invoice for $89.99",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 19,
+        "vendor": "Canvas Suite",
+        "amount_cents": 8999,
+        "description": "Design tools, monthly"
+      }
+    },
+    {
+      "say": "The clerk enters Café Lume's invoice for $28.00",
+      "as": "clerk",
+      "send": "Invoice",
+      "fields": {
+        "id": 20,
+        "vendor": "Café Lume",
+        "amount_cents": 2800,
+        "description": "Coffee beans for the office"
+      }
+    },
+    {
+      "say": "The owner reviews the workshop and approves it herself",
+      "as": "owner",
+      "send": "Override",
+      "fields": {
+        "id": 2,
+        "vendor": "Northwind Consulting",
+        "amount_cents": 90000,
+        "category": "contractors"
+      }
+    },
+    {
+      "say": "The owner sees what waits for a person",
+      "as": "owner",
+      "report": "waiting-for-a-person"
+    },
+    {
+      "say": "The owner sees spend by category",
+      "as": "owner",
+      "report": "spend-by-category"
+    },
+    {
+      "say": "The owner asks the memory about travel",
+      "as": "owner",
+      "recall": "invoices",
+      "question": "what did the trade fair cost us?"
+    },
+    {
+      "say": "The owner asks the memory about anything odd",
+      "as": "owner",
+      "recall": "invoices",
+      "question": "which invoices look suspicious?"
+    }
+  ]
+}

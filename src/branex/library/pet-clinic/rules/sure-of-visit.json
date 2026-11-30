@@ -1,0 +1,187 @@
+{
+  "id": "sure-of-visit",
+  "name": "An id not used before, and the model is sure enough of the kind of visit to go on without a person; a pet with a named sign is always booked",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "p",
+      "type": "number?"
+    },
+    {
+      "name": "sign",
+      "type": "verdict"
+    },
+    {
+      "name": "owner",
+      "type": "verdict"
+    }
+  ],
+  "logic": {
+    "if": {
+      "op": "==",
+      "l": {
+        "var": "owner"
+      },
+      "r": {
+        "null": null
+      }
+    },
+    "then": {
+      "if": {
+        "op": "==",
+        "l": {
+          "var": "sign"
+        },
+        "r": {
+          "null": null
+        }
+      },
+      "then": {
+        "if": {
+          "op": "==",
+          "l": {
+            "var": "p"
+          },
+          "r": {
+            "null": null
+          }
+        },
+        "then": {
+          "verdict": "NOT_STATED"
+        },
+        "else": {
+          "if": {
+            "op": ">=",
+            "l": {
+              "var": "p"
+            },
+            "r": {
+              "const": 0.5
+            }
+          },
+          "then": {
+            "verdict": "PASS"
+          },
+          "else": {
+            "verdict": "FAIL"
+          }
+        }
+      },
+      "else": {
+        "if": {
+          "op": "==",
+          "l": {
+            "var": "sign"
+          },
+          "r": {
+            "verdict": "none"
+          }
+        },
+        "then": {
+          "if": {
+            "op": "==",
+            "l": {
+              "var": "p"
+            },
+            "r": {
+              "null": null
+            }
+          },
+          "then": {
+            "verdict": "NOT_STATED"
+          },
+          "else": {
+            "if": {
+              "op": ">=",
+              "l": {
+                "var": "p"
+              },
+              "r": {
+                "const": 0.5
+              }
+            },
+            "then": {
+              "verdict": "PASS"
+            },
+            "else": {
+              "verdict": "FAIL"
+            }
+          }
+        },
+        "else": {
+          "verdict": "PASS"
+        }
+      }
+    },
+    "else": {
+      "verdict": "FAIL"
+    }
+  },
+  "output": "verdict",
+  "tests": [
+    {
+      "in": {
+        "p": 0.95,
+        "sign": "none",
+        "owner": null
+      },
+      "out": "PASS"
+    },
+    {
+      "in": {
+        "p": 0.5,
+        "sign": "none",
+        "owner": null
+      },
+      "out": "PASS"
+    },
+    {
+      "in": {
+        "p": 0.3,
+        "sign": "none",
+        "owner": null
+      },
+      "out": "FAIL"
+    },
+    {
+      "in": {
+        "p": null,
+        "sign": "none",
+        "owner": null
+      },
+      "out": "NOT_STATED"
+    },
+    {
+      "in": {
+        "p": 0.3,
+        "sign": "hurt",
+        "owner": null
+      },
+      "out": "PASS"
+    },
+    {
+      "in": {
+        "p": null,
+        "sign": "bleeding",
+        "owner": null
+      },
+      "out": "PASS"
+    },
+    {
+      "in": {
+        "p": 0.3,
+        "sign": null,
+        "owner": null
+      },
+      "out": "FAIL"
+    },
+    {
+      "in": {
+        "p": 0.95,
+        "sign": "none",
+        "owner": "someone:else"
+      },
+      "out": "FAIL"
+    }
+  ]
+}

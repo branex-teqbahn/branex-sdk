@@ -1,0 +1,79 @@
+## FLOW
+name: Inventory Reorder
+desc: |
+  Staff count stock and add a note. A rule reorders anything below its minimum; the decision model
+  reads the note and proposes whether something is wrong, so problems reach the manager.
+brane_id: inventory-reorder
+
+## POD
+commissioner: A café with two sites
+domain: Operations / Stock
+acceptance_test: |
+  4 bags of flour against a minimum of 10: reorder 16.
+  "Two bags were split open on delivery" is flagged as a problem for the manager.
+
+## MEMBRANE
+staff:*      may send    Count
+manager      may recall  counts
+manager      may report  reorders, problems
+
+## MESSAGES
+message: Count
+fields: sku: text, on_hand: int, note: text
+
+message: Reorder
+fields: sku: text, on_hand: int, qty: int, problem: text, note: text
+
+## CONSTANTS
+min.flour: 10
+min.milk: 24
+min.coffee: 6
+
+## QUESTIONS
+question: problem
+type: choice
+about: note
+instructions: Does the note report a problem with the stock? Name it, or none.
+options: damaged = split or broken or dented packaging, spoiled = past its date or gone off or a warm fridge or freezer, pests = mice or insects, short = a delivery that came short or late or with items missing, wrong = the wrong item or grind or size, none = nothing wrong with the stock such as fine or just running low
+
+## GRAPHS
+graph: counts
+label: Counts
+description: |
+  Every count note: ask it what has gone wrong with an item before.
+
+## AGENTS
+agent: stockroom
+role: worker
+accepts: Count
+sends: buyer
+writes: counts
+ask Count: problem
+on Count: keep counts by sku, remember counts, send Reorder to buyer
+figure Reorder.qty: reorder-qty, on_hand = on_hand, min = constants.min[sku]
+
+agent: buyer
+role: worker
+accepts: Reorder
+on Reorder: keep reorders by sku
+
+## RULES
+rule: reorder-qty
+file: rules/reorder-qty.json
+
+## REPORTS
+report: reorders
+sql: |
+  SELECT sku, on_hand, qty FROM buyer_reorders WHERE qty > 0 ORDER BY qty DESC
+
+report: problems
+sql: |
+  SELECT seq, sku, problem, note FROM "Reorder" WHERE problem <> 'none' ORDER BY seq
+
+## NOTES
+note: who-decides
+text: |
+  reorder-qty orders up to twice min.<sku> when a count falls below it; an item with no minimum is held.
+  The model reads the note and names any problem: damaged, spoiled, pests, short or wrong. Every Reorder is kept as its
+  own line, so the problems report shows every problem a count reported, not only the latest per item.
+  Reorders, by contrast, are kept by sku: the latest count is the one that matters.

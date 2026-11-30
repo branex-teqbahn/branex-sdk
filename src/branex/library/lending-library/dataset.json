@@ -1,0 +1,207 @@
+{
+  "about": "A street's tool library over a month: borrows and returns, fees from the condition the model names, a tool the library doesn't have, and two returns by the wrong person.",
+  "steps": [
+    {
+      "say": "Ana borrows the drill for three days",
+      "as": "member:ana",
+      "send": "Borrow",
+      "fields": {
+        "tool": "drill",
+        "days": 3
+      }
+    },
+    {
+      "say": "Ben borrows the ladder for the weekend",
+      "as": "member:ben",
+      "send": "Borrow",
+      "fields": {
+        "tool": "ladder",
+        "days": 2
+      }
+    },
+    {
+      "say": "Cy borrows the saw",
+      "as": "member:cy",
+      "send": "Borrow",
+      "fields": {
+        "tool": "saw",
+        "days": 5
+      }
+    },
+    {
+      "say": "Dev tries to return the drill he never borrowed",
+      "as": "member:dev",
+      "send": "Return",
+      "fields": {
+        "tool": "drill",
+        "note": "all good"
+      }
+    },
+    {
+      "say": "Ana returns the drill",
+      "as": "member:ana",
+      "send": "Return",
+      "fields": {
+        "tool": "drill",
+        "note": "Works fine, a bit dusty."
+      }
+    },
+    {
+      "say": "Ben returns the ladder with a snapped rung",
+      "as": "member:ben",
+      "send": "Return",
+      "fields": {
+        "tool": "ladder",
+        "note": "One rung snapped when I stood on it."
+      }
+    },
+    {
+      "say": "Cy returns the saw with a chipped blade",
+      "as": "member:cy",
+      "send": "Return",
+      "fields": {
+        "tool": "saw",
+        "note": "The blade has a few chipped teeth now."
+      }
+    },
+    {
+      "say": "Eve borrows the drill",
+      "as": "member:eve",
+      "send": "Borrow",
+      "fields": {
+        "tool": "drill",
+        "days": 1
+      }
+    },
+    {
+      "say": "Eve returns the drill as good as new",
+      "as": "member:eve",
+      "send": "Return",
+      "fields": {
+        "tool": "drill",
+        "note": "Used it twice, cleaned it, perfect."
+      }
+    },
+    {
+      "say": "Fin borrows the saw",
+      "as": "member:fin",
+      "send": "Borrow",
+      "fields": {
+        "tool": "saw",
+        "days": 2
+      }
+    },
+    {
+      "say": "Fin returns the saw, broken in two",
+      "as": "member:fin",
+      "send": "Return",
+      "fields": {
+        "tool": "saw",
+        "note": "I dropped it and the handle broke clean off."
+      }
+    },
+    {
+      "say": "Gia borrows the ladder",
+      "as": "member:gia",
+      "send": "Borrow",
+      "fields": {
+        "tool": "ladder",
+        "days": 3
+      }
+    },
+    {
+      "say": "Ana tries to return the ladder Gia has",
+      "as": "member:ana",
+      "send": "Return",
+      "fields": {
+        "tool": "ladder",
+        "note": "returning it for Gia"
+      }
+    },
+    {
+      "say": "Gia returns the ladder, a little wobbly",
+      "as": "member:gia",
+      "send": "Return",
+      "fields": {
+        "tool": "ladder",
+        "note": "One foot is a bit wobbly now."
+      }
+    },
+    {
+      "say": "Hal asks for a hedge trimmer, which the library doesn't have",
+      "as": "member:hal",
+      "send": "Borrow",
+      "fields": {
+        "tool": "hedge-trimmer",
+        "days": 2
+      }
+    },
+    {
+      "say": "Hal tries to return the hedge trimmer anyway",
+      "as": "member:hal",
+      "send": "Return",
+      "fields": {
+        "tool": "hedge-trimmer",
+        "note": "The blade got bent on a branch."
+      }
+    },
+    {
+      "say": "Ivy borrows the drill",
+      "as": "member:ivy",
+      "send": "Borrow",
+      "fields": {
+        "tool": "drill",
+        "days": 4
+      }
+    },
+    {
+      "say": "Ivy returns the drill, chuck stuck",
+      "as": "member:ivy",
+      "send": "Return",
+      "fields": {
+        "tool": "drill",
+        "note": "The chuck is stuck and will not open."
+      }
+    },
+    {
+      "say": "Jo borrows the saw",
+      "as": "member:jo",
+      "send": "Borrow",
+      "fields": {
+        "tool": "saw",
+        "days": 1
+      }
+    },
+    {
+      "say": "Jo returns the saw in good shape",
+      "as": "member:jo",
+      "send": "Return",
+      "fields": {
+        "tool": "saw",
+        "note": "All fine, thanks!"
+      }
+    },
+    {
+      "say": "The keeper sees what is on loan",
+      "as": "keeper",
+      "report": "on-loan"
+    },
+    {
+      "say": "The keeper sees the fees",
+      "as": "keeper",
+      "report": "fees"
+    },
+    {
+      "say": "The keeper asks the memory about damage",
+      "as": "keeper",
+      "recall": "returns",
+      "question": "which tools came back damaged or broken?"
+    },
+    {
+      "say": "The keeper asks the memory about the drill",
+      "as": "keeper",
+      "recall": "returns",
+      "question": "what has happened to the drill?"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+## FLOW
+name: Volunteer Match
+desc: |
+  Volunteers say what they can do and when. The decision model proposes an area and whether they
+  can do weekends; the coordinator asks the Brane's memory for the right person by meaning.
+brane_id: volunteer-match
+
+## POD
+commissioner: A food bank
+domain: Community / Volunteers
+acceptance_test: |
+  "I drive a van and I'm free Saturdays" is placed in driving, weekends.
+  The coordinator recalls "who can drive on Saturday?" and finds them.
+
+## MEMBRANE
+volunteer:*  may send    Offer
+coordinator  may send    Shift
+coordinator  may recall  volunteers
+coordinator  may report  by-area, shifts
+
+## MESSAGES
+message: Offer
+fields: id: int, skills: text, availability: text
+
+message: Place
+fields: id: int, area: text, weekends: float, priority: int
+
+message: Shift
+fields: id: int, area: text, day: text
+
+## QUESTIONS
+question: area
+type: choice
+about: skills
+instructions: Where would this volunteer help most?
+options: kitchen = cooking or baking or a chef or food prep, driving = driving or a van or car or truck or bike or deliveries or pickups, sorting = sorting or packing or lifting or stacking or warehouse work, tutoring = teaching or homework or reading with children or languages, admin = phones or spreadsheets or records or scheduling or rotas
+
+question: weekends
+type: noul
+about: availability
+instructions: Can this volunteer help on weekends?
+
+## GRAPHS
+graph: volunteers
+label: Volunteers
+description: |
+  Every offer, by skills and availability: ask it who can help with a task.
+
+## AGENTS
+agent: intake
+role: worker
+accepts: Offer
+sends: coordinator
+writes: volunteers
+ask Offer: area, weekends
+gate Offer: sure-of-area, p = area_p, owner = offers[id].sender
+on Offer: keep offers by id, remember volunteers, send Place to coordinator
+figure Place.priority: weekend-first, w = weekends
+
+agent: coordinator
+role: supervisor
+accepts: Place, Shift
+on Place: keep placed by id
+on Shift: keep shifts by id
+
+## RULES
+rule: sure-of-area
+file: rules/sure-of-area.json
+
+rule: weekend-first
+file: rules/weekend-first.json
+
+## REPORTS
+report: by-area
+sql: |
+  SELECT area, count(*) AS volunteers, sum(CASE WHEN weekends >= 0.5 THEN 1 ELSE 0 END) AS weekends
+  FROM coordinator_placed GROUP BY area ORDER BY volunteers DESC
+
+report: shifts
+sql: |
+  SELECT area, day, count(*) AS shifts FROM coordinator_shifts GROUP BY area, day ORDER BY area, day
+
+## NOTES
+note: who-decides
+text: |
+  The model proposes an area and the chance they can do weekends. sure-of-area needs 30%: in this
+  Brane's simulation the model named the right area even when unsure (a truck, driving, at 36%), and
+  only "Anything really." and "Strong, can lift and stack." fell below. A misplaced volunteer is easy
+  to move, so the bar is low. Set yours from your own simulation.
+  weekend-first puts weekend volunteers first (1), because weekends are hardest to fill.

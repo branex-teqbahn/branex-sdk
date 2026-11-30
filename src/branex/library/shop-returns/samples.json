@@ -1,0 +1,51 @@
+{
+  "steps": [
+    {
+      "say": "A customer returns a shirt with a torn seam",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 1,
+        "customer": "ana",
+        "item": "linen shirt",
+        "days_since": 5,
+        "note": "It arrived with a torn seam along the sleeve."
+      }
+    },
+    {
+      "say": "A customer changed her mind about a jacket",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 4,
+        "customer": "dee",
+        "item": "denim jacket",
+        "days_since": 5,
+        "note": "Changed my mind, I don't want it any more."
+      }
+    },
+    {
+      "say": "A customer changed his mind, 45 days later",
+      "as": "returns-desk",
+      "send": "ReturnRequest",
+      "fields": {
+        "order_no": 3,
+        "customer": "cy",
+        "item": "raincoat",
+        "days_since": 45,
+        "note": "Changed my mind."
+      }
+    },
+    {
+      "say": "The owner sees the unhappy customers",
+      "as": "owner",
+      "report": "unhappy-customers"
+    },
+    {
+      "say": "The owner asks the memory about damaged items",
+      "as": "owner",
+      "recall": "returns",
+      "question": "which items arrived damaged?"
+    }
+  ]
+}

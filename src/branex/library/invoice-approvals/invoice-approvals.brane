@@ -1,0 +1,97 @@
+## FLOW
+name: Invoice Approvals
+desc: |
+  Invoices arrive with a description. The decision model proposes a spending category and names any
+  warning sign; a rule approves ordinary ones under the limit, and a person reviews the rest.
+brane_id: invoice-approvals
+
+## POD
+commissioner: A ten-person agency
+domain: Finance / Payables
+acceptance_test: |
+  A 120.00 USD software subscription is approved and booked under software.
+  A 900.00 USD invoice is refused for a person to review; so is "Gift cards, urgent, pay today to
+  this new account", and "Services rendered" from an unknown vendor, whatever the amount.
+
+## MEMBRANE
+clerk        may send    Invoice
+owner        may send    Override
+owner        may recall  invoices
+owner        may report  spend-by-category, waiting-for-a-person
+
+## MESSAGES
+message: Invoice
+fields: id: int, vendor: text, amount_cents: int, description: text
+
+message: Approved
+fields: id: int, vendor: text, amount_cents: int, category: text
+
+message: Override
+fields: id: int, vendor: text, amount_cents: int, category: text
+
+## CONSTANTS
+currency: USD
+limit.approval: 500.00 USD
+
+## QUESTIONS
+question: category
+type: choice
+about: vendor, description
+instructions: Which spending category is this invoice?
+options: software = subscriptions and licences, travel = flights or hotels or trains, supplies = office supplies and equipment, contractors = freelancers and agencies, utilities = power or internet or phone
+
+question: warning
+type: choice
+about: vendor, description
+instructions: Does anything about this invoice call for a person to check it? Name it, or none.
+options: pressure = urgent or pay today or gift cards or a new bank account, unknown = a vendor with no real name or one never heard of, vague = no clear goods or services such as services rendered, none = an ordinary bill for clear goods or services
+
+## GRAPHS
+graph: invoices
+label: Invoices
+description: |
+  Every invoice, by vendor and description: ask it what a vendor has billed before.
+
+## AGENTS
+agent: inbox
+role: worker
+accepts: Invoice
+sends: ledger
+writes: invoices
+ask Invoice: category, warning
+gate Invoice: approve-or-review, amount = amount_cents, limit = constants.limit.approval, warning = warning, sure = warning_p, owner = invoices[id].sender
+on Invoice: keep invoices by id, remember invoices, send Approved to ledger
+
+agent: ledger
+role: worker
+accepts: Approved, Override
+on Approved: keep approved by id
+on Override: keep approved by id
+
+## RULES
+rule: approve-or-review
+file: rules/approve-or-review.json
+
+## REPORTS
+report: spend-by-category
+sql: |
+  SELECT a.category, count(*) AS invoices, sum(a.amount_cents) / any_value(c.scale) AS amount, any_value(c.unit) AS currency
+  FROM ledger_approved a CROSS JOIN (SELECT scale, unit FROM constants WHERE name = 'currency') c
+  GROUP BY a.category ORDER BY amount DESC
+
+report: waiting-for-a-person
+sql: |
+  SELECT CAST(m.fields->>'id' AS BIGINT) AS id, m.fields->>'vendor' AS vendor,
+         CAST(m.fields->>'amount_cents' AS BIGINT) AS amount_cents, m.fields->>'warning' AS warning
+  FROM messages m LEFT JOIN ledger_approved a ON a.id = CAST(m.fields->>'id' AS BIGINT)
+  WHERE m.kind = 'Invoice' AND m.decision = 'refused' AND a.id IS NULL ORDER BY m.seq DESC
+
+## NOTES
+note: who-decides
+text: |
+  The model proposes the category and names any warning sign: pressure, an unknown vendor, or a vague
+  bill. It names well but is weak on judging, so the rule leans on the name. Here the model spreads its
+  sureness across the four names, so none counts when it beats an even guess among them (25%): that is
+  the number this Brane's simulation showed. approve-or-review approves only then, and only within
+  limit.approval. Set such a number from your own simulation, not from another Brane's.
+  Everything else is refused at the inbox, with the reason, and waits for the owner's Override.

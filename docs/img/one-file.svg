@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="t d">
+  <title id="t">One file, and everything else from the same core</title>
+  <desc id="d">A Builder writes one spec file and its rules, with their tests. One message, deploy, brings it alive. From the same file, BraneX gives every Brane the rest: a living Brane behind one door, its page, its simulation, its ontology, its record and its guides. The fourteen starts in the Library are fourteen spec files and no new engine code. A fix needed twice moves down into BraneX, written once, for every Brane.</desc>
+  <style>
+    :root { --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --card:#ffffff; --accent:#1f7a6d; --soft:#eef6f4; --turn:#b8651b; --turnsoft:#fbefe2; }
+    @media (prefers-color-scheme: dark) { :root { --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --card:#1b1f24; --accent:#4fb8a8; --soft:#13282a; --turn:#f0a050; --turnsoft:#2d2116; } }
+    text { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+    .title { font-size: 20px; font-weight: 700; }
+    .thm { font-size: 13.5px; font-style: italic; fill: var(--muted); }
+    .cap { font-size: 11.5px; letter-spacing: .1em; font-weight: 600; fill: var(--accent); }
+    .code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; }
+    .dim { fill: var(--muted); }
+    .h { font-size: 13.5px; font-weight: 600; }
+    .p { font-size: 12px; fill: var(--muted); }
+    .cmd { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11.5px; fill: var(--accent); }
+    .file { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
+    .fold { fill: var(--soft); stroke: var(--accent); stroke-width: 2; }
+    .tile { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+    .core { fill: var(--soft); stroke: var(--accent); stroke-width: 1.5; }
+    .arrow { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+    .head { fill: var(--accent); }
+    .band { fill: var(--turnsoft); stroke: var(--turn); stroke-width: 1.5; }
+    .bandt { font-size: 13px; }
+  </style>
+  <text class="title" x="20" y="34">One file. Everything else is the same core.</text>
+  <text class="thm" x="20" y="56">You write the spec and its rules. BraneX gives every Brane the rest, from that same file.</text>
+
+  <text class="cap" x="34" y="92">YOU WRITE</text>
+  <path class="file" d="M30 104 h250 l26 26 v222 h-276 z"/>
+  <path class="fold" d="M280 104 v26 h26"/>
+  <text class="code" x="46" y="130" font-weight="600">anas-bakery.brane</text>
+  <text class="code dim" x="46" y="160">## MEMBRANE</text>
+  <text class="code" x="46" y="178">customer:*  may send  Order</text>
+  <text class="code dim" x="46" y="204">## CONSTANTS</text>
+  <text class="code" x="46" y="222">price.rye: 6.50 USD</text>
+  <text class="code dim" x="46" y="248">## AGENTS</text>
+  <text class="code" x="46" y="266">on Order: send Bake to baker</text>
+  <text class="code" x="46" y="284">gate Order: new-order</text>
+  <text class="code dim" x="46" y="312">rules/new-order.json</text>
+  <text class="code dim" x="46" y="330">  with its own tests</text>
+
+  <path class="arrow" d="M318 228 H392"/>
+  <path class="head" d="M392 221 l12 7 l-12 7 z"/>
+  <text class="code" x="318" y="214">deploy</text>
+  <text class="p" x="318" y="250">one message</text>
+
+  <text class="cap" x="420" y="92">EVERY BRANE GETS, FROM THE SAME CORE</text>
+  <rect class="core" x="414" y="104" width="530" height="248" rx="14"/>
+
+  <rect class="tile" x="428" y="118" width="246" height="66" rx="10"/>
+  <text class="h" x="442" y="141">A living Brane</text>
+  <text class="p" x="442" y="159">actors, memory, tables, behind one door</text>
+  <text class="cmd" x="442" y="176">branex deploy</text>
+
+  <rect class="tile" x="684" y="118" width="246" height="66" rx="10"/>
+  <text class="h" x="698" y="141">Its page</text>
+  <text class="p" x="698" y="159">picture, forms, journal, guide, ontology</text>
+  <text class="cmd" x="698" y="176">branex ui</text>
+
+  <rect class="tile" x="428" y="194" width="246" height="66" rx="10"/>
+  <text class="h" x="442" y="217">Its story</text>
+  <text class="p" x="442" y="235">a month of messages, through the door</text>
+  <text class="cmd" x="442" y="252">branex simulate</text>
+
+  <rect class="tile" x="684" y="194" width="246" height="66" rx="10"/>
+  <text class="h" x="698" y="217">Its ontology</text>
+  <text class="p" x="698" y="235">what its world is made of, and its use</text>
+  <text class="cmd" x="698" y="252">branex ontology</text>
+
+  <rect class="tile" x="428" y="270" width="246" height="66" rx="10"/>
+  <text class="h" x="442" y="293">Its record</text>
+  <text class="p" x="442" y="311">every message, in order, for good</text>
+  <text class="cmd" x="442" y="328">branex journal · export</text>
+
+  <rect class="tile" x="684" y="270" width="246" height="66" rx="10"/>
+  <text class="h" x="698" y="293">Its pause and return</text>
+  <text class="p" x="698" y="311">put away, and brought back as it was</text>
+  <text class="cmd" x="698" y="328">branex retire · restore</text>
+
+  <rect class="band" x="20" y="378" width="924" height="70" rx="12"/>
+  <text class="bandt" x="40" y="406"><tspan font-weight="700">14 starts in the Library: 14 spec files, 0 lines of new engine code.</tspan></text>
+  <text class="bandt" x="40" y="430">When a fix is needed in a second Brane, it moves down into BraneX: written once, for every Brane, yours included.</text>
+</svg>

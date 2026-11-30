@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "branex"
+version = "0.1.0"
+description = "A membrane for computation. Write one spec file: actors, rules with tests, semantic memory and one door come alive. The BraneX SDK."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+authors = [{name = "Teqbahn Engineering"}]
+
+[project.urls]
+Homepage = "https://branex.cloud"
+Source = "https://github.com/branex-teqbahn/branex-sdk"
+
+[project.scripts]
+branex = "branex.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+branex = ["*.html", "*.js", "*.css", "guides/*.md", "guides/*.js", "examples/*/*.brane", "examples/*/rules/*.json", "examples/*/samples.json", "library/*/samples.json", "examples/*/dataset.json", "library/*/dataset.json", "library/library.json", "library/*/*.brane", "library/*/rules/*.json"]

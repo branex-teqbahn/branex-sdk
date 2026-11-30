@@ -1,0 +1,88 @@
+## FLOW
+name: Help Desk
+desc: |
+  Tickets come in. The decision model proposes a team and an urgency; rules decide what happens.
+  Every ticket is remembered, so the desk can be asked what customers have reported before.
+brane_id: help-desk
+
+## POD
+commissioner: A small software shop
+domain: Customer support
+acceptance_test: |
+  A refund ticket is routed to billing with a priority. A ticket the model is unsure about
+  is refused at the desk, with the reason, for a person to route: the model never decides.
+
+## MEMBRANE
+customer:*   may send    Ticket
+owner        may recall  tickets
+owner        may report  open-tickets, what-the-model-proposed
+
+## MESSAGES
+message: Ticket
+fields: id: int, subject: text, body: text
+
+message: Route
+fields: id: int, department: text, urgency: float, priority: int
+
+## QUESTIONS
+question: department
+type: choice
+about: subject, body
+instructions: Which team should handle this ticket?
+options: billing = payments or refunds or charges or invoices or receipts or a card or a renewal or a cancellation, support = something broken or not working or a login or a password or an error or slowness or data that looks wrong, sales = buying more or upgrading or a new plan or more seats or prices or discounts or enterprise
+
+question: urgency
+type: score
+about: subject, body
+instructions: How urgent is this ticket?
+options: not urgent, somewhat urgent, urgent, critical
+
+## GRAPHS
+graph: tickets
+label: Tickets
+description: |
+  Every ticket, by what it says: ask it what customers have reported before.
+
+## AGENTS
+agent: desk
+role: worker
+accepts: Ticket
+sends: router
+writes: tickets
+ask Ticket: department, urgency
+gate Ticket: sure-enough, p = department_p, owner = tickets[id].sender
+on Ticket: keep tickets by id, remember tickets, send Route to router
+figure Route.priority: priority-from-urgency, level = urgency
+
+agent: router
+role: worker
+accepts: Route
+on Route: keep routes by id
+
+## RULES
+rule: sure-enough
+file: rules/sure-enough.json
+
+rule: priority-from-urgency
+file: rules/priority-from-urgency.json
+
+## REPORTS
+report: open-tickets
+sql: |
+  SELECT id, department, priority, round(urgency, 2) AS urgency FROM router_routes
+  ORDER BY priority, id
+
+report: what-the-model-proposed
+sql: |
+  SELECT fields->>'department' AS department, count(*) AS asked, round(avg(CAST(fields->>'department_p' AS DOUBLE)), 2) AS sure
+  FROM messages WHERE kind = 'Ask' GROUP BY 1 ORDER BY asked DESC
+
+## NOTES
+note: who-decides
+text: |
+  The decision model proposes department and urgency, each with its probability (department_p, urgency_p).
+  The gate sure-enough lets a ticket through only when the model is at least 70% sure of the team.
+  In this Brane's simulation, every team it named at 74% or more was right, and most it named under
+  70% were wrong ("card declined" as support, "enterprise pricing" as billing): the bar keeps those
+  for a person to route. A ticket sent to the wrong team waits, so this bar is set high on purpose.
+  The figure priority-from-urgency turns the urgency into a priority, 1 (first) to 3.

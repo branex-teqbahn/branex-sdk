@@ -1,0 +1,214 @@
+{
+  "about": "A safety round across one site: findings sorted by hazard, fix-by dates set by rule, and only the inspector who found a hazard may close it.",
+  "steps": [
+    {
+      "say": "Ivy logs a finding at Plant 2",
+      "as": "inspector:ivy",
+      "send": "Finding",
+      "fields": {
+        "id": 1,
+        "site": "Plant 2",
+        "note": "Exposed live wires behind panel B, the cover is missing."
+      }
+    },
+    {
+      "say": "Joe logs a finding at Plant 2",
+      "as": "inspector:joe",
+      "send": "Finding",
+      "fields": {
+        "id": 2,
+        "site": "Plant 2",
+        "note": "Fire exit blocked by pallets in the north corridor."
+      }
+    },
+    {
+      "say": "Ivy logs a finding at Warehouse 1",
+      "as": "inspector:ivy",
+      "send": "Finding",
+      "fields": {
+        "id": 3,
+        "site": "Warehouse 1",
+        "note": "Oil spill near loading bay 3, not cleaned up."
+      }
+    },
+    {
+      "say": "Kim logs a finding at Office",
+      "as": "inspector:kim",
+      "send": "Finding",
+      "fields": {
+        "id": 4,
+        "site": "Office",
+        "note": "Loose carpet edge at the top of the stairs."
+      }
+    },
+    {
+      "say": "Joe logs a finding at Warehouse 1",
+      "as": "inspector:joe",
+      "send": "Finding",
+      "fields": {
+        "id": 5,
+        "site": "Warehouse 1",
+        "note": "Crack in the concrete floor near rack 12, about a metre long."
+      }
+    },
+    {
+      "say": "Kim logs a finding at Plant 2",
+      "as": "inspector:kim",
+      "send": "Finding",
+      "fields": {
+        "id": 6,
+        "site": "Plant 2",
+        "note": "Extension leads daisy-chained under a desk."
+      }
+    },
+    {
+      "say": "Ivy logs a finding at Yard",
+      "as": "inspector:ivy",
+      "send": "Finding",
+      "fields": {
+        "id": 7,
+        "site": "Yard",
+        "note": "Gas cylinders stored next to the boiler house."
+      }
+    },
+    {
+      "say": "Lou logs a finding at Office",
+      "as": "inspector:lou",
+      "send": "Finding",
+      "fields": {
+        "id": 8,
+        "site": "Office",
+        "note": "A light bulb is out in the meeting room."
+      }
+    },
+    {
+      "say": "Joe logs a finding at Plant 1",
+      "as": "inspector:joe",
+      "send": "Finding",
+      "fields": {
+        "id": 9,
+        "site": "Plant 1",
+        "note": "Guard missing on the cutting machine."
+      }
+    },
+    {
+      "say": "Lou logs a finding at Plant 1",
+      "as": "inspector:lou",
+      "send": "Finding",
+      "fields": {
+        "id": 10,
+        "site": "Plant 1",
+        "note": "Fire extinguisher past its inspection date."
+      }
+    },
+    {
+      "say": "Ivy logs a finding at Yard",
+      "as": "inspector:ivy",
+      "send": "Finding",
+      "fields": {
+        "id": 11,
+        "site": "Yard",
+        "note": "Uneven paving by the gate, a visitor tripped."
+      }
+    },
+    {
+      "say": "Lou logs a finding at Warehouse 2",
+      "as": "inspector:lou",
+      "send": "Finding",
+      "fields": {
+        "id": 12,
+        "site": "Warehouse 2",
+        "note": "Bleach and ammonia stored on the same shelf."
+      }
+    },
+    {
+      "say": "Kim logs a finding at Plant 1",
+      "as": "inspector:kim",
+      "send": "Finding",
+      "fields": {
+        "id": 13,
+        "site": "Plant 1",
+        "note": "Sparking from a socket in the break room."
+      }
+    },
+    {
+      "say": "Lou logs a finding at Warehouse 1",
+      "as": "inspector:lou",
+      "send": "Finding",
+      "fields": {
+        "id": 14,
+        "site": "Warehouse 1",
+        "note": "Sagging roof beam above aisle 4."
+      }
+    },
+    {
+      "say": "Ivy logs a finding at Office",
+      "as": "inspector:ivy",
+      "send": "Finding",
+      "fields": {
+        "id": 15,
+        "site": "Office",
+        "note": "All fine on the second floor."
+      }
+    },
+    {
+      "say": "Joe logs a finding at Yard",
+      "as": "inspector:joe",
+      "send": "Finding",
+      "fields": {
+        "id": 16,
+        "site": "Yard",
+        "note": "Smoking area next to the fuel store."
+      }
+    },
+    {
+      "say": "Joe tries to close Ivy's live wires: \"looks fine\"",
+      "as": "inspector:joe",
+      "send": "Close",
+      "fields": {
+        "id": 1,
+        "note": "looks fine"
+      }
+    },
+    {
+      "say": "Ivy closes her live wires once the cover is on",
+      "as": "inspector:ivy",
+      "send": "Close",
+      "fields": {
+        "id": 1,
+        "note": "Cover fitted, wires checked by the electrician"
+      }
+    },
+    {
+      "say": "Lou closes his light bulb",
+      "as": "inspector:lou",
+      "send": "Close",
+      "fields": {
+        "id": 8,
+        "note": "Bulb replaced"
+      }
+    },
+    {
+      "say": "The manager sees the open hazards",
+      "as": "manager",
+      "report": "open-hazards"
+    },
+    {
+      "say": "The manager sees findings by site",
+      "as": "manager",
+      "report": "by-site"
+    },
+    {
+      "say": "The manager asks about electrical hazards",
+      "as": "manager",
+      "recall": "findings",
+      "question": "any electrical hazards?"
+    },
+    {
+      "say": "The manager asks about chemicals",
+      "as": "manager",
+      "recall": "findings",
+      "question": "anything about chemicals or spills?"
+    }
+  ]
+}

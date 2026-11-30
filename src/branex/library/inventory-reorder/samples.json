@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {
+      "say": "Staff count the flour: four bags, two split",
+      "as": "staff:kim",
+      "send": "Count",
+      "fields": {
+        "sku": "flour",
+        "on_hand": 4,
+        "note": "Two bags were split open on delivery."
+      }
+    },
+    {
+      "say": "The manager sees what to reorder",
+      "as": "manager",
+      "report": "reorders"
+    },
+    {
+      "say": "The manager asks the memory about damaged deliveries",
+      "as": "manager",
+      "recall": "counts",
+      "question": "anything damaged on delivery?"
+    }
+  ]
+}

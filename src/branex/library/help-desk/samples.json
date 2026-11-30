@@ -1,0 +1,35 @@
+{
+  "steps": [
+    {
+      "say": "A customer writes in: her refund never came, and she is angry",
+      "as": "customer:ana",
+      "send": "Ticket",
+      "fields": {
+        "id": 1,
+        "subject": "Refund not received",
+        "body": "I cancelled my subscription two weeks ago and I still have not received my refund. This is the third time I am writing. If this is not resolved I will dispute the charge with my bank."
+      }
+    },
+    {
+      "say": "Another customer sends a ticket that says almost nothing",
+      "as": "customer:ben",
+      "send": "Ticket",
+      "fields": {
+        "id": 2,
+        "subject": "Hello",
+        "body": "I have a question."
+      }
+    },
+    {
+      "say": "The owner sees the open tickets, by department",
+      "as": "owner",
+      "report": "open-tickets"
+    },
+    {
+      "say": "The owner asks the memory about refunds",
+      "as": "owner",
+      "recall": "tickets",
+      "question": "who has asked about refunds?"
+    }
+  ]
+}

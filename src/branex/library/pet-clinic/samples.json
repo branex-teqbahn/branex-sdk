@@ -1,0 +1,25 @@
+{
+  "steps": [
+    {
+      "say": "A client asks for a visit: the dog is limping",
+      "as": "client:ana",
+      "send": "VisitRequest",
+      "fields": {
+        "id": 1,
+        "pet": "Rex, a six year old labrador",
+        "note": "My dog has been limping since this morning and won't put any weight on his back leg."
+      }
+    },
+    {
+      "say": "The vet sees the visits by kind",
+      "as": "vet",
+      "report": "visits-by-kind"
+    },
+    {
+      "say": "The vet asks the memory about limping",
+      "as": "vet",
+      "recall": "requests",
+      "question": "which pets are limping?"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "same-inspector",
+  "name": "Only the inspector who opened a finding may close it",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "sender",
+      "type": "verdict"
+    },
+    {
+      "name": "owner",
+      "type": "verdict"
+    }
+  ],
+  "logic": {
+    "op": "==",
+    "l": {
+      "var": "sender"
+    },
+    "r": {
+      "var": "owner"
+    }
+  },
+  "output": "verdict",
+  "tests": [
+    {
+      "in": {
+        "sender": "a",
+        "owner": "a"
+      },
+      "out": "PASS"
+    },
+    {
+      "in": {
+        "sender": "a",
+        "owner": "b"
+      },
+      "out": "FAIL"
+    },
+    {
+      "in": {
+        "sender": "a",
+        "owner": null
+      },
+      "out": "FAIL"
+    }
+  ]
+}

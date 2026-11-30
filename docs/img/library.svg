@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="t d">
+  <title id="t">The Library: twelve archetypes in four domains</title>
+  <desc id="d">Twelve archetypes, three in each of four domains: service and support, commerce and money, people and work, operations. Each is a learning app with semantic memory, kept tables and reports, questions for the decision model, and tested rules that decide. A Builder starts one with branex new and the archetype's name; early access runs three Branes per key.</desc>
+  <style>
+    :root { --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --card:#ffffff; --accent:#1f7a6d; --soft:#eef6f4; --turn:#b8651b; --model:#5b4fc4; --mem:#3d6fb6; }
+    @media (prefers-color-scheme: dark) { :root { --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --card:#1b1f24; --accent:#4fb8a8; --soft:#13282a; --turn:#f0a050; --model:#a99cf5; --mem:#8fb4ec; } }
+    text { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+    .title { font-size: 20px; font-weight: 700; }
+    .thm { font-size: 13.5px; font-style: italic; fill: var(--muted); }
+    .cap { font-size: 11.5px; letter-spacing: .1em; font-weight: 600; fill: var(--accent); }
+    .h { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13.5px; font-weight: 600; }
+    .p { font-size: 12px; fill: var(--muted); }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; }
+    .col { fill: var(--soft); stroke: var(--accent); stroke-width: 1.5; }
+    .tile { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+  </style>
+  <text class="title" x="20" y="34">The Library: twelve learning apps to start from</text>
+  <text class="thm" x="20" y="56">Each is a Brane: semantic memory, kept tables and reports, questions for the decision model, and rules that decide.</text>
+  <rect class="col" x="20" y="76" width="222" height="420" rx="14"/>
+  <text class="cap" x="34" y="100">SERVICE AND SUPPORT</text>
+  <rect class="tile" x="30" y="114" width="202" height="114" rx="10"/>
+  <text class="h" x="42" y="138">help-desk</text>
+  <text class="p" x="42" y="158">routes tickets to a team,</text>
+  <text class="p" x="42" y="174">with a priority</text>
+  <text class="m" x="42" y="196" style="fill:var(--model)">asks department, urgency</text>
+  <text class="m" x="42" y="213" style="fill:var(--mem)">remembers tickets</text>
+  <rect class="tile" x="30" y="240" width="202" height="114" rx="10"/>
+  <text class="h" x="42" y="264">pet-clinic</text>
+  <text class="p" x="42" y="284">sorts visit requests by</text>
+  <text class="p" x="42" y="300">kind and how soon</text>
+  <text class="m" x="42" y="322" style="fill:var(--model)">asks visit, soon, sign</text>
+  <text class="m" x="42" y="339" style="fill:var(--mem)">remembers requests</text>
+  <rect class="tile" x="30" y="366" width="202" height="114" rx="10"/>
+  <text class="h" x="42" y="390">property-care</text>
+  <text class="p" x="42" y="410">repair requests become</text>
+  <text class="p" x="42" y="426">jobs for the right trade</text>
+  <text class="m" x="42" y="448" style="fill:var(--model)">asks trade, urgency, risk</text>
+  <text class="m" x="42" y="465" style="fill:var(--mem)">remembers repairs</text>
+  <rect class="col" x="254" y="76" width="222" height="420" rx="14"/>
+  <text class="cap" x="268" y="100">COMMERCE AND MONEY</text>
+  <rect class="tile" x="264" y="114" width="202" height="114" rx="10"/>
+  <text class="h" x="276" y="138">invoice-approvals</text>
+  <text class="p" x="276" y="158">approves ordinary invoices;</text>
+  <text class="p" x="276" y="174">a person sees the rest</text>
+  <text class="m" x="276" y="196" style="fill:var(--model)">asks category, warning</text>
+  <text class="m" x="276" y="213" style="fill:var(--mem)">remembers invoices</text>
+  <rect class="tile" x="264" y="240" width="202" height="114" rx="10"/>
+  <text class="h" x="276" y="264">lending-library</text>
+  <text class="p" x="276" y="284">lends tools; reads the</text>
+  <text class="p" x="276" y="300">return note, sets a fee</text>
+  <text class="m" x="276" y="322" style="fill:var(--model)">asks condition</text>
+  <text class="m" x="276" y="339" style="fill:var(--mem)">remembers returns</text>
+  <rect class="tile" x="264" y="366" width="202" height="114" rx="10"/>
+  <text class="h" x="276" y="390">shop-returns</text>
+  <text class="p" x="276" y="410">reads why it's returned;</text>
+  <text class="p" x="276" y="426">a rule sets the fee</text>
+  <text class="m" x="276" y="448" style="fill:var(--model)">asks reason, tone</text>
+  <text class="m" x="276" y="465" style="fill:var(--mem)">remembers returns</text>
+  <rect class="col" x="488" y="76" width="222" height="420" rx="14"/>
+  <text class="cap" x="502" y="100">PEOPLE AND WORK</text>
+  <rect class="tile" x="498" y="114" width="202" height="114" rx="10"/>
+  <text class="h" x="510" y="138">hiring-pipeline</text>
+  <text class="p" x="510" y="158">routes applications to a</text>
+  <text class="p" x="510" y="174">reviewer; never rejects</text>
+  <text class="m" x="510" y="196" style="fill:var(--model)">asks team</text>
+  <text class="m" x="510" y="213" style="fill:var(--mem)">remembers applications</text>
+  <rect class="tile" x="498" y="240" width="202" height="114" rx="10"/>
+  <text class="h" x="510" y="264">volunteer-match</text>
+  <text class="p" x="510" y="284">places volunteers where</text>
+  <text class="p" x="510" y="300">their skills fit</text>
+  <text class="m" x="510" y="322" style="fill:var(--model)">asks area, weekends</text>
+  <text class="m" x="510" y="339" style="fill:var(--mem)">remembers volunteers</text>
+  <rect class="tile" x="498" y="366" width="202" height="114" rx="10"/>
+  <text class="h" x="510" y="390">tutoring</text>
+  <text class="p" x="510" y="410">books sessions at the</text>
+  <text class="p" x="510" y="426">right length</text>
+  <text class="m" x="510" y="448" style="fill:var(--model)">asks subject, exam</text>
+  <text class="m" x="510" y="465" style="fill:var(--mem)">remembers requests</text>
+  <rect class="col" x="722" y="76" width="222" height="420" rx="14"/>
+  <text class="cap" x="736" y="100">OPERATIONS</text>
+  <rect class="tile" x="732" y="114" width="202" height="114" rx="10"/>
+  <text class="h" x="744" y="138">field-inspections</text>
+  <text class="p" x="744" y="158">names hazards; safety</text>
+  <text class="p" x="744" y="174">stays in the rule</text>
+  <text class="m" x="744" y="196" style="fill:var(--model)">asks hazard, severity</text>
+  <text class="m" x="744" y="213" style="fill:var(--mem)">remembers findings</text>
+  <rect class="tile" x="732" y="240" width="202" height="114" rx="10"/>
+  <text class="h" x="744" y="264">event-bookings</text>
+  <text class="p" x="744" y="284">books within capacity;</text>
+  <text class="p" x="744" y="300">works out the deposit</text>
+  <text class="m" x="744" y="322" style="fill:var(--model)">asks event, need</text>
+  <text class="m" x="744" y="339" style="fill:var(--mem)">remembers bookings</text>
+  <rect class="tile" x="732" y="366" width="202" height="114" rx="10"/>
+  <text class="h" x="744" y="390">inventory-reorder</text>
+  <text class="p" x="744" y="410">counts become reorders;</text>
+  <text class="p" x="744" y="426">notes flag problems</text>
+  <text class="m" x="744" y="448" style="fill:var(--model)">asks problem</text>
+  <text class="m" x="744" y="465" style="fill:var(--mem)">remembers counts</text>
+  <text class="m" x="20" y="524" style="fill:var(--accent);font-size:13px">branex library</text>
+  <text class="p" x="140" y="524">lists them.</text>
+  <text class="m" x="226" y="524" style="fill:var(--accent);font-size:13px">branex new "Your name for it" --from help-desk</text>
+  <text class="p" x="618" y="524">makes one yours. Up to three Branes per key.</text>
+</svg>

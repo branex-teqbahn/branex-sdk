@@ -1,0 +1,237 @@
+{
+  "id": "fix-days",
+  "name": "Fix within so many days: the same day for the hazards that hurt; no hazard only when sure",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "hazard",
+      "type": "verdict"
+    },
+    {
+      "name": "level",
+      "type": "number?"
+    },
+    {
+      "name": "sure",
+      "type": "number?"
+    }
+  ],
+  "logic": {
+    "if": {
+      "op": "==",
+      "l": {
+        "var": "hazard"
+      },
+      "r": {
+        "null": null
+      }
+    },
+    "then": {
+      "null": null
+    },
+    "else": {
+      "if": {
+        "op": "==",
+        "l": {
+          "var": "hazard"
+        },
+        "r": {
+          "verdict": "electrical"
+        }
+      },
+      "then": {
+        "const": 0
+      },
+      "else": {
+        "if": {
+          "op": "==",
+          "l": {
+            "var": "hazard"
+          },
+          "r": {
+            "verdict": "fire"
+          }
+        },
+        "then": {
+          "const": 0
+        },
+        "else": {
+          "if": {
+            "op": "==",
+            "l": {
+              "var": "hazard"
+            },
+            "r": {
+              "verdict": "structural"
+            }
+          },
+          "then": {
+            "const": 0
+          },
+          "else": {
+            "if": {
+              "op": "==",
+              "l": {
+                "var": "hazard"
+              },
+              "r": {
+                "verdict": "machinery"
+              }
+            },
+            "then": {
+              "const": 0
+            },
+            "else": {
+              "if": {
+                "op": "==",
+                "l": {
+                  "var": "hazard"
+                },
+                "r": {
+                  "verdict": "chemical"
+                }
+              },
+              "then": {
+                "const": 0
+              },
+              "else": {
+                "if": {
+                  "op": "==",
+                  "l": {
+                    "var": "hazard"
+                  },
+                  "r": {
+                    "verdict": "none"
+                  }
+                },
+                "then": {
+                  "if": {
+                    "op": ">=",
+                    "l": {
+                      "var": "sure"
+                    },
+                    "r": {
+                      "const": 0.9
+                    }
+                  },
+                  "then": {
+                    "const": 30
+                  },
+                  "else": {
+                    "null": null
+                  }
+                },
+                "else": {
+                  "if": {
+                    "op": "==",
+                    "l": {
+                      "var": "level"
+                    },
+                    "r": {
+                      "null": null
+                    }
+                  },
+                  "then": {
+                    "null": null
+                  },
+                  "else": {
+                    "if": {
+                      "op": ">=",
+                      "l": {
+                        "var": "level"
+                      },
+                      "r": {
+                        "const": 1.0
+                      }
+                    },
+                    "then": {
+                      "const": 3
+                    },
+                    "else": {
+                      "const": 14
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": "number?",
+  "tests": [
+    {
+      "in": {
+        "hazard": "electrical",
+        "level": 0.35,
+        "sure": 0.9
+      },
+      "out": 0
+    },
+    {
+      "in": {
+        "hazard": "machinery",
+        "level": 0.6,
+        "sure": 0.5
+      },
+      "out": 0
+    },
+    {
+      "in": {
+        "hazard": "chemical",
+        "level": 0.6,
+        "sure": 0.9
+      },
+      "out": 0
+    },
+    {
+      "in": {
+        "hazard": "trip",
+        "level": 1.4,
+        "sure": 0.9
+      },
+      "out": 3
+    },
+    {
+      "in": {
+        "hazard": "trip",
+        "level": 0.6,
+        "sure": 0.9
+      },
+      "out": 14
+    },
+    {
+      "in": {
+        "hazard": "none",
+        "level": 0.6,
+        "sure": 0.95
+      },
+      "out": 30
+    },
+    {
+      "in": {
+        "hazard": "none",
+        "level": 0.6,
+        "sure": 0.74
+      },
+      "out": null
+    },
+    {
+      "in": {
+        "hazard": "trip",
+        "level": null,
+        "sure": 0.9
+      },
+      "out": null
+    },
+    {
+      "in": {
+        "hazard": null,
+        "level": 1.4,
+        "sure": null
+      },
+      "out": null
+    }
+  ]
+}

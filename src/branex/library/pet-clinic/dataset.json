@@ -1,0 +1,205 @@
+{
+  "about": "A busy fortnight at a small vet clinic: check-ups, refills, and a few pets who need to be seen today.",
+  "steps": [
+    {
+      "say": "Ana asks for a visit for Rex",
+      "as": "client:ana",
+      "send": "VisitRequest",
+      "fields": {
+        "id": 1,
+        "pet": "Rex, a six year old labrador",
+        "note": "He has been limping since this morning and won't put weight on his back leg."
+      }
+    },
+    {
+      "say": "Bo asks for a visit for Mittens",
+      "as": "client:bo",
+      "send": "VisitRequest",
+      "fields": {
+        "id": 2,
+        "pet": "Mittens, a two year old cat",
+        "note": "She is due for her yearly vaccinations."
+      }
+    },
+    {
+      "say": "Cal asks for a visit for Pip",
+      "as": "client:cal",
+      "send": "VisitRequest",
+      "fields": {
+        "id": 3,
+        "pet": "Pip, a budgie",
+        "note": "He has been fluffed up and quiet for two days and is not eating."
+      }
+    },
+    {
+      "say": "Dina asks for a visit for Biscuit",
+      "as": "client:dina",
+      "send": "VisitRequest",
+      "fields": {
+        "id": 4,
+        "pet": "Biscuit, a beagle",
+        "note": "We need to collect more of his kidney diet food."
+      }
+    },
+    {
+      "say": "Eli asks for a visit for Luna",
+      "as": "client:eli",
+      "send": "VisitRequest",
+      "fields": {
+        "id": 5,
+        "pet": "Luna, a husky",
+        "note": "Her nails are very long and clicking on the floor."
+      }
+    },
+    {
+      "say": "Fay asks for a visit for Oscar",
+      "as": "client:fay",
+      "send": "VisitRequest",
+      "fields": {
+        "id": 6,
+        "pet": "Oscar, a twelve year old cat",
+        "note": "He has been drinking a lot of water and losing weight."
+      }
+    },
+    {
+      "say": "Gil asks for a visit for Bella",
+      "as": "client:gil",
+      "send": "VisitRequest",
+      "fields": {
+        "id": 7,
+        "pet": "Bella, a spaniel puppy",
+        "note": "Her second puppy vaccination is due next week."
+      }
+    },
+    {
+      "say": "Hal asks for a visit for Max",
+      "as": "client:hal",
+      "send": "VisitRequest",
+      "fields": {
+        "id": 8,
+        "pet": "Max, a german shepherd",
+        "note": "He cut his paw on glass at the park and it is bleeding a lot."
+      }
+    },
+    {
+      "say": "Jon asks for a visit for Shadow",
+      "as": "client:jon",
+      "send": "VisitRequest",
+      "fields": {
+        "id": 9,
+        "pet": "Shadow, a black cat",
+        "note": "He came home with a swollen face, maybe a bite."
+      }
+    },
+    {
+      "say": "Kai asks for a visit for Rosie",
+      "as": "client:kai",
+      "send": "VisitRequest",
+      "fields": {
+        "id": 10,
+        "pet": "Rosie, a poodle",
+        "note": "Time for her flea and worm treatment refill."
+      }
+    },
+    {
+      "say": "Lia asks for a visit for Bruno",
+      "as": "client:lia",
+      "send": "VisitRequest",
+      "fields": {
+        "id": 11,
+        "pet": "Bruno, a boxer",
+        "note": "He ate a sock this afternoon and has been sick twice."
+      }
+    },
+    {
+      "say": "Max asks for a visit for Pebble",
+      "as": "client:max",
+      "send": "VisitRequest",
+      "fields": {
+        "id": 12,
+        "pet": "Pebble, a hamster",
+        "note": "Just a general check, he is new to us."
+      }
+    },
+    {
+      "say": "Otto asks for a visit for Willow",
+      "as": "client:otto",
+      "send": "VisitRequest",
+      "fields": {
+        "id": 13,
+        "pet": "Willow, a horse",
+        "note": "Not sure what this is about, please call me."
+      }
+    },
+    {
+      "say": "Rina asks for a visit for Toby",
+      "as": "client:rina",
+      "send": "VisitRequest",
+      "fields": {
+        "id": 14,
+        "pet": "Toby, a jack russell",
+        "note": "He was hit by a bike, he is walking but crying."
+      }
+    },
+    {
+      "say": "Sue asks for a visit for Misty",
+      "as": "client:sue",
+      "send": "VisitRequest",
+      "fields": {
+        "id": 15,
+        "pet": "Misty, a persian cat",
+        "note": "Her coat is matted and needs grooming."
+      }
+    },
+    {
+      "say": "Uma asks for a visit for Pepper",
+      "as": "client:uma",
+      "send": "VisitRequest",
+      "fields": {
+        "id": 16,
+        "pet": "Pepper, a dachshund",
+        "note": "He yelps when he jumps down from the sofa."
+      }
+    },
+    {
+      "say": "The vet marks Rex as seen",
+      "as": "vet",
+      "send": "Seen",
+      "fields": {
+        "id": 1,
+        "outcome": "Sprain, rest for a week"
+      }
+    },
+    {
+      "say": "The vet marks Max as seen",
+      "as": "vet",
+      "send": "Seen",
+      "fields": {
+        "id": 8,
+        "outcome": "Cleaned and stitched"
+      }
+    },
+    {
+      "say": "The vet sees today's list",
+      "as": "vet",
+      "report": "todays-list"
+    },
+    {
+      "say": "The vet sees the visits by kind",
+      "as": "vet",
+      "report": "visits-by-kind"
+    },
+    {
+      "say": "The vet asks the memory about injuries",
+      "as": "vet",
+      "recall": "requests",
+      "question": "which pets were hurt or bleeding?"
+    },
+    {
+      "say": "The vet asks the memory about older pets",
+      "as": "vet",
+      "recall": "requests",
+      "question": "which older pets need medicine?"
+    }
+  ]
+}

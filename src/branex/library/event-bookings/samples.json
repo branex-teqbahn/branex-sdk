@@ -1,0 +1,37 @@
+{
+  "steps": [
+    {
+      "say": "A couple books their wedding reception, with step-free access",
+      "as": "guest:ana",
+      "send": "Booking",
+      "fields": {
+        "id": 1,
+        "day": "2027-06-12",
+        "guests": 80,
+        "note": "Our wedding reception. Two guests use wheelchairs and need step-free access."
+      }
+    },
+    {
+      "say": "A big birthday party books a day",
+      "as": "guest:ben",
+      "send": "Booking",
+      "fields": {
+        "id": 2,
+        "day": "2027-07-01",
+        "guests": 150,
+        "note": "A big birthday party."
+      }
+    },
+    {
+      "say": "The manager sees the calendar",
+      "as": "manager",
+      "report": "calendar"
+    },
+    {
+      "say": "The manager asks the memory about accessibility",
+      "as": "manager",
+      "recall": "bookings",
+      "question": "who needs step-free access?"
+    }
+  ]
+}

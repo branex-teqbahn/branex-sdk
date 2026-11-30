@@ -1,0 +1,79 @@
+{
+  "id": "deposit",
+  "name": "Deposit in cents: guests x price per guest x deposit percent, only within capacity",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "guests",
+      "type": "number"
+    },
+    {
+      "name": "capacity",
+      "type": "number"
+    },
+    {
+      "name": "per_guest",
+      "type": "number"
+    },
+    {
+      "name": "pct",
+      "type": "number"
+    }
+  ],
+  "logic": {
+    "if": {
+      "op": ">",
+      "l": {
+        "var": "guests"
+      },
+      "r": {
+        "var": "capacity"
+      }
+    },
+    "then": {
+      "null": null
+    },
+    "else": {
+      "op": "*",
+      "l": {
+        "op": "*",
+        "l": {
+          "var": "guests"
+        },
+        "r": {
+          "var": "per_guest"
+        }
+      },
+      "r": {
+        "op": "/",
+        "l": {
+          "var": "pct"
+        },
+        "r": {
+          "const": 100
+        }
+      }
+    }
+  },
+  "output": "number?",
+  "tests": [
+    {
+      "in": {
+        "guests": 80,
+        "capacity": 120,
+        "per_guest": 4500,
+        "pct": 20
+      },
+      "out": 72000
+    },
+    {
+      "in": {
+        "guests": 150,
+        "capacity": 120,
+        "per_guest": 4500,
+        "pct": 20
+      },
+      "out": null
+    }
+  ]
+}

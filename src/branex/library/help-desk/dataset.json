@@ -1,0 +1,247 @@
+{
+  "about": "A week at a small software company's help desk: refunds, outages, sales questions, and a few tickets that say almost nothing.",
+  "steps": [
+    {
+      "say": "Mara writes in: charged twice this month",
+      "as": "customer:mara",
+      "send": "Ticket",
+      "fields": {
+        "id": 1,
+        "subject": "Charged twice this month",
+        "body": "My card shows two charges of $29 on the 3rd. Please refund one."
+      }
+    },
+    {
+      "say": "Ike writes in: app crashes on login",
+      "as": "customer:ike",
+      "send": "Ticket",
+      "fields": {
+        "id": 2,
+        "subject": "App crashes on login",
+        "body": "Since the update this morning the app closes as soon as I sign in. I have work to finish today."
+      }
+    },
+    {
+      "say": "Noor writes in: upgrade to the team plan",
+      "as": "customer:noor",
+      "send": "Ticket",
+      "fields": {
+        "id": 3,
+        "subject": "Upgrade to the team plan",
+        "body": "We are five people now. How do we move to the team plan and what does it cost?"
+      }
+    },
+    {
+      "say": "Tomas writes in: refund for cancelled plan",
+      "as": "customer:tomas",
+      "send": "Ticket",
+      "fields": {
+        "id": 4,
+        "subject": "Refund for cancelled plan",
+        "body": "I cancelled in March and was still billed in April and May."
+      }
+    },
+    {
+      "say": "Ali writes in: export to csv is empty",
+      "as": "customer:ali",
+      "send": "Ticket",
+      "fields": {
+        "id": 5,
+        "subject": "Export to CSV is empty",
+        "body": "When I export my report to CSV the file has headers but no rows."
+      }
+    },
+    {
+      "say": "Bea writes in: question",
+      "as": "customer:bea",
+      "send": "Ticket",
+      "fields": {
+        "id": 6,
+        "subject": "Question",
+        "body": "Hi, I have a question."
+      }
+    },
+    {
+      "say": "Chen writes in: invoice needs our vat number",
+      "as": "customer:chen",
+      "send": "Ticket",
+      "fields": {
+        "id": 7,
+        "subject": "Invoice needs our VAT number",
+        "body": "Our finance team needs the VAT number on last month's invoice."
+      }
+    },
+    {
+      "say": "Dara writes in: everything is down",
+      "as": "customer:dara",
+      "send": "Ticket",
+      "fields": {
+        "id": 8,
+        "subject": "Everything is down",
+        "body": "None of our 40 staff can log in. This is stopping our whole office."
+      }
+    },
+    {
+      "say": "Ella writes in: discount for nonprofits?",
+      "as": "customer:ella",
+      "send": "Ticket",
+      "fields": {
+        "id": 9,
+        "subject": "Discount for nonprofits?",
+        "body": "We are a small charity. Do you offer a nonprofit discount on the yearly plan?"
+      }
+    },
+    {
+      "say": "Femi writes in: password reset email never arrives",
+      "as": "customer:femi",
+      "send": "Ticket",
+      "fields": {
+        "id": 10,
+        "subject": "Password reset email never arrives",
+        "body": "I asked for a reset three times and nothing came, not even in spam."
+      }
+    },
+    {
+      "say": "Gus writes in: wrong currency on my bill",
+      "as": "customer:gus",
+      "send": "Ticket",
+      "fields": {
+        "id": 11,
+        "subject": "Wrong currency on my bill",
+        "body": "I am in Canada but I was billed in US dollars."
+      }
+    },
+    {
+      "say": "Hana writes in: feature idea",
+      "as": "customer:hana",
+      "send": "Ticket",
+      "fields": {
+        "id": 12,
+        "subject": "Feature idea",
+        "body": "It would be nice to have a dark mode."
+      }
+    },
+    {
+      "say": "Ivo writes in: add 20 seats before friday",
+      "as": "customer:ivo",
+      "send": "Ticket",
+      "fields": {
+        "id": 13,
+        "subject": "Add 20 seats before Friday",
+        "body": "We are onboarding a new team on Friday and need 20 more seats. Can someone call me?"
+      }
+    },
+    {
+      "say": "Jade writes in: sync stopped working",
+      "as": "customer:jade",
+      "send": "Ticket",
+      "fields": {
+        "id": 14,
+        "subject": "Sync stopped working",
+        "body": "My files stopped syncing between my laptop and phone yesterday."
+      }
+    },
+    {
+      "say": "Kofi writes in: receipt for my records",
+      "as": "customer:kofi",
+      "send": "Ticket",
+      "fields": {
+        "id": 15,
+        "subject": "Receipt for my records",
+        "body": "Could you send me a receipt for my last payment?"
+      }
+    },
+    {
+      "say": "Lena writes in: data looks wrong after import",
+      "as": "customer:lena",
+      "send": "Ticket",
+      "fields": {
+        "id": 16,
+        "subject": "Data looks wrong after import",
+        "body": "After importing our customer list half of the names are in the wrong columns."
+      }
+    },
+    {
+      "say": "Mo writes in: cancel and refund please",
+      "as": "customer:mo",
+      "send": "Ticket",
+      "fields": {
+        "id": 17,
+        "subject": "Cancel and refund please",
+        "body": "I signed up by mistake an hour ago. Please cancel and refund."
+      }
+    },
+    {
+      "say": "Nia writes in: hello?",
+      "as": "customer:nia",
+      "send": "Ticket",
+      "fields": {
+        "id": 18,
+        "subject": "Hello?",
+        "body": "Is anyone there?"
+      }
+    },
+    {
+      "say": "Omar writes in: enterprise pricing",
+      "as": "customer:omar",
+      "send": "Ticket",
+      "fields": {
+        "id": 19,
+        "subject": "Enterprise pricing",
+        "body": "We are a hospital group with 2,000 staff. Who can talk to us about enterprise pricing and security?"
+      }
+    },
+    {
+      "say": "Pia writes in: two-factor locks me out",
+      "as": "customer:pia",
+      "send": "Ticket",
+      "fields": {
+        "id": 20,
+        "subject": "Two-factor locks me out",
+        "body": "I lost my phone and now two-factor locks me out of my account. I am a doctor and need my notes today."
+      }
+    },
+    {
+      "say": "Quin writes in: card declined on renewal",
+      "as": "customer:quin",
+      "send": "Ticket",
+      "fields": {
+        "id": 21,
+        "subject": "Card declined on renewal",
+        "body": "My renewal failed because my card expired. How do I update it?"
+      }
+    },
+    {
+      "say": "Rui writes in: slow dashboard",
+      "as": "customer:rui",
+      "send": "Ticket",
+      "fields": {
+        "id": 22,
+        "subject": "Slow dashboard",
+        "body": "The dashboard takes about a minute to load since last week."
+      }
+    },
+    {
+      "say": "The owner sees the open tickets, by department",
+      "as": "owner",
+      "report": "open-tickets"
+    },
+    {
+      "say": "The owner sees what the decision model proposed, and how sure it was",
+      "as": "owner",
+      "report": "what-the-model-proposed"
+    },
+    {
+      "say": "The owner asks the memory who is owed money",
+      "as": "owner",
+      "recall": "tickets",
+      "question": "who is waiting for a refund?"
+    },
+    {
+      "say": "The owner asks the memory about outages",
+      "as": "owner",
+      "recall": "tickets",
+      "question": "who cannot log in at all?"
+    }
+  ]
+}

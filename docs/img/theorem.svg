@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330" role="img" aria-labelledby="t d">
+  <title id="t">The Theorem: shape, sovereignty, Presence, inflection</title>
+  <desc id="d">Four domes in a row. Shape: a boundary is drawn. Sovereignty: the boundary closes and only messages cross. Presence: an interior of actors and memory lives inside. Inflection: inside, the parts turn together. Without shape, no sovereignty. Without sovereignty, no Presence. Without Presence, no inflection.</desc>
+  <style>
+    :root { --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --accent:#1f7a6d; --soft:#e3f1ee; --turn:#b8651b; --deny:#b3261e; }
+    @media (prefers-color-scheme: dark) { :root { --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --accent:#4fb8a8; --soft:#16302c; --turn:#f0a050; --deny:#f2867c; } }
+    text { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+    .n { font-size: 13px; fill: var(--muted); letter-spacing: .08em; }
+    .h { font-size: 22px; font-weight: 600; }
+    .p { font-size: 14px; fill: var(--muted); }
+    .k { font-size: 15px; font-weight: 500; }
+    .ground { stroke: var(--line); stroke-width: 2; }
+    .dome { fill: none; stroke: var(--accent); stroke-width: 3; }
+    .domefill { fill: var(--soft); stroke: var(--accent); stroke-width: 3; }
+    .arrow { stroke: var(--muted); stroke-width: 2; fill: none; }
+    .msg { fill: var(--accent); }
+    .deny { stroke: var(--deny); stroke-width: 2.5; fill: none; }
+    .actor { fill: var(--accent); }
+    .link { stroke: var(--accent); stroke-width: 1.6; opacity: .7; }
+    .curve { stroke: var(--turn); stroke-width: 3; fill: none; }
+    .turn { fill: var(--turn); }
+  </style>
+
+  <!-- 1. Shape: a boundary is drawn -->
+  <g transform="translate(20,0)">
+    <text class="n" x="0" y="26">01</text>
+    <line class="ground" x1="30" y1="150" x2="190" y2="150"/>
+    <path class="dome" d="M40 150 A70 70 0 0 1 180 150" stroke-dasharray="7 7"/>
+    <text class="h" x="0" y="196">Shape</text>
+    <text class="p" x="0" y="222">A boundary of its own.</text>
+    <text class="p" x="0" y="242">Without one, an entity</text>
+    <text class="p" x="0" y="262">is a tenant.</text>
+  </g>
+  <path class="arrow" d="M226 110 h22 m-7 -6 l7 6 l-7 6"/>
+
+  <!-- 2. Sovereignty: it closes; only messages cross, and the Brane decides -->
+  <g transform="translate(262,0)">
+    <text class="n" x="0" y="26">02</text>
+    <line class="ground" x1="30" y1="150" x2="190" y2="150"/>
+    <path class="domefill" d="M40 150 A70 70 0 0 1 180 150 Z"/>
+    <circle class="msg" cx="14" cy="132" r="6"/>
+    <path class="arrow" d="M22 132 h18" style="stroke:var(--accent)"/>
+    <circle cx="214" cy="132" r="6" style="fill:var(--deny)"/>
+    <path class="deny" d="M188 126 l12 12 m0 -12 l-12 12"/>
+    <text class="h" x="0" y="196">Sovereignty</text>
+    <text class="p" x="0" y="222">Nothing reaches in.</text>
+    <text class="p" x="0" y="242">Only messages cross,</text>
+    <text class="p" x="0" y="262">and the Brane decides.</text>
+  </g>
+  <path class="arrow" d="M468 110 h22 m-7 -6 l7 6 l-7 6"/>
+
+  <!-- 3. Presence: an interior that lives, remembers and answers -->
+  <g transform="translate(504,0)">
+    <text class="n" x="0" y="26">03</text>
+    <line class="ground" x1="30" y1="150" x2="190" y2="150"/>
+    <path class="domefill" d="M40 150 A70 70 0 0 1 180 150 Z"/>
+    <line class="link" x1="80" y1="122" x2="110" y2="104"/><line class="link" x1="110" y1="104" x2="140" y2="122"/>
+    <line class="link" x1="80" y1="122" x2="140" y2="122"/><line class="link" x1="110" y1="104" x2="110" y2="136"/>
+    <circle class="actor" cx="80" cy="122" r="7"/><circle class="actor" cx="110" cy="104" r="7"/>
+    <circle class="actor" cx="140" cy="122" r="7"/><circle class="actor" cx="110" cy="136" r="5"/>
+    <text class="h" x="0" y="196">Presence</text>
+    <text class="p" x="0" y="222">An interior that lives,</text>
+    <text class="p" x="0" y="242">remembers and answers,</text>
+    <text class="p" x="0" y="262">owned by no one else.</text>
+  </g>
+  <path class="arrow" d="M710 110 h22 m-7 -6 l7 6 l-7 6"/>
+
+  <!-- 4. Inflection: inside, the parts turn together -->
+  <g transform="translate(746,0)">
+    <text class="n" x="0" y="26">04</text>
+    <line class="ground" x1="30" y1="150" x2="190" y2="150"/>
+    <path class="domefill" d="M40 150 A70 70 0 0 1 180 150 Z"/>
+    <path class="curve" d="M58 136 C 90 136, 100 132, 110 118 S 130 98, 162 100"/>
+    <circle class="turn" cx="110" cy="118" r="6"/>
+    <text class="h" x="0" y="196">Inflection</text>
+    <text class="p" x="0" y="222">Where its parts turn</text>
+    <text class="p" x="0" y="242">together. Seen only</text>
+    <text class="p" x="0" y="262">from the inside.</text>
+  </g>
+
+  <text class="k" x="20" y="312">Without shape, no sovereignty. Without sovereignty, no Presence. Without Presence, no inflection.</text>
+</svg>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BraneX Insight</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--muted:#6b6a65;--line:#e4e2dc;--accent:#1f7a6d;--accent-soft:#e3f1ee;--refused:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--muted:#9c9a92;--line:#33322f;--accent:#4fb8a8;--accent-soft:#1d3532;--refused:#f2867c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:18px 20px 10px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:20px}header p{margin:2px 0 0;color:var(--muted);max-width:640px}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:100%}.controls label{color:var(--muted)}
+input,select,button{max-width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+button{background:var(--accent);border-color:var(--accent);color:#fff;cursor:pointer}
+main{padding:6px 20px 30px}@media (max-width:700px){main{padding:6px 16px 24px}header{padding:16px}}
+#body{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;min-width:0}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}
+__INSIGHT_CSS__
+</style>
+</head>
+<body>
+<header>
+  <div><h1>BraneX Insight</h1><p>Who, where, when and what. Your own Branes with any key; every Brane with an admin key. Counts and reasons, never a Builder's field values.</p></div>
+  <div class="controls">
+    <label for="host">BraneX</label><input id="host" size="26">
+    <label for="devkey">Key</label><input id="devkey" type="password" size="14" placeholder="Builder's key" autocomplete="new-password" data-1p-ignore data-lpignore="true">
+    <select id="scope" aria-label="Scope"><option value="mine">My Branes</option><option value="all">Every Brane (admin)</option></select>
+    <select id="days" aria-label="Window"><option value="1">1 day</option><option value="7">7 days</option><option value="30" selected>30 days</option><option value="365">365 days</option></select>
+    <button id="go">Refresh</button>
+  </div>
+</header>
+<main><div id="body"><p class="ins-sub">Enter your key, then Refresh.</p></div></main>
+<script>
+__INSIGHT_JS__
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const get = k => { try { return localStorage.getItem(k) } catch (e) { return null } };
+const put = (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} };
+$("host").value = get("branex.insight.host") || "__HOST__";
+$("devkey").value = get("branex.insight.key") || "";
+$("scope").value = get("branex.insight.scope") || "mine";
+$("host").onchange = () => put("branex.insight.host", $("host").value.replace(/\/$/, ""));
+$("devkey").onchange = () => put("branex.insight.key", $("devkey").value.trim());
+const plainHttp = u => /^http:\/\//i.test(u) && !/^http:\/\/(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|[^/:]+\.local)/i.test(u);   // a key never travels unencrypted
+async function load() {
+  put("branex.insight.scope", $("scope").value);
+  $("body").innerHTML = '<p class="ins-sub">Reading the door log and the journals…</p>';
+  const host = $("host").value.replace(/\/$/, ""), key = $("devkey").value.trim();
+  if (plainHttp(host)) { renderInsight($("body"), { ok: false, problems: ["BraneX answers only over HTTPS: use https://, so your key never travels unencrypted. Nothing was sent"] }); return; }
+  try {
+    const r = await fetch(host + "/message", { method: "POST", headers: { "Content-Type": "application/json", ...(key ? { "x-branex-key": key } : {}) },
+      body: JSON.stringify({ type: "insight", scope: $("scope").value, days: +$("days").value }) });
+    renderInsight($("body"), await r.json());
+  } catch (e) { renderInsight($("body"), { ok: false, problems: ["BraneX could not be reached at " + host] }); }
+}
+$("go").onclick = load; $("scope").onchange = load; $("days").onchange = load;
+if ($("devkey").value) load();
+</script>
+</body>
+</html>

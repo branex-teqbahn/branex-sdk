@@ -1,0 +1,100 @@
+## FLOW
+name: Pet Clinic Desk
+desc: |
+  Pet owners ask for a visit in their own words. The decision model proposes what kind of visit
+  and how soon; rules set the booking window. Every request is remembered by what it says.
+brane_id: pet-clinic
+
+## POD
+commissioner: A neighbourhood vet
+domain: Animal care / Front desk
+acceptance_test: |
+  "He cut his paw on glass and it is bleeding a lot" is booked for today; so is "he ate a sock".
+  A routine request the model can't place is refused at the desk for the front-desk team;
+  a pet with a sign to be seen today is never refused, only booked.
+  This desk schedules visits. It gives no medical advice, and emergencies call the clinic.
+
+## MEMBRANE
+client:*     may send    VisitRequest
+vet          may send    Seen
+vet          may recall  requests
+vet          may report  todays-list, visits-by-kind
+
+## MESSAGES
+message: VisitRequest
+fields: id: int, pet: text, note: text
+
+message: Book
+fields: id: int, pet: text, visit: text, soon: float, within_days: int
+
+message: Seen
+fields: id: int, outcome: text
+
+## QUESTIONS
+question: visit
+type: choice
+about: pet, note
+instructions: What kind of visit is the owner asking for?
+options: checkup = a routine check or vaccination, illness = the pet seems unwell, injury = a wound or limp or accident, refill = food or medicine to collect, grooming = nails or coat or teeth
+
+question: soon
+type: score
+about: pet, note
+instructions: How soon does the pet need to be seen?
+options: whenever suits, within a couple of weeks, within a few days, today
+
+question: sign
+type: choice
+about: pet, note
+instructions: Is there a sign this pet should be seen today? Name it, or none.
+options: bleeding = bleeding or an open wound, swallowed = ate or swallowed something it should not such as a sock or a toy or chocolate or poison, hurt = hit or fell or limping or crying or yelping or in pain, breathing = trouble breathing or choking, unwell = vomiting again and again or not eating or a swollen face or collapse, none = nothing like this such as a check-up or vaccination or refill or grooming
+
+## GRAPHS
+graph: requests
+label: Requests
+description: |
+  Every visit request, by what the owner wrote: ask it about a pet's earlier visits.
+
+## AGENTS
+agent: desk
+role: worker
+accepts: VisitRequest
+sends: scheduler
+writes: requests
+ask VisitRequest: visit, soon, sign
+gate VisitRequest: sure-of-visit, p = visit_p, sign = sign, owner = requests[id].sender
+on VisitRequest: keep requests by id, remember requests, send Book to scheduler
+figure Book.within_days: days-from-soon, level = soon, sign = sign, sure = sign_p
+
+agent: scheduler
+role: worker
+accepts: Book, Seen
+on Book: keep bookings by id
+on Seen: keep seen by id
+
+## RULES
+rule: sure-of-visit
+file: rules/sure-of-visit.json
+
+rule: days-from-soon
+file: rules/days-from-soon.json
+
+## REPORTS
+report: todays-list
+sql: |
+  SELECT b.id, b.pet, b.visit, round(b.soon, 2) AS soon FROM scheduler_bookings b
+  LEFT JOIN scheduler_seen s ON s.id = b.id WHERE b.within_days = 0 AND s.id IS NULL ORDER BY b.soon DESC
+
+report: visits-by-kind
+sql: |
+  SELECT visit, count(*) AS requests, round(avg(within_days), 1) AS avg_days
+  FROM scheduler_bookings GROUP BY visit ORDER BY requests DESC
+
+## NOTES
+note: who-decides
+text: |
+  The model proposes the kind of visit, how soon, and any sign to be seen today. The model names
+  things well but is weak on how serious they are, so the rules lean on the name. sure-of-visit
+  needs 50% on the kind, unless a sign is named. days-from-soon books today for any named sign;
+  a routine visit by how soon: today, within 2 days, 10 or 21; and within 2 unless the model is
+  80% sure it is routine. The vet sees today's list.

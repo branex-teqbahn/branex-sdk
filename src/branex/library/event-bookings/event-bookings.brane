@@ -1,0 +1,96 @@
+## FLOW
+name: Event Bookings
+desc: |
+  Guests ask to book the hall. The decision model proposes the kind of event and names any special
+  need; rules keep capacity and work out the deposit.
+brane_id: event-bookings
+
+## POD
+commissioner: A community hall
+domain: Operations / Venues
+acceptance_test: |
+  A wedding for 80 is booked with a 720.00 USD deposit, and its step-free access request is flagged.
+  A party for 150 is held: over capacity, for a person to answer.
+
+## MEMBRANE
+guest:*      may send    Booking
+manager      may recall  bookings
+manager      may report  calendar, special-needs
+
+## MESSAGES
+message: Booking
+fields: id: int, day: text, guests: int, note: text
+
+message: Confirm
+fields: id: int, day: text, guests: int, event: text, need: text, check_needs: int, deposit_cents: int
+
+## CONSTANTS
+currency: USD
+capacity: 120
+price.per_guest: 45.00 USD
+deposit.percent: 20 %
+
+## QUESTIONS
+question: event
+type: choice
+about: note
+instructions: What kind of event is this?
+options: wedding, birthday, corporate = a work event or meeting, community = a club or class or fundraiser, other = anything else
+
+question: need
+type: choice
+about: note
+instructions: Does anyone coming need help or a change? Name it, or none.
+options: mobility = a wheelchair or a walker or a stick or step-free access, hearing = deaf or hard of hearing or captions or a hearing loop, sight = blind or low vision or large print, diet = vegan or vegetarian or gluten-free or halal or kosher or another diet, allergy = a food allergy or another allergy, none = nobody needs anything
+
+## GRAPHS
+graph: bookings
+label: Bookings
+description: |
+  Every booking request, by what the guest wrote: ask it what past events needed.
+
+## AGENTS
+agent: desk
+role: worker
+accepts: Booking
+sends: calendar
+writes: bookings
+ask Booking: event, need
+on Booking: keep requests by id, remember bookings, send Confirm to calendar
+gate Booking: new-id, owner = requests[id].sender
+figure Confirm.deposit_cents: deposit, guests = guests, capacity = constants.capacity, per_guest = constants.price.per_guest, pct = constants.deposit.percent
+figure Confirm.check_needs: check-needs, need = need, sure = need_p
+
+agent: calendar
+role: worker
+accepts: Confirm
+on Confirm: keep booked by id
+
+## RULES
+rule: new-id
+file: rules/new-id.json
+
+rule: deposit
+file: rules/deposit.json
+
+rule: check-needs
+file: rules/check-needs.json
+
+## REPORTS
+report: calendar
+sql: |
+  SELECT b.day, b.event, b.guests, b.deposit_cents / any_value(c.scale) AS deposit, any_value(c.unit) AS currency
+  FROM calendar_booked b CROSS JOIN (SELECT scale, unit FROM constants WHERE name = 'currency') c
+  GROUP BY b.day, b.event, b.guests, b.deposit_cents ORDER BY b.day
+
+report: special-needs
+sql: |
+  SELECT id, day, event, need FROM calendar_booked WHERE check_needs = 1 ORDER BY day
+
+## NOTES
+note: who-decides
+text: |
+  The model proposes the kind of event and names any need. check-needs puts a booking on the
+  manager's special-needs list for any named need, and for none unless the model is 90% sure.
+  deposit works out guests x price.per_guest x deposit.percent. Over capacity, it can't answer,
+  and the booking is held for the manager.

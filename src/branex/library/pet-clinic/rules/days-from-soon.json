@@ -1,0 +1,266 @@
+{
+  "id": "days-from-soon",
+  "name": "Book within so many days: today for any named sign; a routine visit by how soon, and within 2 days unless the model is sure it is routine",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "level",
+      "type": "number?"
+    },
+    {
+      "name": "sign",
+      "type": "verdict"
+    },
+    {
+      "name": "sure",
+      "type": "number?"
+    }
+  ],
+  "logic": {
+    "if": {
+      "op": "==",
+      "l": {
+        "var": "sign"
+      },
+      "r": {
+        "null": null
+      }
+    },
+    "then": {
+      "const": 0
+    },
+    "else": {
+      "if": {
+        "op": "==",
+        "l": {
+          "var": "sign"
+        },
+        "r": {
+          "verdict": "none"
+        }
+      },
+      "then": {
+        "if": {
+          "op": ">=",
+          "l": {
+            "var": "sure"
+          },
+          "r": {
+            "const": 0.8
+          }
+        },
+        "then": {
+          "if": {
+            "op": "==",
+            "l": {
+              "var": "level"
+            },
+            "r": {
+              "null": null
+            }
+          },
+          "then": {
+            "null": null
+          },
+          "else": {
+            "if": {
+              "op": ">=",
+              "l": {
+                "var": "level"
+              },
+              "r": {
+                "const": 2.5
+              }
+            },
+            "then": {
+              "const": 0
+            },
+            "else": {
+              "if": {
+                "op": ">=",
+                "l": {
+                  "var": "level"
+                },
+                "r": {
+                  "const": 1.5
+                }
+              },
+              "then": {
+                "const": 2
+              },
+              "else": {
+                "if": {
+                  "op": ">=",
+                  "l": {
+                    "var": "level"
+                  },
+                  "r": {
+                    "const": 0.5
+                  }
+                },
+                "then": {
+                  "const": 10
+                },
+                "else": {
+                  "const": 21
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "min": [
+            {
+              "if": {
+                "op": "==",
+                "l": {
+                  "var": "level"
+                },
+                "r": {
+                  "null": null
+                }
+              },
+              "then": {
+                "null": null
+              },
+              "else": {
+                "if": {
+                  "op": ">=",
+                  "l": {
+                    "var": "level"
+                  },
+                  "r": {
+                    "const": 2.5
+                  }
+                },
+                "then": {
+                  "const": 0
+                },
+                "else": {
+                  "if": {
+                    "op": ">=",
+                    "l": {
+                      "var": "level"
+                    },
+                    "r": {
+                      "const": 1.5
+                    }
+                  },
+                  "then": {
+                    "const": 2
+                  },
+                  "else": {
+                    "if": {
+                      "op": ">=",
+                      "l": {
+                        "var": "level"
+                      },
+                      "r": {
+                        "const": 0.5
+                      }
+                    },
+                    "then": {
+                      "const": 10
+                    },
+                    "else": {
+                      "const": 21
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "const": 2
+            }
+          ]
+        }
+      },
+      "else": {
+        "const": 0
+      }
+    }
+  },
+  "output": "number?",
+  "tests": [
+    {
+      "in": {
+        "level": 0.9,
+        "sign": "bleeding",
+        "sure": 0.9
+      },
+      "out": 0
+    },
+    {
+      "in": {
+        "level": 1.3,
+        "sign": "swallowed",
+        "sure": 0.5
+      },
+      "out": 0
+    },
+    {
+      "in": {
+        "level": 0.9,
+        "sign": null,
+        "sure": null
+      },
+      "out": 0
+    },
+    {
+      "in": {
+        "level": 2.7,
+        "sign": "none",
+        "sure": 0.9
+      },
+      "out": 0
+    },
+    {
+      "in": {
+        "level": 1.8,
+        "sign": "none",
+        "sure": 0.9
+      },
+      "out": 2
+    },
+    {
+      "in": {
+        "level": 0.9,
+        "sign": "none",
+        "sure": 0.9
+      },
+      "out": 10
+    },
+    {
+      "in": {
+        "level": 0.2,
+        "sign": "none",
+        "sure": 0.95
+      },
+      "out": 21
+    },
+    {
+      "in": {
+        "level": 0.9,
+        "sign": "none",
+        "sure": 0.6
+      },
+      "out": 2
+    },
+    {
+      "in": {
+        "level": 0.9,
+        "sign": "none",
+        "sure": null
+      },
+      "out": 2
+    },
+    {
+      "in": {
+        "level": null,
+        "sign": "none",
+        "sure": 0.9
+      },
+      "out": null
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "steps": [
+    {
+      "say": "A volunteer offers to drive on Saturdays",
+      "as": "volunteer:vi",
+      "send": "Offer",
+      "fields": {
+        "id": 1,
+        "skills": "I drive a van and can carry heavy boxes.",
+        "availability": "Free every Saturday and some Sundays."
+      }
+    },
+    {
+      "say": "The coordinator asks who can drive on Saturday",
+      "as": "coordinator",
+      "recall": "volunteers",
+      "question": "who can drive on Saturday?"
+    }
+  ]
+}

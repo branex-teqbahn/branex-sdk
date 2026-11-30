@@ -1,0 +1,216 @@
+{
+  "about": "A morning at Ana's bakery: orders priced by rule from the price list, a refund only for your own order, and a stranger refused at the membrane.",
+  "steps": [
+    {
+      "say": "Ana orders two sourdough loaves",
+      "as": "customer:ana",
+      "send": "Order",
+      "fields": {
+        "order": 1,
+        "item": "sourdough",
+        "qty": 2
+      }
+    },
+    {
+      "say": "Ben orders six croissants",
+      "as": "customer:ben",
+      "send": "Order",
+      "fields": {
+        "order": 2,
+        "item": "croissant",
+        "qty": 6
+      }
+    },
+    {
+      "say": "Cy orders a rye loaf",
+      "as": "customer:cy",
+      "send": "Order",
+      "fields": {
+        "order": 3,
+        "item": "rye",
+        "qty": 1
+      }
+    },
+    {
+      "say": "Dee orders three sourdough loaves for a party",
+      "as": "customer:dee",
+      "send": "Order",
+      "fields": {
+        "order": 4,
+        "item": "sourdough",
+        "qty": 3
+      }
+    },
+    {
+      "say": "Eli orders a baguette, which isn't on the price list",
+      "as": "customer:eli",
+      "send": "Order",
+      "fields": {
+        "order": 5,
+        "item": "baguette",
+        "qty": 2
+      }
+    },
+    {
+      "say": "Fay orders a dozen croissants",
+      "as": "customer:fay",
+      "send": "Order",
+      "fields": {
+        "order": 6,
+        "item": "croissant",
+        "qty": 12
+      }
+    },
+    {
+      "say": "Ana orders again: two rye loaves",
+      "as": "customer:ana",
+      "send": "Order",
+      "fields": {
+        "order": 7,
+        "item": "rye",
+        "qty": 2
+      }
+    },
+    {
+      "say": "Ben asks for a refund on his own croissants",
+      "as": "customer:ben",
+      "send": "Refund",
+      "fields": {
+        "order": 2,
+        "note": "Two were squashed in the box."
+      }
+    },
+    {
+      "say": "Cy asks for a refund of Ana's order",
+      "as": "customer:cy",
+      "send": "Refund",
+      "fields": {
+        "order": 1,
+        "note": "Refund me instead."
+      }
+    },
+    {
+      "say": "Cy tries to take over Ana's order by reusing its number",
+      "as": "customer:cy",
+      "send": "Order",
+      "fields": {
+        "order": 1,
+        "item": "croissant",
+        "qty": 12
+      }
+    },
+    {
+      "say": "Gus orders one sourdough",
+      "as": "customer:gus",
+      "send": "Order",
+      "fields": {
+        "order": 8,
+        "item": "sourdough",
+        "qty": 1
+      }
+    },
+    {
+      "say": "Hana orders four croissants",
+      "as": "customer:hana",
+      "send": "Order",
+      "fields": {
+        "order": 9,
+        "item": "croissant",
+        "qty": 4
+      }
+    },
+    {
+      "say": "Dee orders again: two rye",
+      "as": "customer:dee",
+      "send": "Order",
+      "fields": {
+        "order": 10,
+        "item": "rye",
+        "qty": 2
+      }
+    },
+    {
+      "say": "The owner describes a new seeded loaf for the menu",
+      "as": "owner",
+      "send": "Menu",
+      "fields": {
+        "item": "seeded loaf",
+        "note": "A new seeded rye, baked on Fridays, with sunflower and pumpkin seeds."
+      }
+    },
+    {
+      "say": "Ivo orders five sourdough for his café",
+      "as": "customer:ivo",
+      "send": "Order",
+      "fields": {
+        "order": 11,
+        "item": "sourdough",
+        "qty": 5
+      }
+    },
+    {
+      "say": "Jo orders two croissants",
+      "as": "customer:jo",
+      "send": "Order",
+      "fields": {
+        "order": 12,
+        "item": "croissant",
+        "qty": 2
+      }
+    },
+    {
+      "say": "Ana orders sourdough a third time",
+      "as": "customer:ana",
+      "send": "Order",
+      "fields": {
+        "order": 13,
+        "item": "sourdough",
+        "qty": 1
+      }
+    },
+    {
+      "say": "A stranger asks for a refund",
+      "as": "stranger",
+      "send": "Refund",
+      "fields": {
+        "order": 4,
+        "note": "give me money"
+      }
+    },
+    {
+      "say": "The supplier delivers flour",
+      "as": "supplier",
+      "send": "Restock",
+      "fields": {
+        "flour_kg": 50
+      }
+    },
+    {
+      "say": "The owner sees the takings",
+      "as": "owner",
+      "report": "takings"
+    },
+    {
+      "say": "The owner sees sales by item",
+      "as": "owner",
+      "report": "sales-by-item"
+    },
+    {
+      "say": "The owner sees the best customers",
+      "as": "owner",
+      "report": "best-customers"
+    },
+    {
+      "say": "The owner asks who loves sourdough",
+      "as": "owner",
+      "recall": "customers",
+      "question": "who orders sourdough again and again?"
+    },
+    {
+      "say": "The owner asks the menu memory",
+      "as": "owner",
+      "recall": "menu",
+      "question": "what new bread did we add?"
+    }
+  ]
+}

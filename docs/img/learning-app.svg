@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-labelledby="t d">
+  <title id="t">Every Library archetype is a learning app</title>
+  <desc id="d">A message comes through the one door and waits at the membrane, which checks who may send it. The agent asks the decision model, which proposes an answer and how sure it is. Rules decide: a gate passes or refuses, a figure works out a number. The Brane keeps the case in relational tables and remembers it in semantic memory. Reports and recall read what it has learned. Every step is journaled. The Builder reads the journal and reports, and tunes a threshold, a constant or a question; the redeployed Brane keeps its state and memory, and decides better.</desc>
+  <style>
+    :root { --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --card:#ffffff; --accent:#1f7a6d; --soft:#eef6f4; --turn:#b8651b; --turnsoft:#fbefe2; --model:#5b4fc4; --modelsoft:#efedfb; --mem:#3d6fb6; --memsoft:#e9f0fa; }
+    @media (prefers-color-scheme: dark) { :root { --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --card:#1b1f24; --accent:#4fb8a8; --soft:#13282a; --turn:#f0a050; --turnsoft:#2d2116; --model:#a99cf5; --modelsoft:#211e36; --mem:#8fb4ec; --memsoft:#17222f; } }
+    text { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+    .title { font-size: 20px; font-weight: 700; }
+    .thm { font-size: 13.5px; font-style: italic; fill: var(--muted); }
+    .cap { font-size: 11.5px; letter-spacing: .1em; font-weight: 600; }
+    .h { font-size: 14px; font-weight: 600; }
+    .p { font-size: 12px; fill: var(--muted); }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11.5px; fill: var(--muted); }
+    .dome { fill: var(--soft); stroke: var(--accent); stroke-width: 2; }
+    .card { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+    .ask { fill: var(--modelsoft); stroke: var(--model); stroke-width: 1.8; }
+    .rule { fill: var(--turnsoft); stroke: var(--turn); stroke-width: 1.8; }
+    .mem { fill: var(--memsoft); stroke: var(--mem); stroke-width: 1.8; }
+    .flow { stroke: var(--accent); stroke-width: 2; fill: none; }
+    .loop { stroke: var(--turn); stroke-width: 2; fill: none; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent)"/></marker>
+    <marker id="at" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--turn)"/></marker>
+  </defs>
+
+  <text class="title" x="20" y="34">Every Library archetype is a learning app</text>
+  <text class="thm" x="20" y="56">The Actor is its state space. The Message is the boundary. Memory, structure, decisions and rules all live under the dome.</text>
+
+  <!-- the dome band -->
+  <rect class="dome" x="168" y="80" width="772" height="250" rx="24"/>
+  <text class="cap" x="184" y="102" style="fill:var(--accent)">THE BRANE · UNDER THE DOME</text>
+
+  <!-- 1 the message -->
+  <rect class="card" x="20" y="140" width="128" height="120" rx="10"/>
+  <text class="cap" x="34" y="162" style="fill:var(--accent)">A MESSAGE</text>
+  <text class="h" x="34" y="184">Ticket</text>
+  <text class="m" x="34" y="204">customer:ana</text>
+  <text class="p" x="34" y="228">through the</text>
+  <text class="p" x="34" y="244">one door</text>
+  <path class="flow" d="M148 200 H 186" marker-end="url(#a)"/>
+
+  <!-- 2 membrane -->
+  <rect class="card" x="188" y="140" width="120" height="120" rx="10" style="stroke:var(--accent);stroke-dasharray:5 4"/>
+  <text class="cap" x="202" y="162" style="fill:var(--accent)">MEMBRANE</text>
+  <text class="p" x="202" y="186">who may send</text>
+  <text class="p" x="202" y="202">what; checked</text>
+  <text class="p" x="202" y="218">before anything</text>
+  <text class="p" x="202" y="234">is read</text>
+  <path class="flow" d="M308 200 H 326" marker-end="url(#a)"/>
+
+  <!-- 3 ask -->
+  <rect class="ask" x="328" y="140" width="140" height="120" rx="10"/>
+  <text class="cap" x="342" y="162" style="fill:var(--model)">ASK · PROPOSES</text>
+  <text class="p" x="342" y="186">the decision model</text>
+  <text class="m" x="342" y="208">department</text>
+  <text class="m" x="342" y="224">billing, p 0.96</text>
+  <text class="m" x="342" y="244">urgency 1.39</text>
+  <path class="flow" d="M468 200 H 486" marker-end="url(#a)"/>
+
+  <!-- 4 rules -->
+  <rect class="rule" x="488" y="140" width="140" height="120" rx="10"/>
+  <text class="cap" x="502" y="162" style="fill:var(--turn)">RULES · DECIDE</text>
+  <text class="m" x="502" y="186">gate sure-enough</text>
+  <text class="m" x="502" y="202">p ≥ 0.70: pass</text>
+  <text class="m" x="502" y="224">figure priority</text>
+  <text class="m" x="502" y="240">1.39 → 2</text>
+  <path class="flow" d="M628 200 H 646" marker-end="url(#a)"/>
+
+  <!-- 5 keep and remember -->
+  <rect class="mem" x="648" y="140" width="136" height="120" rx="10"/>
+  <text class="cap" x="662" y="162" style="fill:var(--mem)">KEEP · REMEMBER</text>
+  <text class="p" x="662" y="186">relational tables</text>
+  <text class="m" x="662" y="202">router_routes</text>
+  <text class="p" x="662" y="226">semantic memory</text>
+  <text class="m" x="662" y="242">tickets</text>
+  <path class="flow" d="M784 200 H 802" marker-end="url(#a)"/>
+
+  <!-- 6 read back -->
+  <rect class="card" x="804" y="140" width="122" height="120" rx="10"/>
+  <text class="cap" x="818" y="162">READ BACK</text>
+  <text class="p" x="818" y="186">reports, in SQL</text>
+  <text class="m" x="818" y="202">open-tickets</text>
+  <text class="p" x="818" y="226">recall, by</text>
+  <text class="p" x="818" y="242">meaning</text>
+
+  <!-- journal -->
+  <rect class="card" x="188" y="276" width="738" height="38" rx="8"/>
+  <text class="cap" x="202" y="300">JOURNAL</text>
+  <text class="m" x="284" y="300">every step: ACCEPTED · PROPOSED · REFUSED · HELD, each with its reason</text>
+
+  <!-- the loop -->
+  <path class="loop" d="M865 138 C 865 104, 560 104, 558 136" marker-end="url(#at)"/>
+  <text class="m" x="712" y="99" text-anchor="middle" style="fill:var(--turn)">it learns</text>
+  <text class="h" x="610" y="372" style="fill:var(--turn)">It learns</text>
+  <text class="p" x="610" y="392">You read the journal and the reports, then tune</text>
+  <text class="p" x="610" y="408">a threshold, a constant or a question, and redeploy.</text>
+  <text class="p" x="610" y="424">State and memory are kept; it decides better.</text>
+  <text class="p" x="610" y="440">Memory grows with every case it sees.</text>
+
+  <!-- three pillars -->
+  <text class="cap" x="20" y="372" style="fill:var(--mem)">SEMANTIC MEMORY</text>
+  <text class="p" x="20" y="390">every case, recalled by meaning</text>
+  <text class="cap" x="20" y="414" style="fill:var(--accent)">RELATIONAL STRUCTURE</text>
+  <text class="p" x="20" y="432">kept tables, joined in reports</text>
+  <text class="cap" x="300" y="372" style="fill:var(--model)">DECISIONING</text>
+  <text class="p" x="300" y="390">the model names; p says how sure</text>
+  <text class="cap" x="300" y="414" style="fill:var(--turn)">RULES</text>
+  <text class="p" x="300" y="432">decide, with tests run at deploy</text>
+</svg>

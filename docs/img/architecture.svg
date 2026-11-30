@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" role="img" aria-labelledby="t d">
+  <title id="t">BraneX architecture: a dome with one door</title>
+  <desc id="d">The Actor is its state space; the Message is the boundary. A Brane is a dome over the whole system. Outside it: people's identity in your own sign-in, your UI, models that propose, and other systems. All of them reach the Brane through one door, POST /message, and nothing but a message gets through. A message waits at the membrane to be interpreted. Under the dome: the membrane decides who may send what; actors and agents move messages; inflections, rules tested at deploy, decide; Presence keeps the journal, semantic memory, relational tables and constants. Beside the dome, on BraneX's own hardware, the decision model answers a Brane's questions with a value and a probability, a proposal that rides on the message for the rules. Underneath: BraneX runs and manages Branes, in Rust, on the actor model and Plan 9 thinking.</desc>
+  <style>
+    :root { --ink:#1d1d1b; --muted:#6b6a65; --line:#d9d6ce; --card:#ffffff; --accent:#1f7a6d; --soft:#eef6f4; --turn:#b8651b; --turnsoft:#fbefe2; --model:#5b4fc4; --modelsoft:#efedfb; --who:#3d6fb6; --whosoft:#e9f0fa; }
+    @media (prefers-color-scheme: dark) { :root { --ink:#ecebe6; --muted:#a3a19a; --line:#3a3936; --card:#1b1f24; --accent:#4fb8a8; --soft:#13282a; --turn:#f0a050; --turnsoft:#2d2116; --model:#a99cf5; --modelsoft:#211e36; --who:#8fb4ec; --whosoft:#17222f; } }
+    text { font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+    .cap { font-size: 12px; letter-spacing: .1em; font-weight: 600; }
+    .h { font-size: 15px; font-weight: 600; }
+    .p { font-size: 12.5px; fill: var(--muted); }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; fill: var(--muted); }
+    .thm { font-size: 17px; font-weight: 700; font-style: italic; }
+    .note { font-size: 12.5px; fill: var(--muted); font-style: italic; }
+    .box { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+    .whos { stroke: var(--who); } .whot { fill: var(--who); }
+    .uis { stroke: var(--accent); } .uit { fill: var(--accent); }
+    .mods { stroke: var(--model); } .modt { fill: var(--model); }
+    .dome { fill: var(--soft); stroke: var(--accent); stroke-width: 3; }
+    .membrane { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .ground { stroke: var(--line); stroke-width: 2; }
+    .wire { stroke: var(--accent); stroke-width: 2; fill: none; }
+    .actor { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
+    .rule { fill: var(--turnsoft); stroke: var(--turn); stroke-width: 2; }
+    .rulet { fill: var(--turn); }
+    .store { fill: var(--card); stroke: var(--muted); stroke-width: 1.5; }
+    .in { stroke-width: 2; fill: none; }
+    .ask { stroke: var(--model); stroke-width: 2; fill: none; stroke-dasharray: 6 5; }
+    .door { fill: var(--accent); }
+    .env { fill: var(--card); stroke: var(--accent); stroke-width: 1.5; }
+    .dm { fill: var(--modelsoft); stroke: var(--model); stroke-width: 2; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="uit" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="aw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="whot" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="modt" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <text class="thm" x="480" y="30" text-anchor="middle">The Actor is its state space. The Message is the boundary.</text>
+
+  <!-- outside: four things that never live inside -->
+  <rect class="box whos" x="20" y="50" width="214" height="70" rx="10"/>
+  <text class="cap whot" x="34" y="71">IDENTITY · OUTSIDE</text>
+  <text class="h" x="34" y="92">Your sign-in</text>
+  <text class="p" x="34" y="110">Auth0, Clerk, Cognito, your own</text>
+
+  <rect class="box uis" x="254" y="50" width="214" height="70" rx="10"/>
+  <text class="cap uit" x="268" y="71">UI · YOURS</text>
+  <text class="h" x="268" y="92">Your frontend</text>
+  <text class="p" x="268" y="110">branex ui, or built on the door</text>
+
+  <rect class="box mods" x="488" y="50" width="214" height="70" rx="10"/>
+  <text class="cap modt" x="502" y="71">MODELS · AT THE EDGE</text>
+  <text class="h" x="502" y="92">LLMs and agents that build</text>
+  <text class="p" x="502" y="110">OpenRouter or local; they propose</text>
+
+  <rect class="box" x="722" y="50" width="218" height="70" rx="10"/>
+  <text class="cap" x="736" y="71" style="fill:var(--muted)">OTHER SYSTEMS</text>
+  <text class="h" x="736" y="92">Anything with HTTPS</text>
+  <text class="p" x="736" y="110">a form, a script, another Brane</text>
+
+  <!-- everything converges on one door -->
+  <path class="in" style="stroke:var(--who)" d="M127 120 C 127 150, 400 140, 462 166" marker-end="url(#aw)"/>
+  <path class="in" style="stroke:var(--accent)" d="M361 120 C 361 145, 440 150, 470 164" marker-end="url(#a)"/>
+  <path class="in" style="stroke:var(--model);stroke-dasharray:6 5" d="M595 120 C 595 145, 520 150, 490 164" marker-end="url(#am)"/>
+  <path class="in" style="stroke:var(--muted)" d="M831 120 C 831 150, 560 140, 498 166" marker-end="url(#a)"/>
+  <text class="m" x="360" y="192" text-anchor="end">a token: who</text>
+  <text class="m" x="600" y="192">a proposal is a message</text>
+
+  <!-- the dome -->
+  <line class="ground" x1="60" y1="640" x2="900" y2="640"/>
+  <path class="dome" d="M150 640 A330 470 0 0 1 810 640 Z"/>
+  <path class="membrane" d="M222 640 A258 358 0 0 1 738 640"/>
+  <rect class="door" x="462" y="166" width="36" height="14" rx="3"/>
+  <text class="m" x="480" y="204" text-anchor="middle" style="fill:var(--accent);font-weight:600">POST /message · the only door</text>
+
+  <!-- a message waiting at the membrane -->
+  <rect class="env" x="458" y="216" width="44" height="28" rx="4"/>
+  <path d="M458 218 L480 233 L502 218" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+  <text class="note" x="480" y="264" text-anchor="middle">it waits at the membrane to be interpreted</text>
+
+  <!-- membrane -->
+  <text class="cap" x="480" y="300" text-anchor="middle" style="fill:var(--accent)">MEMBRANE</text>
+  <text class="m" x="480" y="316" text-anchor="middle">customer:*  may send  Ticket</text>
+  <text class="m" x="480" y="331" text-anchor="middle">owner  may report  open-tickets</text>
+
+  <!-- actors -->
+  <text class="cap" x="480" y="354" text-anchor="middle">ACTORS · AGENTS</text>
+  <circle class="actor" cx="400" cy="380" r="18"/><text class="m" x="400" y="413" text-anchor="middle">desk</text>
+  <circle class="actor" cx="560" cy="380" r="18"/><text class="m" x="560" y="413" text-anchor="middle">router</text>
+  <path class="wire" d="M420 380 H 538" marker-end="url(#a)"/>
+  <text class="m" x="480" y="372" text-anchor="middle">Route</text>
+
+  <!-- inflections -->
+  <text class="cap" x="480" y="438" text-anchor="middle" style="fill:var(--turn)">INFLECTIONS · RULES DECIDE</text>
+  <path class="rule" d="M360 456 l20 16 l-20 16 l-20 -16 z"/>
+  <text class="m rulet" x="388" y="468">gate</text><text class="m" x="388" y="483">sure-enough</text>
+  <path class="rule" d="M540 456 l20 16 l-20 16 l-20 -16 z"/>
+  <text class="m rulet" x="568" y="468">figure</text><text class="m" x="568" y="483">priority</text>
+
+  <!-- presence -->
+  <text class="cap" x="480" y="522" text-anchor="middle">PRESENCE</text>
+  <rect class="store" x="232" y="536" width="116" height="50" rx="8"/><text class="m" x="290" y="557" text-anchor="middle">journal</text><text class="m" x="290" y="574" text-anchor="middle">every message</text>
+  <rect class="store" x="358" y="536" width="116" height="50" rx="8"/><text class="m" x="416" y="557" text-anchor="middle">memory</text><text class="m" x="416" y="574" text-anchor="middle">semantic</text>
+  <rect class="store" x="484" y="536" width="116" height="50" rx="8"/><text class="m" x="542" y="557" text-anchor="middle">tables</text><text class="m" x="542" y="574" text-anchor="middle">relational</text>
+  <rect class="store" x="610" y="536" width="116" height="50" rx="8"/><text class="m" x="668" y="557" text-anchor="middle">constants</text><text class="m" x="668" y="574" text-anchor="middle">your numbers</text>
+
+  <!-- the decision model, beside the dome -->
+  <rect class="dm" x="798" y="420" width="152" height="104" rx="10"/>
+  <text class="cap modt" x="810" y="442">DECISION MODEL</text>
+  <text class="p" x="810" y="462">on BraneX's hardware</text>
+  <text class="p" x="810" y="479">reads what it's asked</text>
+  <text class="p" x="810" y="496">answers value and p</text>
+  <text class="p" x="810" y="513">keeps nothing</text>
+  <path class="ask" d="M418 394 C 520 424, 680 440, 796 452" marker-end="url(#am)"/>
+  <path class="ask" d="M796 498 C 640 512, 420 514, 362 494" marker-end="url(#am)"/>
+  <text class="m" x="640" y="420" style="fill:var(--model)">ask</text>
+  <text class="m" x="590" y="530" style="fill:var(--model)">a proposal: billing, p 0.96</text>
+
+  <!-- the substrate -->
+  <text class="p" x="480" y="668" text-anchor="middle">BraneX runs and manages Branes · Rust · the actor model · Plan 9 thinking</text>
+
+  <!-- what each concern may never do -->
+  <text class="note" x="20" y="300">Identity stays outside.</text>
+  <text class="note" x="20" y="318">The Brane gets a sender,</text>
+  <text class="note" x="20" y="336">never a password.</text>
+  <text class="note" x="20" y="452">Wiring moves.</text>
+  <text class="note" x="20" y="470">Rules decide, and every</text>
+  <text class="note" x="20" y="488">rule's tests run at deploy.</text>
+  <text class="note" x="800" y="300">The UI is yours.</text>
+  <text class="note" x="800" y="318">It talks only in</text>
+  <text class="note" x="800" y="336">messages.</text>
+  <text class="note" x="800" y="370">A model may propose.</text>
+  <text class="note" x="800" y="388">Only a rule decides.</text>
+  <text class="note" x="20" y="702">Nothing but a message gets through. Inside, actors, rules and models do the Brane's work, like a cell, with no LLMs inside.</text>
+</svg>

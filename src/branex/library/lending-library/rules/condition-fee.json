@@ -1,0 +1,193 @@
+{
+  "id": "condition-fee",
+  "name": "A fee from the condition the model names: half for damaged, full for broken; held for the keeper when unsure",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "condition",
+      "type": "verdict"
+    },
+    {
+      "name": "sure",
+      "type": "number?"
+    },
+    {
+      "name": "replace",
+      "type": "number?"
+    }
+  ],
+  "logic": {
+    "if": {
+      "op": "==",
+      "l": {
+        "var": "condition"
+      },
+      "r": {
+        "null": null
+      }
+    },
+    "then": {
+      "null": null
+    },
+    "else": {
+      "if": {
+        "op": "==",
+        "l": {
+          "var": "condition"
+        },
+        "r": {
+          "verdict": "good"
+        }
+      },
+      "then": {
+        "const": 0
+      },
+      "else": {
+        "if": {
+          "op": "==",
+          "l": {
+            "var": "condition"
+          },
+          "r": {
+            "verdict": "worn"
+          }
+        },
+        "then": {
+          "const": 0
+        },
+        "else": {
+          "if": {
+            "op": "==",
+            "l": {
+              "var": "replace"
+            },
+            "r": {
+              "null": null
+            }
+          },
+          "then": {
+            "null": null
+          },
+          "else": {
+            "if": {
+              "op": ">=",
+              "l": {
+                "var": "sure"
+              },
+              "r": {
+                "const": 0.6
+              }
+            },
+            "then": {
+              "if": {
+                "op": "==",
+                "l": {
+                  "var": "condition"
+                },
+                "r": {
+                  "verdict": "broken"
+                }
+              },
+              "then": {
+                "var": "replace"
+              },
+              "else": {
+                "if": {
+                  "op": "==",
+                  "l": {
+                    "var": "condition"
+                  },
+                  "r": {
+                    "verdict": "damaged"
+                  }
+                },
+                "then": {
+                  "op": "*",
+                  "l": {
+                    "var": "replace"
+                  },
+                  "r": {
+                    "const": 0.5
+                  }
+                },
+                "else": {
+                  "null": null
+                }
+              }
+            },
+            "else": {
+              "null": null
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": "number?",
+  "tests": [
+    {
+      "in": {
+        "condition": "good",
+        "sure": 0.9,
+        "replace": 4000
+      },
+      "out": 0
+    },
+    {
+      "in": {
+        "condition": "worn",
+        "sure": 0.4,
+        "replace": 4000
+      },
+      "out": 0
+    },
+    {
+      "in": {
+        "condition": "damaged",
+        "sure": 0.8,
+        "replace": 4000
+      },
+      "out": 2000
+    },
+    {
+      "in": {
+        "condition": "broken",
+        "sure": 0.9,
+        "replace": 4000
+      },
+      "out": 4000
+    },
+    {
+      "in": {
+        "condition": "broken",
+        "sure": 0.5,
+        "replace": 4000
+      },
+      "out": null
+    },
+    {
+      "in": {
+        "condition": "damaged",
+        "sure": null,
+        "replace": 4000
+      },
+      "out": null
+    },
+    {
+      "in": {
+        "condition": null,
+        "sure": null,
+        "replace": 4000
+      },
+      "out": null
+    },
+    {
+      "in": {
+        "condition": "broken",
+        "sure": 0.9,
+        "replace": null
+      },
+      "out": null
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "session-length",
+  "name": "Session minutes: 90 before an exam, 60 otherwise",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "exam",
+      "type": "number?"
+    }
+  ],
+  "logic": {
+    "if": {
+      "op": "==",
+      "l": {
+        "var": "exam"
+      },
+      "r": {
+        "null": null
+      }
+    },
+    "then": {
+      "null": null
+    },
+    "else": {
+      "if": {
+        "op": ">=",
+        "l": {
+          "var": "exam"
+        },
+        "r": {
+          "const": 0.5
+        }
+      },
+      "then": {
+        "const": 90
+      },
+      "else": {
+        "const": 60
+      }
+    }
+  },
+  "output": "number?",
+  "tests": [
+    {
+      "in": {
+        "exam": 0.91
+      },
+      "out": 90
+    },
+    {
+      "in": {
+        "exam": 0.15
+      },
+      "out": 60
+    },
+    {
+      "in": {
+        "exam": null
+      },
+      "out": null
+    }
+  ]
+}

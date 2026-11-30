@@ -1,0 +1,13 @@
+{
+  "id": "refund-own-order",
+  "name": "A refund is for the sender's own order",
+  "version": "1.0",
+  "inputs": [{"name": "sender", "type": "verdict"}, {"name": "owner", "type": "verdict"}],
+  "logic": {"op": "==", "l": {"var": "sender"}, "r": {"var": "owner"}},
+  "output": "verdict",
+  "tests": [
+    {"in": {"sender": "ana", "owner": "ana"}, "out": "PASS"},
+    {"in": {"sender": "ana", "owner": "ben"}, "out": "FAIL"},
+    {"in": {"sender": "ana", "owner": null}, "out": "FAIL"}
+  ]
+}

@@ -1,0 +1,96 @@
+## FLOW
+name: Field Inspections
+desc: |
+  Inspectors note what they find on site. The decision model proposes the hazard and its severity;
+  a rule sets how many days the fix may take. Only the inspector who opened a finding may close it.
+brane_id: field-inspections
+
+## POD
+commissioner: A facilities contractor
+domain: Operations / Safety
+acceptance_test: |
+  "Exposed live wires behind panel B" is an electrical hazard: fix the same day, whatever its severity.
+  Another inspector can't close it; the one who opened it can.
+
+## MEMBRANE
+inspector:*  may send    Finding, Close
+manager      may recall  findings
+manager      may report  open-hazards, by-site
+
+## MESSAGES
+message: Finding
+fields: id: int, site: text, note: text
+
+message: Hazard
+fields: id: int, site: text, hazard: text, severity: float, fix_days: int
+
+message: Close
+fields: id: int, note: text
+
+## QUESTIONS
+question: hazard
+type: choice
+about: note
+instructions: What kind of hazard is described?
+options: electrical = wiring or power or sparks, fire = fire risk or blocked exits or smoking or fuel or gas cylinders, structural = walls or floors or roofs or beams, machinery = a missing guard or an unsafe machine or moving parts, chemical = spills or chemicals stored together, trip = trips and slips and falls, none = no hazard
+
+question: severity
+type: score
+about: note
+instructions: How dangerous is this finding?
+options: cosmetic, needs fixing soon, a safety risk, an immediate danger to life
+
+## GRAPHS
+graph: findings
+label: Findings
+description: |
+  Every inspection note, by site: ask it what has been found at a site before.
+
+## AGENTS
+agent: inspection
+role: worker
+accepts: Finding, Close
+sends: register
+writes: findings
+ask Finding: hazard, severity
+on Finding: keep findings by id, remember findings, send Hazard to register
+gate Finding: new-id, owner = findings[id].sender
+figure Hazard.fix_days: fix-days, hazard = hazard, level = severity, sure = hazard_p
+gate Close: same-inspector, owner = findings[id].sender
+on Close: keep closed by id
+
+agent: register
+role: worker
+accepts: Hazard
+on Hazard: keep hazards by id
+
+## RULES
+rule: new-id
+file: rules/new-id.json
+
+rule: fix-days
+file: rules/fix-days.json
+
+rule: same-inspector
+file: rules/same-inspector.json
+
+## REPORTS
+report: open-hazards
+sql: |
+  SELECT h.id, h.site, h.hazard, h.fix_days FROM register_hazards h
+  LEFT JOIN inspection_closed c ON c.id = h.id WHERE c.id IS NULL AND h.hazard <> 'none'
+  ORDER BY h.fix_days, h.id
+
+report: by-site
+sql: |
+  SELECT site, count(*) AS findings, round(max(severity), 2) AS worst FROM register_hazards
+  GROUP BY site ORDER BY worst DESC
+
+## NOTES
+note: who-decides
+text: |
+  The model proposes the hazard and severity. The model names hazards well but is weak on severity,
+  so fix-days leans on the hazard: electrical, fire, structural, machinery and chemical are fixed
+  today (0). A trip takes 3 days from a severity of 1.0, else 14. No hazard is 30 days only when the
+  model is 90% sure; otherwise the finding is held for a person.
+  same-inspector lets only the inspector who opened a finding close it.

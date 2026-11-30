@@ -1,0 +1,87 @@
+## FLOW
+name: Hiring Pipeline
+desc: |
+  Applications arrive with a short summary. The decision model proposes which team should review
+  each one; every application goes to a person. The model never scores or rejects a candidate.
+brane_id: hiring-pipeline
+
+## POD
+commissioner: A thirty-person startup
+domain: People / Hiring
+acceptance_test: |
+  An application that talks about React and design systems goes to the engineering reviewer.
+  One the model can't place goes to the general reviewer. Every application reaches a person.
+
+## MEMBRANE
+candidate:*  may send    Application
+reviewer     may send    Decision
+reviewer     may recall  applications
+reviewer     may report  by-team, decisions
+
+## MESSAGES
+message: Application
+fields: id: int, role: text, summary: text
+
+message: Review
+fields: id: int, role: text, team: text, team_sure: float, queue: int
+
+message: Decision
+fields: id: int, outcome: text, note: text
+
+## QUESTIONS
+question: team
+type: choice
+about: role, summary
+instructions: Which team's reviewer should read this application?
+options: engineering = software or code or infrastructure or data or security or any kind of engineer, design = product or UX or brand or visual design or research or illustration, sales = selling or accounts or partnerships or customer success, operations = finance or bookkeeping or people or recruiting or running the office
+
+## GRAPHS
+graph: applications
+label: Applications
+description: |
+  Every application, by role and summary: ask it who has applied with similar experience.
+
+## AGENTS
+agent: inbox
+role: worker
+accepts: Application
+sends: reviewers
+writes: applications
+ask Application: team
+on Application: keep applications by id, remember applications, send Review to reviewers
+gate Application: new-id, owner = applications[id].sender
+figure Review.queue: team-or-general, p = team_p
+figure Review.team_sure: same-number, x = team_p
+
+agent: reviewers
+role: worker
+accepts: Review, Decision
+on Review: keep queue by id
+on Decision: keep decisions by id
+
+## RULES
+rule: new-id
+file: rules/new-id.json
+
+rule: team-or-general
+file: rules/team-or-general.json
+
+rule: same-number
+file: rules/same-number.json
+
+## REPORTS
+report: by-team
+sql: |
+  SELECT CASE WHEN queue = 1 THEN team ELSE 'general' END AS reviewer, count(*) AS applications
+  FROM reviewers_queue GROUP BY 1 ORDER BY applications DESC
+
+report: decisions
+sql: |
+  SELECT outcome, count(*) AS applications FROM reviewers_decisions GROUP BY outcome ORDER BY applications DESC
+
+## NOTES
+note: who-decides
+text: |
+  The model proposes a team. team-or-general sends the application to that team's reviewer (queue 1)
+  when the model is at least 60% sure, and to the general reviewer (queue 2) otherwise.
+  Every application is read by a person, who sends the Decision. Nothing here ranks people.

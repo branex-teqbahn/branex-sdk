@@ -1,0 +1,193 @@
+{
+  "id": "approve-or-review",
+  "name": "An id not used before, and approve an ordinary invoice within the limit, when the model names no warning better than an even guess; a person reviews the rest",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "amount",
+      "type": "number"
+    },
+    {
+      "name": "limit",
+      "type": "number"
+    },
+    {
+      "name": "warning",
+      "type": "verdict"
+    },
+    {
+      "name": "sure",
+      "type": "number?"
+    },
+    {
+      "name": "owner",
+      "type": "verdict"
+    }
+  ],
+  "logic": {
+    "if": {
+      "op": "==",
+      "l": {
+        "var": "owner"
+      },
+      "r": {
+        "null": null
+      }
+    },
+    "then": {
+      "if": {
+        "op": "==",
+        "l": {
+          "var": "warning"
+        },
+        "r": {
+          "null": null
+        }
+      },
+      "then": {
+        "verdict": "NOT_STATED"
+      },
+      "else": {
+        "if": {
+          "op": "==",
+          "l": {
+            "var": "warning"
+          },
+          "r": {
+            "verdict": "none"
+          }
+        },
+        "then": {
+          "if": {
+            "op": ">=",
+            "l": {
+              "var": "sure"
+            },
+            "r": {
+              "const": 0.25
+            }
+          },
+          "then": {
+            "if": {
+              "op": "<=",
+              "l": {
+                "var": "amount"
+              },
+              "r": {
+                "var": "limit"
+              }
+            },
+            "then": {
+              "verdict": "PASS"
+            },
+            "else": {
+              "verdict": "FAIL"
+            }
+          },
+          "else": {
+            "verdict": "FAIL"
+          }
+        },
+        "else": {
+          "verdict": "FAIL"
+        }
+      }
+    },
+    "else": {
+      "verdict": "FAIL"
+    }
+  },
+  "output": "verdict",
+  "tests": [
+    {
+      "in": {
+        "amount": 12000,
+        "limit": 50000,
+        "warning": "none",
+        "sure": 0.95,
+        "owner": null
+      },
+      "out": "PASS"
+    },
+    {
+      "in": {
+        "amount": 90000,
+        "limit": 50000,
+        "warning": "none",
+        "sure": 0.95,
+        "owner": null
+      },
+      "out": "FAIL"
+    },
+    {
+      "in": {
+        "amount": 12000,
+        "limit": 50000,
+        "warning": "none",
+        "sure": 0.29,
+        "owner": null
+      },
+      "out": "PASS"
+    },
+    {
+      "in": {
+        "amount": 12000,
+        "limit": 50000,
+        "warning": "none",
+        "sure": 0.2,
+        "owner": null
+      },
+      "out": "FAIL"
+    },
+    {
+      "in": {
+        "amount": 12000,
+        "limit": 50000,
+        "warning": "none",
+        "sure": null,
+        "owner": null
+      },
+      "out": "FAIL"
+    },
+    {
+      "in": {
+        "amount": 9900,
+        "limit": 50000,
+        "warning": "vague",
+        "sure": 0.7,
+        "owner": null
+      },
+      "out": "FAIL"
+    },
+    {
+      "in": {
+        "amount": 4500,
+        "limit": 50000,
+        "warning": "pressure",
+        "sure": 0.99,
+        "owner": null
+      },
+      "out": "FAIL"
+    },
+    {
+      "in": {
+        "amount": 12000,
+        "limit": 50000,
+        "warning": null,
+        "sure": null,
+        "owner": null
+      },
+      "out": "NOT_STATED"
+    },
+    {
+      "in": {
+        "amount": 12000,
+        "limit": 50000,
+        "warning": "none",
+        "sure": 0.95,
+        "owner": "someone:else"
+      },
+      "out": "FAIL"
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "about": "A community food bank's volunteer sign-ups: drivers, cooks, sorters and tutors, with weekend helpers placed first.",
+  "steps": [
+    {
+      "say": "Vi offers to help",
+      "as": "volunteer:vi",
+      "send": "Offer",
+      "fields": {
+        "id": 1,
+        "skills": "I drive a van and can carry heavy boxes.",
+        "availability": "Free every Saturday and some Sundays."
+      }
+    },
+    {
+      "say": "Wen offers to help",
+      "as": "volunteer:wen",
+      "send": "Offer",
+      "fields": {
+        "id": 2,
+        "skills": "I used to be a chef.",
+        "availability": "Weekday evenings only."
+      }
+    },
+    {
+      "say": "Xan offers to help",
+      "as": "volunteer:xan",
+      "send": "Offer",
+      "fields": {
+        "id": 3,
+        "skills": "Good with spreadsheets and phones.",
+        "availability": "Mornings during the week."
+      }
+    },
+    {
+      "say": "Yara offers to help",
+      "as": "volunteer:yara",
+      "send": "Offer",
+      "fields": {
+        "id": 4,
+        "skills": "I teach maths at a secondary school.",
+        "availability": "Saturday mornings."
+      }
+    },
+    {
+      "say": "Zed offers to help",
+      "as": "volunteer:zed",
+      "send": "Offer",
+      "fields": {
+        "id": 5,
+        "skills": "I can sort and pack donations.",
+        "availability": "Most weekends."
+      }
+    },
+    {
+      "say": "Abe offers to help",
+      "as": "volunteer:abe",
+      "send": "Offer",
+      "fields": {
+        "id": 6,
+        "skills": "I have a car and a clean licence.",
+        "availability": "Tuesdays and Thursdays."
+      }
+    },
+    {
+      "say": "Bree offers to help",
+      "as": "volunteer:bree",
+      "send": "Offer",
+      "fields": {
+        "id": 7,
+        "skills": "I love cooking for big groups.",
+        "availability": "Sundays."
+      }
+    },
+    {
+      "say": "Cole offers to help",
+      "as": "volunteer:cole",
+      "send": "Offer",
+      "fields": {
+        "id": 8,
+        "skills": "Retired accountant, happy with records.",
+        "availability": "Any weekday."
+      }
+    },
+    {
+      "say": "Dot offers to help",
+      "as": "volunteer:dot",
+      "send": "Offer",
+      "fields": {
+        "id": 9,
+        "skills": "Can help kids with homework and reading.",
+        "availability": "After school on weekdays."
+      }
+    },
+    {
+      "say": "Ed offers to help",
+      "as": "volunteer:ed",
+      "send": "Offer",
+      "fields": {
+        "id": 10,
+        "skills": "Strong, can lift and stack.",
+        "availability": "Saturdays."
+      }
+    },
+    {
+      "say": "Flo offers to help",
+      "as": "volunteer:flo",
+      "send": "Offer",
+      "fields": {
+        "id": 11,
+        "skills": "Anything really.",
+        "availability": "Whenever."
+      }
+    },
+    {
+      "say": "Gwen offers to help",
+      "as": "volunteer:gwen",
+      "send": "Offer",
+      "fields": {
+        "id": 12,
+        "skills": "Run a bakery, can bake bread in bulk.",
+        "availability": "Saturday early mornings."
+      }
+    },
+    {
+      "say": "Hugo offers to help",
+      "as": "volunteer:hugo",
+      "send": "Offer",
+      "fields": {
+        "id": 13,
+        "skills": "Delivery driver by day, have a cargo bike.",
+        "availability": "Sunday afternoons."
+      }
+    },
+    {
+      "say": "Ivy offers to help",
+      "as": "volunteer:ivy",
+      "send": "Offer",
+      "fields": {
+        "id": 14,
+        "skills": "Fluent in Spanish and Arabic, can tutor languages.",
+        "availability": "Weekend afternoons."
+      }
+    },
+    {
+      "say": "Jas offers to help",
+      "as": "volunteer:jas",
+      "send": "Offer",
+      "fields": {
+        "id": 15,
+        "skills": "Organised, good at scheduling rotas.",
+        "availability": "Weekday lunchtimes."
+      }
+    },
+    {
+      "say": "Kit offers to help",
+      "as": "volunteer:kit",
+      "send": "Offer",
+      "fields": {
+        "id": 16,
+        "skills": "Warehouse experience, forklift certified.",
+        "availability": "Weekends only."
+      }
+    },
+    {
+      "say": "Lu offers to help",
+      "as": "volunteer:lu",
+      "send": "Offer",
+      "fields": {
+        "id": 17,
+        "skills": "Nurse, but happy to help in the kitchen.",
+        "availability": "Every other Saturday."
+      }
+    },
+    {
+      "say": "Mal offers to help",
+      "as": "volunteer:mal",
+      "send": "Offer",
+      "fields": {
+        "id": 18,
+        "skills": "Student, can help with sorting.",
+        "availability": "Fridays."
+      }
+    },
+    {
+      "say": "Nan offers to help",
+      "as": "volunteer:nan",
+      "send": "Offer",
+      "fields": {
+        "id": 19,
+        "skills": "Grandmother, great with children's reading.",
+        "availability": "Wednesday mornings."
+      }
+    },
+    {
+      "say": "Oz offers to help",
+      "as": "volunteer:oz",
+      "send": "Offer",
+      "fields": {
+        "id": 20,
+        "skills": "Have a truck for big pickups.",
+        "availability": "Saturdays and Sundays."
+      }
+    },
+    {
+      "say": "The coordinator gives Vi a Saturday driving shift",
+      "as": "coordinator",
+      "send": "Shift",
+      "fields": {
+        "id": 1,
+        "area": "driving",
+        "day": "Saturday"
+      }
+    },
+    {
+      "say": "The coordinator gives Yara a Saturday tutoring shift",
+      "as": "coordinator",
+      "send": "Shift",
+      "fields": {
+        "id": 4,
+        "area": "tutoring",
+        "day": "Saturday"
+      }
+    },
+    {
+      "say": "The coordinator sees volunteers by area",
+      "as": "coordinator",
+      "report": "by-area"
+    },
+    {
+      "say": "The coordinator sees the shifts",
+      "as": "coordinator",
+      "report": "shifts"
+    },
+    {
+      "say": "The coordinator asks who can drive on Saturday",
+      "as": "coordinator",
+      "recall": "volunteers",
+      "question": "who can drive on Saturday?"
+    },
+    {
+      "say": "The coordinator asks who can cook",
+      "as": "coordinator",
+      "recall": "volunteers",
+      "question": "who can cook for a crowd?"
+    }
+  ]
+}

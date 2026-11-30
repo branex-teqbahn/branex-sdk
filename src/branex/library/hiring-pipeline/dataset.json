@@ -1,0 +1,247 @@
+{
+  "about": "A hiring round at a 30-person startup: applications go to the right reviewers, and the vague ones to a general queue. The model never rejects anyone.",
+  "steps": [
+    {
+      "say": "A candidate applies as frontend engineer",
+      "as": "candidate:a1",
+      "send": "Application",
+      "fields": {
+        "id": 1,
+        "role": "Frontend engineer",
+        "summary": "Five years building React apps and a design system used by forty engineers."
+      }
+    },
+    {
+      "say": "A candidate applies as generalist",
+      "as": "candidate:a2",
+      "send": "Application",
+      "fields": {
+        "id": 2,
+        "role": "Generalist",
+        "summary": "I like people and I learn fast."
+      }
+    },
+    {
+      "say": "A candidate applies as backend engineer",
+      "as": "candidate:a3",
+      "send": "Application",
+      "fields": {
+        "id": 3,
+        "role": "Backend engineer",
+        "summary": "Built payment services in Go handling a million requests a day."
+      }
+    },
+    {
+      "say": "A candidate applies as product designer",
+      "as": "candidate:a4",
+      "send": "Application",
+      "fields": {
+        "id": 4,
+        "role": "Product designer",
+        "summary": "Designed the mobile app for a bike-sharing scheme, from research to launch."
+      }
+    },
+    {
+      "say": "A candidate applies as account executive",
+      "as": "candidate:a5",
+      "send": "Application",
+      "fields": {
+        "id": 5,
+        "role": "Account executive",
+        "summary": "Closed $2M in new business last year selling software to schools."
+      }
+    },
+    {
+      "say": "A candidate applies as office manager",
+      "as": "candidate:a6",
+      "send": "Application",
+      "fields": {
+        "id": 6,
+        "role": "Office manager",
+        "summary": "Ran the office, payroll and onboarding for a 60 person startup."
+      }
+    },
+    {
+      "say": "A candidate applies as site reliability engineer",
+      "as": "candidate:a7",
+      "send": "Application",
+      "fields": {
+        "id": 7,
+        "role": "Site reliability engineer",
+        "summary": "On call for Kubernetes clusters; cut incidents by half."
+      }
+    },
+    {
+      "say": "A candidate applies as brand designer",
+      "as": "candidate:a8",
+      "send": "Application",
+      "fields": {
+        "id": 8,
+        "role": "Brand designer",
+        "summary": "Logos, type and packaging for food brands."
+      }
+    },
+    {
+      "say": "A candidate applies as sales development rep",
+      "as": "candidate:a9",
+      "send": "Application",
+      "fields": {
+        "id": 9,
+        "role": "Sales development rep",
+        "summary": "Two years booking meetings for an enterprise sales team."
+      }
+    },
+    {
+      "say": "A candidate applies as finance assistant",
+      "as": "candidate:a10",
+      "send": "Application",
+      "fields": {
+        "id": 10,
+        "role": "Finance assistant",
+        "summary": "Bookkeeping, invoices and month-end close."
+      }
+    },
+    {
+      "say": "A candidate applies as anything",
+      "as": "candidate:a11",
+      "send": "Application",
+      "fields": {
+        "id": 11,
+        "role": "Anything",
+        "summary": "Happy to do whatever is needed."
+      }
+    },
+    {
+      "say": "A candidate applies as data engineer",
+      "as": "candidate:a12",
+      "send": "Application",
+      "fields": {
+        "id": 12,
+        "role": "Data engineer",
+        "summary": "Pipelines in Python and SQL for a retail analytics team."
+      }
+    },
+    {
+      "say": "A candidate applies as ux researcher",
+      "as": "candidate:a13",
+      "send": "Application",
+      "fields": {
+        "id": 13,
+        "role": "UX researcher",
+        "summary": "Interviews and usability tests for health apps."
+      }
+    },
+    {
+      "say": "A candidate applies as partnerships lead",
+      "as": "candidate:a14",
+      "send": "Application",
+      "fields": {
+        "id": 14,
+        "role": "Partnerships lead",
+        "summary": "Built reseller partnerships across Europe."
+      }
+    },
+    {
+      "say": "A candidate applies as people partner",
+      "as": "candidate:a15",
+      "send": "Application",
+      "fields": {
+        "id": 15,
+        "role": "People partner",
+        "summary": "Recruiting, performance reviews and policies."
+      }
+    },
+    {
+      "say": "A candidate applies as mobile engineer",
+      "as": "candidate:a16",
+      "send": "Application",
+      "fields": {
+        "id": 16,
+        "role": "Mobile engineer",
+        "summary": "Swift and Kotlin apps with offline sync."
+      }
+    },
+    {
+      "say": "A candidate applies as illustrator",
+      "as": "candidate:a17",
+      "send": "Application",
+      "fields": {
+        "id": 17,
+        "role": "Illustrator",
+        "summary": "Editorial illustration and animation."
+      }
+    },
+    {
+      "say": "A candidate applies as customer success manager",
+      "as": "candidate:a18",
+      "send": "Application",
+      "fields": {
+        "id": 18,
+        "role": "Customer success manager",
+        "summary": "Kept 95% of accounts renewing at a SaaS company."
+      }
+    },
+    {
+      "say": "A candidate applies as intern",
+      "as": "candidate:a19",
+      "send": "Application",
+      "fields": {
+        "id": 19,
+        "role": "Intern",
+        "summary": "Student, interested in tech."
+      }
+    },
+    {
+      "say": "A candidate applies as security engineer",
+      "as": "candidate:a20",
+      "send": "Application",
+      "fields": {
+        "id": 20,
+        "role": "Security engineer",
+        "summary": "Pen testing and incident response for a bank."
+      }
+    },
+    {
+      "say": "A reviewer moves the frontend engineer to interview",
+      "as": "reviewer",
+      "send": "Decision",
+      "fields": {
+        "id": 1,
+        "outcome": "interview",
+        "note": "Strong design-system work"
+      }
+    },
+    {
+      "say": "A reviewer moves the security engineer to interview",
+      "as": "reviewer",
+      "send": "Decision",
+      "fields": {
+        "id": 20,
+        "outcome": "interview",
+        "note": "Exactly what we need"
+      }
+    },
+    {
+      "say": "The reviewer sees applications by team",
+      "as": "reviewer",
+      "report": "by-team"
+    },
+    {
+      "say": "The reviewer sees the decisions so far",
+      "as": "reviewer",
+      "report": "decisions"
+    },
+    {
+      "say": "The reviewer asks the memory about React",
+      "as": "reviewer",
+      "recall": "applications",
+      "question": "who has built React apps?"
+    },
+    {
+      "say": "The reviewer asks the memory about selling",
+      "as": "reviewer",
+      "recall": "applications",
+      "question": "who has sold to schools or enterprises?"
+    }
+  ]
+}

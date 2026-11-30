@@ -1,0 +1,107 @@
+{
+  "id": "restocking-fee",
+  "name": "Restocking percent: only for a change of mind, and only inside the window",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "reason",
+      "type": "verdict"
+    },
+    {
+      "name": "days",
+      "type": "number?"
+    },
+    {
+      "name": "window",
+      "type": "number"
+    },
+    {
+      "name": "pct",
+      "type": "number"
+    }
+  ],
+  "logic": {
+    "if": {
+      "op": "==",
+      "l": {
+        "var": "days"
+      },
+      "r": {
+        "null": null
+      }
+    },
+    "then": {
+      "null": null
+    },
+    "else": {
+      "if": {
+        "op": ">",
+        "l": {
+          "var": "days"
+        },
+        "r": {
+          "var": "window"
+        }
+      },
+      "then": {
+        "null": null
+      },
+      "else": {
+        "if": {
+          "op": "==",
+          "l": {
+            "var": "reason"
+          },
+          "r": {
+            "verdict": "changed-mind"
+          }
+        },
+        "then": {
+          "var": "pct"
+        },
+        "else": {
+          "const": 0
+        }
+      }
+    }
+  },
+  "output": "number?",
+  "tests": [
+    {
+      "in": {
+        "reason": "damaged",
+        "days": 5,
+        "window": 30,
+        "pct": 15
+      },
+      "out": 0
+    },
+    {
+      "in": {
+        "reason": "changed-mind",
+        "days": 5,
+        "window": 30,
+        "pct": 15
+      },
+      "out": 15
+    },
+    {
+      "in": {
+        "reason": "changed-mind",
+        "days": 45,
+        "window": 30,
+        "pct": 15
+      },
+      "out": null
+    },
+    {
+      "in": {
+        "reason": "damaged",
+        "days": null,
+        "window": 30,
+        "pct": 15
+      },
+      "out": null
+    }
+  ]
+}

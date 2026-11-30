@@ -1,0 +1,227 @@
+{
+  "about": "Three weeks of stock counts in a café kitchen: reorders worked out from minimums, and staff notes read for problems.",
+  "steps": [
+    {
+      "say": "Kim counts the flour: 4 on hand",
+      "as": "staff:kim",
+      "send": "Count",
+      "fields": {
+        "sku": "flour",
+        "on_hand": 4,
+        "note": "Two bags were split open on delivery."
+      }
+    },
+    {
+      "say": "Lee counts the milk: 30 on hand",
+      "as": "staff:lee",
+      "send": "Count",
+      "fields": {
+        "sku": "milk",
+        "on_hand": 30,
+        "note": "All good."
+      }
+    },
+    {
+      "say": "Kim counts the coffee: 2 on hand",
+      "as": "staff:kim",
+      "send": "Count",
+      "fields": {
+        "sku": "coffee",
+        "on_hand": 2,
+        "note": "Running low, busy weekend."
+      }
+    },
+    {
+      "say": "Max counts the milk: 10 on hand",
+      "as": "staff:max",
+      "send": "Count",
+      "fields": {
+        "sku": "milk",
+        "on_hand": 10,
+        "note": "Three cartons were past their date."
+      }
+    },
+    {
+      "say": "Lee counts the flour: 12 on hand",
+      "as": "staff:lee",
+      "send": "Count",
+      "fields": {
+        "sku": "flour",
+        "on_hand": 12,
+        "note": "Fine."
+      }
+    },
+    {
+      "say": "Kim counts the coffee: 8 on hand",
+      "as": "staff:kim",
+      "send": "Count",
+      "fields": {
+        "sku": "coffee",
+        "on_hand": 8,
+        "note": "Fine."
+      }
+    },
+    {
+      "say": "Max counts the flour: 6 on hand",
+      "as": "staff:max",
+      "send": "Count",
+      "fields": {
+        "sku": "flour",
+        "on_hand": 6,
+        "note": "Mice got into one bag, threw it away."
+      }
+    },
+    {
+      "say": "Lee counts the milk: 20 on hand",
+      "as": "staff:lee",
+      "send": "Count",
+      "fields": {
+        "sku": "milk",
+        "on_hand": 20,
+        "note": "Fridge was warm this morning, checking the rest."
+      }
+    },
+    {
+      "say": "Kim counts the coffee: 1 on hand",
+      "as": "staff:kim",
+      "send": "Count",
+      "fields": {
+        "sku": "coffee",
+        "on_hand": 1,
+        "note": "Almost out."
+      }
+    },
+    {
+      "say": "Max counts the sugar: 3 on hand",
+      "as": "staff:max",
+      "send": "Count",
+      "fields": {
+        "sku": "sugar",
+        "on_hand": 3,
+        "note": "Sugar is low too."
+      }
+    },
+    {
+      "say": "Lee counts the flour: 9 on hand",
+      "as": "staff:lee",
+      "send": "Count",
+      "fields": {
+        "sku": "flour",
+        "on_hand": 9,
+        "note": ""
+      }
+    },
+    {
+      "say": "Kim counts the milk: 24 on hand",
+      "as": "staff:kim",
+      "send": "Count",
+      "fields": {
+        "sku": "milk",
+        "on_hand": 24,
+        "note": "Exactly at minimum."
+      }
+    },
+    {
+      "say": "Max counts the coffee: 5 on hand",
+      "as": "staff:max",
+      "send": "Count",
+      "fields": {
+        "sku": "coffee",
+        "on_hand": 5,
+        "note": "One bag was the wrong grind."
+      }
+    },
+    {
+      "say": "Lee counts the flour: 15 on hand",
+      "as": "staff:lee",
+      "send": "Count",
+      "fields": {
+        "sku": "flour",
+        "on_hand": 15,
+        "note": "New delivery arrived."
+      }
+    },
+    {
+      "say": "Kim counts the milk: 12 on hand",
+      "as": "staff:kim",
+      "send": "Count",
+      "fields": {
+        "sku": "milk",
+        "on_hand": 12,
+        "note": "Delivery came short, four missing."
+      }
+    },
+    {
+      "say": "Max counts the coffee: 10 on hand",
+      "as": "staff:max",
+      "send": "Count",
+      "fields": {
+        "sku": "coffee",
+        "on_hand": 10,
+        "note": "Restocked."
+      }
+    },
+    {
+      "say": "Lee counts the flour: 3 on hand",
+      "as": "staff:lee",
+      "send": "Count",
+      "fields": {
+        "sku": "flour",
+        "on_hand": 3,
+        "note": "Big catering order used most of it."
+      }
+    },
+    {
+      "say": "Kim counts the milk: 40 on hand",
+      "as": "staff:kim",
+      "send": "Count",
+      "fields": {
+        "sku": "milk",
+        "on_hand": 40,
+        "note": "Fine."
+      }
+    },
+    {
+      "say": "Max counts the coffee: 6 on hand",
+      "as": "staff:max",
+      "send": "Count",
+      "fields": {
+        "sku": "coffee",
+        "on_hand": 6,
+        "note": "Fine."
+      }
+    },
+    {
+      "say": "Lee counts the milk: 18 on hand",
+      "as": "staff:lee",
+      "send": "Count",
+      "fields": {
+        "sku": "milk",
+        "on_hand": 18,
+        "note": "Some cartons dented."
+      }
+    },
+    {
+      "say": "The manager sees what to reorder",
+      "as": "manager",
+      "report": "reorders"
+    },
+    {
+      "say": "The manager sees the problems",
+      "as": "manager",
+      "report": "problems"
+    },
+    {
+      "say": "The manager asks about damage",
+      "as": "manager",
+      "recall": "counts",
+      "question": "anything damaged or spoiled?"
+    },
+    {
+      "say": "The manager asks about deliveries",
+      "as": "manager",
+      "recall": "counts",
+      "question": "were any deliveries short or wrong?"
+    }
+  ]
+}

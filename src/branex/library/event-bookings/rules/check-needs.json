@@ -1,0 +1,112 @@
+{
+  "id": "check-needs",
+  "name": "The manager checks the needs of a booking: 1 for any named need, and for none unless the model is sure",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "need",
+      "type": "verdict"
+    },
+    {
+      "name": "sure",
+      "type": "number?"
+    }
+  ],
+  "logic": {
+    "if": {
+      "op": "==",
+      "l": {
+        "var": "need"
+      },
+      "r": {
+        "null": null
+      }
+    },
+    "then": {
+      "const": 1
+    },
+    "else": {
+      "if": {
+        "op": "==",
+        "l": {
+          "var": "need"
+        },
+        "r": {
+          "verdict": "none"
+        }
+      },
+      "then": {
+        "if": {
+          "op": ">=",
+          "l": {
+            "var": "sure"
+          },
+          "r": {
+            "const": 0.9
+          }
+        },
+        "then": {
+          "const": 0
+        },
+        "else": {
+          "const": 1
+        }
+      },
+      "else": {
+        "const": 1
+      }
+    }
+  },
+  "output": "number?",
+  "tests": [
+    {
+      "in": {
+        "need": "mobility",
+        "sure": 0.9
+      },
+      "out": 1
+    },
+    {
+      "in": {
+        "need": "hearing",
+        "sure": 0.4
+      },
+      "out": 1
+    },
+    {
+      "in": {
+        "need": null,
+        "sure": null
+      },
+      "out": 1
+    },
+    {
+      "in": {
+        "need": "none",
+        "sure": 0.95
+      },
+      "out": 0
+    },
+    {
+      "in": {
+        "need": "none",
+        "sure": 0.7
+      },
+      "out": 1
+    },
+    {
+      "in": {
+        "need": "none",
+        "sure": null
+      },
+      "out": 1
+    },
+    {
+      "in": {
+        "need": "none",
+        "sure": 0.85
+      },
+      "out": 1
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "about": "A year of bookings at a 120-guest venue: deposits worked out by rule, special needs flagged, and bookings over capacity held for a person.",
+  "steps": [
+    {
+      "say": "Ana books 2027-06-12 for 80 guests",
+      "as": "guest:ana",
+      "send": "Booking",
+      "fields": {
+        "id": 1,
+        "day": "2027-06-12",
+        "guests": 80,
+        "note": "Our wedding reception. Two guests use wheelchairs and need step-free access."
+      }
+    },
+    {
+      "say": "Ben books 2027-07-01 for 150 guests",
+      "as": "guest:ben",
+      "send": "Booking",
+      "fields": {
+        "id": 2,
+        "day": "2027-07-01",
+        "guests": 150,
+        "note": "A big birthday party."
+      }
+    },
+    {
+      "say": "Cara books 2027-03-14 for 40 guests",
+      "as": "guest:cara",
+      "send": "Booking",
+      "fields": {
+        "id": 3,
+        "day": "2027-03-14",
+        "guests": 40,
+        "note": "Team offsite for our company, we need a projector."
+      }
+    },
+    {
+      "say": "Dev books 2027-04-02 for 25 guests",
+      "as": "guest:dev",
+      "send": "Booking",
+      "fields": {
+        "id": 4,
+        "day": "2027-04-02",
+        "guests": 25,
+        "note": "Book club anniversary."
+      }
+    },
+    {
+      "say": "Eve books 2027-05-20 for 110 guests",
+      "as": "guest:eve",
+      "send": "Booking",
+      "fields": {
+        "id": 5,
+        "day": "2027-05-20",
+        "guests": 110,
+        "note": "Wedding, several guests are vegan and one has a nut allergy."
+      }
+    },
+    {
+      "say": "Finn books 2027-02-28 for 60 guests",
+      "as": "guest:finn",
+      "send": "Booking",
+      "fields": {
+        "id": 6,
+        "day": "2027-02-28",
+        "guests": 60,
+        "note": "Fundraiser dinner for the local school."
+      }
+    },
+    {
+      "say": "Gia books 2027-08-09 for 30 guests",
+      "as": "guest:gia",
+      "send": "Booking",
+      "fields": {
+        "id": 7,
+        "day": "2027-08-09",
+        "guests": 30,
+        "note": "My mother's 70th birthday, she uses a walker."
+      }
+    },
+    {
+      "say": "Hank books 2027-09-15 for 90 guests",
+      "as": "guest:hank",
+      "send": "Booking",
+      "fields": {
+        "id": 8,
+        "day": "2027-09-15",
+        "guests": 90,
+        "note": "Product launch for our startup."
+      }
+    },
+    {
+      "say": "Iris books 2027-10-03 for 120 guests",
+      "as": "guest:iris",
+      "send": "Booking",
+      "fields": {
+        "id": 9,
+        "day": "2027-10-03",
+        "guests": 120,
+        "note": "Wedding, exactly at capacity."
+      }
+    },
+    {
+      "say": "Jay books 2027-11-11 for 15 guests",
+      "as": "guest:jay",
+      "send": "Booking",
+      "fields": {
+        "id": 10,
+        "day": "2027-11-11",
+        "guests": 15,
+        "note": "Small leaving drinks."
+      }
+    },
+    {
+      "say": "Kia books 2027-01-22 for 70 guests",
+      "as": "guest:kia",
+      "send": "Booking",
+      "fields": {
+        "id": 11,
+        "day": "2027-01-22",
+        "guests": 70,
+        "note": "Charity quiz night."
+      }
+    },
+    {
+      "say": "Lars books 2027-06-30 for 200 guests",
+      "as": "guest:lars",
+      "send": "Booking",
+      "fields": {
+        "id": 12,
+        "day": "2027-06-30",
+        "guests": 200,
+        "note": "Festival after-party."
+      }
+    },
+    {
+      "say": "Mei books 2027-04-18 for 50 guests",
+      "as": "guest:mei",
+      "send": "Booking",
+      "fields": {
+        "id": 13,
+        "day": "2027-04-18",
+        "guests": 50,
+        "note": "Baby shower, a few guests need gluten-free food."
+      }
+    },
+    {
+      "say": "Nico books 2027-03-07 for 35 guests",
+      "as": "guest:nico",
+      "send": "Booking",
+      "fields": {
+        "id": 14,
+        "day": "2027-03-07",
+        "guests": 35,
+        "note": "Yoga class end-of-term party."
+      }
+    },
+    {
+      "say": "Ona books 2027-12-19 for 100 guests",
+      "as": "guest:ona",
+      "send": "Booking",
+      "fields": {
+        "id": 15,
+        "day": "2027-12-19",
+        "guests": 100,
+        "note": "Office Christmas party."
+      }
+    },
+    {
+      "say": "Pete books 2027-05-05 for 45 guests",
+      "as": "guest:pete",
+      "send": "Booking",
+      "fields": {
+        "id": 16,
+        "day": "2027-05-05",
+        "guests": 45,
+        "note": "Birthday, one guest is deaf and we would like captions for the speeches."
+      }
+    },
+    {
+      "say": "Rosa books 2027-07-24 for 85 guests",
+      "as": "guest:rosa",
+      "send": "Booking",
+      "fields": {
+        "id": 17,
+        "day": "2027-07-24",
+        "guests": 85,
+        "note": "Wedding rehearsal dinner."
+      }
+    },
+    {
+      "say": "Sol books 2027-09-01 for 20 guests",
+      "as": "guest:sol",
+      "send": "Booking",
+      "fields": {
+        "id": 18,
+        "day": "2027-09-01",
+        "guests": 20,
+        "note": "Something small, not sure yet."
+      }
+    },
+    {
+      "say": "Tara books 2027-08-21 for 65 guests",
+      "as": "guest:tara",
+      "send": "Booking",
+      "fields": {
+        "id": 19,
+        "day": "2027-08-21",
+        "guests": 65,
+        "note": "Community choir concert."
+      }
+    },
+    {
+      "say": "Ugo books 2027-10-30 for 130 guests",
+      "as": "guest:ugo",
+      "send": "Booking",
+      "fields": {
+        "id": 20,
+        "day": "2027-10-30",
+        "guests": 130,
+        "note": "Halloween party."
+      }
+    },
+    {
+      "say": "The manager sees the calendar",
+      "as": "manager",
+      "report": "calendar"
+    },
+    {
+      "say": "The manager sees the special needs",
+      "as": "manager",
+      "report": "special-needs"
+    },
+    {
+      "say": "The manager asks about access",
+      "as": "manager",
+      "recall": "bookings",
+      "question": "who needs step-free access or mobility help?"
+    },
+    {
+      "say": "The manager asks about food",
+      "as": "manager",
+      "recall": "bookings",
+      "question": "which events have food allergies or diets?"
+    }
+  ]
+}

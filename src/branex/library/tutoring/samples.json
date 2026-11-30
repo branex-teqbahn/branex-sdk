@@ -1,0 +1,33 @@
+{
+  "steps": [
+    {
+      "say": "A student is stuck on quadratic equations",
+      "as": "student:sam",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 1,
+        "note": "I keep getting quadratic equations wrong and my exam is next week."
+      }
+    },
+    {
+      "say": "Another student wants help with essays",
+      "as": "student:lee",
+      "send": "HelpRequest",
+      "fields": {
+        "id": 2,
+        "note": "Can you help me get better at writing essays?"
+      }
+    },
+    {
+      "say": "The tutor sees the sessions by subject",
+      "as": "tutor",
+      "report": "sessions-by-subject"
+    },
+    {
+      "say": "The tutor asks the memory about exams",
+      "as": "tutor",
+      "recall": "requests",
+      "question": "who has an exam coming up?"
+    }
+  ]
+}

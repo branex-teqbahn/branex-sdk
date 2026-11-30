@@ -1,0 +1,80 @@
+## FLOW
+name: Tutoring Sessions
+desc: |
+  Students ask for help in their own words. The decision model proposes the subject and whether an exam is coming;
+  a rule sets the session length. Every request is remembered, so a tutor can ask what a student struggled with.
+brane_id: tutoring
+
+## POD
+commissioner: An after-school tutoring centre
+domain: Education
+acceptance_test: |
+  "I keep getting quadratic equations wrong and my exam is next week" is booked as math, 90 minutes.
+  "Help me get better at writing essays" is booked as writing, 60 minutes.
+
+## MEMBRANE
+student:*    may send    HelpRequest
+tutor        may recall  requests
+tutor        may report  sessions-by-subject
+
+## MESSAGES
+message: HelpRequest
+fields: id: int, note: text
+
+message: Session
+fields: id: int, subject: text, exam: float, minutes: int
+
+## QUESTIONS
+question: subject
+type: choice
+about: note
+instructions: Which subject does the student need help with?
+options: math = maths or algebra or geometry or fractions or equations or statistics, science = biology or chemistry or physics, writing = essays or a personal statement or coursework or reading novels or poetry, languages = learning or practising a language such as French or Spanish or German or Mandarin, study-skills = planning revision or focus or study habits and not one subject
+
+question: exam
+type: noul
+about: note
+instructions: Is the student preparing for an exam or test?
+
+## GRAPHS
+graph: requests
+label: Requests
+description: |
+  Every help request: ask it what a student, or a class, has found hard.
+
+## AGENTS
+agent: desk
+role: worker
+accepts: HelpRequest
+sends: planner
+writes: requests
+ask HelpRequest: subject, exam
+gate HelpRequest: sure-of-subject, p = subject_p, owner = requests[id].sender
+on HelpRequest: keep requests by id, remember requests, send Session to planner
+figure Session.minutes: session-length, exam = exam
+
+agent: planner
+role: worker
+accepts: Session
+on Session: keep sessions by id
+
+## RULES
+rule: sure-of-subject
+file: rules/sure-of-subject.json
+
+rule: session-length
+file: rules/session-length.json
+
+## REPORTS
+report: sessions-by-subject
+sql: |
+  SELECT subject, count(*) AS sessions, sum(minutes) AS minutes FROM planner_sessions
+  GROUP BY subject ORDER BY minutes DESC
+
+## NOTES
+note: who-decides
+text: |
+  The model proposes the subject and the chance the student is preparing for an exam. sure-of-subject
+  needs 45%: in this Brane's simulation every subject the model named at 45% or more was right
+  ("Geometry proofs." was math at 49%), and below it were the vague notes and the ones it had wrong.
+  Set yours from your own simulation. session-length books 90 minutes before an exam, and 60 otherwise.

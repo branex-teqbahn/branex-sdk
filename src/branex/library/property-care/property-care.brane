@@ -1,0 +1,97 @@
+## FLOW
+name: Property Care
+desc: |
+  Tenants report what's wrong. The decision model proposes the trade, the urgency and any risk;
+  rules set how fast someone responds. Every report is remembered by unit and by what it says.
+brane_id: property-care
+
+## POD
+commissioner: A small landlord with a dozen units
+domain: Property / Maintenance
+acceptance_test: |
+  "Smell of gas near the cooker" and "sparks came out of the socket" get a 4-hour response;
+  "a loose cupboard hinge" waits 72 hours. A report the model can't place is refused for the manager.
+
+## MEMBRANE
+tenant:*     may send    Repair
+manager      may send    Done
+manager      may recall  repairs
+manager      may report  open-jobs, repairs-by-unit
+
+## MESSAGES
+message: Repair
+fields: id: int, unit: text, problem: text
+
+message: Job
+fields: id: int, unit: text, trade: text, risk: text, urgency: float, respond_hours: int
+
+message: Done
+fields: id: int, note: text
+
+## QUESTIONS
+question: trade
+type: choice
+about: problem
+instructions: Which trade should fix this?
+options: plumbing = water or leaks or drains or toilets, electrical = power or lights or sockets, heating = heat or boiler or hot water, appliance = fridge or oven or washer, pest = mice or insects, general = doors or windows or walls or locks
+
+question: urgency
+type: score
+about: problem
+instructions: How urgent is this repair?
+options: cosmetic, inconvenient, needs repair soon, an emergency
+
+question: risk
+type: choice
+about: problem
+instructions: Could this hurt someone or damage the building soon? Name the risk, or none.
+options: gas = a smell of gas or a gas appliance fault, electrical = sparks or burning or a hot switch or socket or water near electrics, water = flooding or water coming through a ceiling, fire = smoke or a fire or a smoke alarm fault, cold = no heat or no hot water, security = an outside door or window that will not lock or close, none = an ordinary repair that cannot hurt anyone
+
+## GRAPHS
+graph: repairs
+label: Repairs
+description: |
+  Every repair report, by unit and by what the tenant wrote: ask it what has broken before.
+
+## AGENTS
+agent: intake
+role: worker
+accepts: Repair
+sends: dispatch
+writes: repairs
+ask Repair: trade, urgency, risk
+gate Repair: sure-of-trade, p = trade_p, owner = reports[id].sender
+on Repair: keep reports by id, remember repairs, send Job to dispatch
+figure Job.respond_hours: response-time, level = urgency, risk = risk, sure = risk_p
+
+agent: dispatch
+role: worker
+accepts: Job, Done
+on Job: keep jobs by id
+on Done: keep done by id
+
+## RULES
+rule: sure-of-trade
+file: rules/sure-of-trade.json
+
+rule: response-time
+file: rules/response-time.json
+
+## REPORTS
+report: open-jobs
+sql: |
+  SELECT j.id, j.unit, j.trade, j.risk, j.respond_hours FROM dispatch_jobs j
+  LEFT JOIN dispatch_done d ON d.id = j.id WHERE d.id IS NULL ORDER BY j.respond_hours, j.id
+
+report: repairs-by-unit
+sql: |
+  SELECT unit, count(*) AS jobs, round(avg(urgency), 2) AS urgency FROM dispatch_jobs
+  GROUP BY unit ORDER BY jobs DESC
+
+## NOTES
+note: who-decides
+text: |
+  The model proposes the trade, the urgency and the risk. sure-of-trade needs 50% on the trade.
+  The model names things well but is weak on how serious they are, so response-time leans on the
+  name: any risk it names gets 4 hours. An ordinary repair goes by urgency: 4 hours from 2.3, 24
+  from 1.7, 72 from 1.0, else 168; and within 24 unless the model is 80% sure it is ordinary.

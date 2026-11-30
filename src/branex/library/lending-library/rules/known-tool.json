@@ -1,0 +1,43 @@
+{
+  "id": "known-tool",
+  "name": "Lend only a tool the library has: one with a replacement price",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "price",
+      "type": "number?"
+    }
+  ],
+  "logic": {
+    "if": {
+      "op": "==",
+      "l": {
+        "var": "price"
+      },
+      "r": {
+        "null": null
+      }
+    },
+    "then": {
+      "verdict": "FAIL"
+    },
+    "else": {
+      "verdict": "PASS"
+    }
+  },
+  "output": "verdict",
+  "tests": [
+    {
+      "in": {
+        "price": 4000
+      },
+      "out": "PASS"
+    },
+    {
+      "in": {
+        "price": null
+      },
+      "out": "FAIL"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "sure-of-subject",
+  "name": "An id not used before, and the model is sure enough of the subject to go on without a person",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "p",
+      "type": "number?"
+    },
+    {
+      "name": "owner",
+      "type": "verdict"
+    }
+  ],
+  "logic": {
+    "if": {
+      "op": "==",
+      "l": {
+        "var": "owner"
+      },
+      "r": {
+        "null": null
+      }
+    },
+    "then": {
+      "if": {
+        "op": "==",
+        "l": {
+          "var": "p"
+        },
+        "r": {
+          "null": null
+        }
+      },
+      "then": {
+        "verdict": "NOT_STATED"
+      },
+      "else": {
+        "if": {
+          "op": ">=",
+          "l": {
+            "var": "p"
+          },
+          "r": {
+            "const": 0.45
+          }
+        },
+        "then": {
+          "verdict": "PASS"
+        },
+        "else": {
+          "verdict": "FAIL"
+        }
+      }
+    },
+    "else": {
+      "verdict": "FAIL"
+    }
+  },
+  "output": "verdict",
+  "tests": [
+    {
+      "in": {
+        "p": 0.95,
+        "owner": null
+      },
+      "out": "PASS"
+    },
+    {
+      "in": {
+        "p": 0.45,
+        "owner": null
+      },
+      "out": "PASS"
+    },
+    {
+      "in": {
+        "p": 0.49,
+        "owner": null
+      },
+      "out": "PASS"
+    },
+    {
+      "in": {
+        "p": 0.4,
+        "owner": null
+      },
+      "out": "FAIL"
+    },
+    {
+      "in": {
+        "p": null,
+        "owner": null
+      },
+      "out": "NOT_STATED"
+    },
+    {
+      "in": {
+        "p": 0.95,
+        "owner": "someone:else"
+      },
+      "out": "FAIL"
+    }
+  ]
+}

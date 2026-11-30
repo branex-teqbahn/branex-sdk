@@ -1,0 +1,13 @@
+{
+  "id": "order-total",
+  "name": "What an order costs, in cents",
+  "version": "1.0",
+  "inputs": [{"name": "price_cents", "type": "number?"}, {"name": "qty", "type": "number"}],
+  "logic": {"op": "*", "l": {"var": "price_cents"}, "r": {"var": "qty"}},
+  "output": "number?",
+  "tests": [
+    {"in": {"price_cents": 850, "qty": 2}, "out": 1700},
+    {"in": {"price_cents": 375, "qty": 6}, "out": 2250},
+    {"in": {"price_cents": null, "qty": 2}, "out": null}
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "sure-of-reason",
+  "name": "An order_no not used before, and the model is sure enough of the reason to go on without a person",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "p",
+      "type": "number?"
+    },
+    {
+      "name": "owner",
+      "type": "verdict"
+    }
+  ],
+  "logic": {
+    "if": {
+      "op": "==",
+      "l": {
+        "var": "owner"
+      },
+      "r": {
+        "null": null
+      }
+    },
+    "then": {
+      "if": {
+        "op": "==",
+        "l": {
+          "var": "p"
+        },
+        "r": {
+          "null": null
+        }
+      },
+      "then": {
+        "verdict": "NOT_STATED"
+      },
+      "else": {
+        "if": {
+          "op": ">=",
+          "l": {
+            "var": "p"
+          },
+          "r": {
+            "const": 0.5
+          }
+        },
+        "then": {
+          "verdict": "PASS"
+        },
+        "else": {
+          "verdict": "FAIL"
+        }
+      }
+    },
+    "else": {
+      "verdict": "FAIL"
+    }
+  },
+  "output": "verdict",
+  "tests": [
+    {
+      "in": {
+        "p": 0.95,
+        "owner": null
+      },
+      "out": "PASS"
+    },
+    {
+      "in": {
+        "p": 0.5,
+        "owner": null
+      },
+      "out": "PASS"
+    },
+    {
+      "in": {
+        "p": 0.3,
+        "owner": null
+      },
+      "out": "FAIL"
+    },
+    {
+      "in": {
+        "p": null,
+        "owner": null
+      },
+      "out": "NOT_STATED"
+    },
+    {
+      "in": {
+        "p": 0.95,
+        "owner": "someone:else"
+      },
+      "out": "FAIL"
+    }
+  ]
+}

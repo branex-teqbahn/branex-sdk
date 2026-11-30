@@ -1,0 +1,43 @@
+{
+  "id": "new-id",
+  "name": "A finding is new: an id already used belongs to whoever used it first",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "owner",
+      "type": "verdict"
+    }
+  ],
+  "logic": {
+    "if": {
+      "op": "==",
+      "l": {
+        "var": "owner"
+      },
+      "r": {
+        "null": null
+      }
+    },
+    "then": {
+      "verdict": "PASS"
+    },
+    "else": {
+      "verdict": "FAIL"
+    }
+  },
+  "output": "verdict",
+  "tests": [
+    {
+      "in": {
+        "owner": null
+      },
+      "out": "PASS"
+    },
+    {
+      "in": {
+        "owner": "customer:ana"
+      },
+      "out": "FAIL"
+    }
+  ]
+}

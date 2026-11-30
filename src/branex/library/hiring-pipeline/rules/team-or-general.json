@@ -1,0 +1,63 @@
+{
+  "id": "team-or-general",
+  "name": "The team's reviewer (1) when the model is sure, the general reviewer (2) otherwise",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "p",
+      "type": "number?"
+    }
+  ],
+  "logic": {
+    "if": {
+      "op": "==",
+      "l": {
+        "var": "p"
+      },
+      "r": {
+        "null": null
+      }
+    },
+    "then": {
+      "const": 2
+    },
+    "else": {
+      "if": {
+        "op": ">=",
+        "l": {
+          "var": "p"
+        },
+        "r": {
+          "const": 0.6
+        }
+      },
+      "then": {
+        "const": 1
+      },
+      "else": {
+        "const": 2
+      }
+    }
+  },
+  "output": "number",
+  "tests": [
+    {
+      "in": {
+        "p": 0.9
+      },
+      "out": 1
+    },
+    {
+      "in": {
+        "p": 0.45
+      },
+      "out": 2
+    },
+    {
+      "in": {
+        "p": null
+      },
+      "out": 2
+    }
+  ]
+}

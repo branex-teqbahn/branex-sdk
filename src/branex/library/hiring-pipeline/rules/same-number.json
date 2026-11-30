@@ -1,0 +1,29 @@
+{
+  "id": "same-number",
+  "name": "Carries a number on unchanged",
+  "version": "1.0",
+  "inputs": [
+    {
+      "name": "x",
+      "type": "number?"
+    }
+  ],
+  "logic": {
+    "var": "x"
+  },
+  "output": "number?",
+  "tests": [
+    {
+      "in": {
+        "x": 0.73
+      },
+      "out": 0.73
+    },
+    {
+      "in": {
+        "x": null
+      },
+      "out": null
+    }
+  ]
+}
