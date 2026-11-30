@@ -41,6 +41,12 @@ def counters(spec: Spec) -> dict:
     return out
 
 
+def scores(spec: Spec) -> dict:
+    """Each score question's levels, in order: a score of 2.06 reads as the level nearest it."""
+    return {n: [o.strip() for o in q.fields.get("options", "").split(",") if o.strip()]
+            for n, q in spec.questions.items() if q.fields.get("type") == "score"}
+
+
 def _currency(spec: Spec):
     cur = (spec.params.get("currency") or "").strip()
     return cur if cur in DIGITS else None
@@ -75,7 +81,7 @@ def model(spec: Spec) -> dict:
         "senders": list(dict.fromkeys(senders)), "outside": outside, "agents": agents,
         "graphs": list(spec.graphs), "reports": list(spec.reports), "constants": list(spec.params),
         "members": bool(spec.members),
-        "currency": _currency(spec), "digits": DIGITS.get(_currency(spec) or "", 2),
+        "currency": _currency(spec), "digits": DIGITS.get(_currency(spec) or "", 2), "scores": scores(spec),
         "choices": choices(spec),
         "counters": counters(spec),
         "messages": {m.name: [[f.split(":")[0].strip(), f.split(":")[1].strip()]

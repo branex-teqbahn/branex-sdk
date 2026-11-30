@@ -1,7 +1,7 @@
 {
   "id": "fix-days",
   "name": "Fix within so many days: the same day for the hazards that hurt; no hazard only when sure",
-  "version": "1.0",
+  "version": "1.1",
   "inputs": [
     {
       "name": "hazard",
@@ -101,54 +101,68 @@
                     "var": "hazard"
                   },
                   "r": {
-                    "verdict": "none"
+                    "verdict": "food"
                   }
                 },
                 "then": {
-                  "if": {
-                    "op": ">=",
-                    "l": {
-                      "var": "sure"
-                    },
-                    "r": {
-                      "const": 0.9
-                    }
-                  },
-                  "then": {
-                    "const": 30
-                  },
-                  "else": {
-                    "null": null
-                  }
+                  "const": 0
                 },
                 "else": {
                   "if": {
                     "op": "==",
                     "l": {
-                      "var": "level"
+                      "var": "hazard"
                     },
                     "r": {
-                      "null": null
+                      "verdict": "none"
                     }
                   },
                   "then": {
-                    "null": null
+                    "if": {
+                      "op": ">=",
+                      "l": {
+                        "var": "sure"
+                      },
+                      "r": {
+                        "const": 0.9
+                      }
+                    },
+                    "then": {
+                      "const": 30
+                    },
+                    "else": {
+                      "null": null
+                    }
                   },
                   "else": {
                     "if": {
-                      "op": ">=",
+                      "op": "==",
                       "l": {
                         "var": "level"
                       },
                       "r": {
-                        "const": 1.0
+                        "null": null
                       }
                     },
                     "then": {
-                      "const": 3
+                      "null": null
                     },
                     "else": {
-                      "const": 14
+                      "if": {
+                        "op": ">=",
+                        "l": {
+                          "var": "level"
+                        },
+                        "r": {
+                          "const": 1.0
+                        }
+                      },
+                      "then": {
+                        "const": 3
+                      },
+                      "else": {
+                        "const": 14
+                      }
                     }
                   }
                 }
@@ -182,6 +196,14 @@
         "hazard": "chemical",
         "level": 0.6,
         "sure": 0.9
+      },
+      "out": 0
+    },
+    {
+      "in": {
+        "hazard": "food",
+        "level": 0.3,
+        "sure": 0.6
       },
       "out": 0
     },

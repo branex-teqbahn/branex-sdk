@@ -162,6 +162,16 @@
       }
     },
     {
+      "say": "Kim finds the canteen fridge running warm",
+      "as": "inspector:kim",
+      "send": "Finding",
+      "fields": {
+        "id": 17,
+        "site": "Canteen",
+        "note": "Canteen fridge reads 11 C, with milk and cooked chicken inside."
+      }
+    },
+    {
       "say": "Joe tries to close Ivy's live wires: \"looks fine\"",
       "as": "inspector:joe",
       "send": "Close",

@@ -32,7 +32,7 @@ question: hazard
 type: choice
 about: note
 instructions: What kind of hazard is described?
-options: electrical = wiring or power or sparks, fire = fire risk or blocked exits or smoking or fuel or gas cylinders, structural = walls or floors or roofs or beams, machinery = a missing guard or an unsafe machine or moving parts, chemical = spills or chemicals stored together, trip = trips and slips and falls, none = no hazard
+options: electrical = wiring or power or sparks, fire = fire risk or blocked exits or smoking or fuel or gas cylinders, structural = walls or floors or roofs or beams, machinery = a missing guard or an unsafe machine or moving parts, chemical = spills or chemicals stored together, trip = trips and slips and falls, food = a fridge or freezer or cooler running too warm or food kept or stored unsafely, none = no hazard
 
 question: severity
 type: score
@@ -90,7 +90,7 @@ sql: |
 note: who-decides
 text: |
   The model proposes the hazard and severity. The model names hazards well but is weak on severity,
-  so fix-days leans on the hazard: electrical, fire, structural, machinery and chemical are fixed
-  today (0). A trip takes 3 days from a severity of 1.0, else 14. No hazard is 30 days only when the
+  so fix-days leans on the hazard: electrical, fire, structural, machinery, chemical and food are
+  fixed today (0): a fridge running warm spoils what's in it within hours. A trip takes 3 days from a severity of 1.0, else 14. No hazard is 30 days only when the
   model is 90% sure; otherwise the finding is held for a person.
   same-inspector lets only the inspector who opened a finding close it.

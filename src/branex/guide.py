@@ -151,13 +151,23 @@ def _who(sender: str, host: str, keyed: bool) -> str:
             f'<label>Key</label><input value="{"••••••••" if keyed else ""}" readonly size="9" placeholder="Builder&#39;s key"></div>')
 
 
-CURRENCY = {"code": None}
+CURRENCY = {"code": None, "scores": {}}
+
+
+def _with_levels(text: str, fields: dict | None) -> str:
+    """urgency=2.06 -> urgency=2.06 (urgent), for each score question the spec names."""
+    for k, v in (fields or {}).items():
+        lv = CURRENCY["scores"].get(k)
+        if lv and isinstance(v, (int, float)) and not isinstance(v, bool):
+            name = lv[max(0, min(len(lv) - 1, round(v)))]
+            text = text.replace(f"{k}={v}", f"{k}={v} ({name})", 1)
+    return text
 
 
 def _journal(lines: list) -> str:
     rows = []
     for l in lines:
-        fields = fields_text(l.get("fields"), CURRENCY["code"])
+        fields = _with_levels(fields_text(l.get("fields"), CURRENCY["code"]), l.get("fields"))
         dec = l.get("decision", "")
         what = esc(fields) if dec == "accepted" else ((f'<span class="mono">{esc(fields)}</span> · ' if fields else "") + esc(l.get("reason", "")))
         rows.append(f'<tr class="{esc(dec)}"><td class="mono">{esc(l.get("seq"))}</td><td>{esc(l.get("from"))}</td>'
@@ -277,6 +287,8 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--bg
 def render(spec: Spec, steps: list, host: str, live: bool, file: str = "") -> str:
     title = spec.flow.get("name") or spec.brane_id
     CURRENCY["code"] = (spec.params.get("currency") or "").strip() or None
+    from .ui import scores
+    CURRENCY["scores"] = scores(spec)
     senders = list(dict.fromkeys([s for _, s, _ in spec.membrane + spec.recall + spec.report_mandate]))
     family = next((x[:-1] for x in senders if x.endswith("*")), "")
     star = (f'A <code>*</code> means any name: <code>{esc(family)}ana</code>, <code>{esc(family)}ben</code>.' if family else "")

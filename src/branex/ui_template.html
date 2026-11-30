@@ -41,6 +41,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 #onto .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}#onto .bar .sp{flex:1}#onto .bar a{color:var(--accent)}
 #onto iframe{flex:1;border:0;width:100%;background:#fff}
 __INSIGHT_CSS__
+button:disabled{opacity:.45;cursor:default}
 .play{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.play .say{flex:1;min-width:220px;color:var(--muted);font-size:13px}.play .say b{color:var(--ink)}.play .n{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:8px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;background:var(--muted)}
 </style>
@@ -108,7 +109,9 @@ const STORY = __STORY__;
 // money is kept in minor units (850); shown beside it in the Brane's currency (8.50 USD)
 const isMoney = k => k === "cents" || k.endsWith("_cents");
 function money(m) { const d = SPEC.digits ?? 2, p = 10 ** d, a = Math.abs(m); return (m < 0 ? "-" : "") + Math.floor(a / p) + (d ? "." + String(a % p).padStart(d, "0") : "") + " " + SPEC.currency; }
-function fieldsText(fs) { return Object.entries(fs || {}).map(([k, v]) => k + "=" + v + (SPEC.currency && isMoney(k) && Number.isInteger(v) ? " (" + money(v) + ")" : "")).join(", "); }
+// a score the model proposed reads with the level nearest it: urgency=2.06 (urgent)
+function level(k, v) { const l = (SPEC.scores || {})[k]; return l && l.length && typeof v === "number" ? l[Math.max(0, Math.min(l.length - 1, Math.round(v)))] : ""; }
+function fieldsText(fs) { return Object.entries(fs || {}).map(([k, v]) => k + "=" + v + (SPEC.currency && isMoney(k) && Number.isInteger(v) ? " (" + money(v) + ")" : level(k, v) ? " (" + level(k, v) + ")" : "")).join(", "); }
 const GUIDES = __GUIDES__;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
