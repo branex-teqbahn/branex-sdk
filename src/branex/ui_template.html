@@ -384,7 +384,7 @@ const quick = () => { lastNew = Date.now(); pollWait = 1500; nextPoll(400); };
 
 // ---- play: the Brane's story, one message at a time, through the door, while the diagram shows each one move ----
 const PACE = 2600;   // long enough for one message's flashes, and the agents' sends after it, to be seen
-let playing = false, paused = false, at = 0, tally = { accepted: 0, refused: 0, other: 0 };
+let playing = false, paused = false, at = 0, tally = { accepted: 0, refused: 0, other: 0 }, playFrom = 0;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 if (!STORY || !(STORY.steps || []).length) $("playbar").style.display = "none";
 else if (SPEC.members) {
@@ -414,7 +414,8 @@ async function play() {
     if (j.ok === false) { $("playsay").innerHTML = `<span style="color:var(--refused)">The door won't play this story with the key above: ${esc(reason(j))}</span>`; return; }
   } catch (e) { $("playsay").textContent = "BraneX could not be reached at " + HOST + "."; return; }
   playing = true; paused = false; $("pause").hidden = false; $("pause").textContent = "Pause"; $("play").disabled = true;
-  if (at >= STORY.steps.length) { at = 0; tally = { accepted: 0, refused: 0, other: 0 }; }
+  if (at >= STORY.steps.length) at = 0;
+  if (at === 0) { tally = { accepted: 0, refused: 0, other: 0 }; playFrom = since; }
   while (at < STORY.steps.length) {
     if (paused) { playing = false; $("play").disabled = false; $("play").textContent = "Resume"; return; }
     const s = STORY.steps[at];
@@ -435,7 +436,12 @@ async function play() {
   }
   playing = false; $("pause").hidden = true; $("play").disabled = false; $("play").textContent = "Play again";
   $("playn").textContent = "";
-  $("playsay").innerHTML = `Played ${STORY.steps.length} steps: ${tally.accepted} accepted, ${tally.refused} refused${tally.other ? `, ${tally.other} not answered` : ""}. Every one is in the journal below, with its reason. Played again, a number the story already used is refused: it belongs to whoever used it first.`;
+  // a step's message is accepted at the membrane; an agent's gate may still refuse it, or a figure hold it,
+  // as a line of its own a moment later. So the summary counts what the journal says, not the door's first answer.
+  let lines = [];
+  try { const j = await door({ type: "journal", brane: SPEC.brane, since: playFrom }); lines = j.journal || []; } catch (e) {}
+  const refused = lines.filter(l => l.decision === "refused").length, held = lines.filter(l => l.decision === "held").length;
+  $("playsay").innerHTML = `Played ${STORY.steps.length} steps: ${lines.length} lines in the journal, ${refused} refused and ${held} held, each with its reason below${tally.other ? `; ${tally.other} not answered` : ""}. Played again, a number the story already used is refused: it belongs to whoever used it first.`;
 }
 $("play").onclick = () => { if (!playing) play(); };
 $("pause").onclick = () => { if (playing) { paused = true; $("pause").hidden = true; } };

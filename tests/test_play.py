@@ -60,6 +60,7 @@ class TestPlay(unittest.TestCase):
         page = (files("branex") / "ui_template.html").read_text(encoding="utf-8")
         self.assertIn("The door won't play this story with the key above", page)
         self.assertIn("Stopped at step", page)
+        self.assertIn("lines in the journal", page)
 
     def test_a_members_brane_points_to_the_terminal(self):
         page = (files("branex") / "ui_template.html").read_text(encoding="utf-8")

@@ -67,7 +67,7 @@ Every message, newest first: its number, who sent it, who received it, its kind,
 
 ## Play its story
 
-Every Brane in the Library comes with a story, its `dataset.json`: a few dozen messages, reports and recalls from the people it serves. Under the diagram, **Play its story** sends them through the door one at a time, about every two and a half seconds, each as the sender it names. The line beside the button says who is speaking and what they say, and the diagram lights each message as it crosses the membrane and moves between agents. **Pause** stops after the current message; **Resume** goes on from there. At the end it says how many were accepted and how many refused, and every one is in the journal, with its reason.
+Every Brane in the Library comes with a story, its `dataset.json`: a few dozen messages, reports and recalls from the people it serves. Under the diagram, **Play its story** sends them through the door one at a time, about every two and a half seconds, each as the sender it names. The line beside the button says who is speaking and what they say, and the diagram lights each message as it crosses the membrane and moves between agents. **Pause** stops after the current message; **Resume** goes on from there. At the end it counts what the journal gained: its lines, and how many were refused or held. A message is accepted at the membrane first; an agent's gate may still refuse it, or a figure hold it, a moment later, as a line of its own. Every one is in the journal, with its reason.
 
 Play it again and the story's own numbers come back: an order or a ticket number that's already used is refused, because it belongs to whoever used it first. That's the Brane working, not the story failing.
 
