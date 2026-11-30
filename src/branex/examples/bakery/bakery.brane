@@ -54,7 +54,7 @@ price.rye: 6.50 USD
 graph: customers
 label: Customers
 description: |
-  One memory per customer: what they order, when, and what they said.
+  One memory for each order a customer places: who, what, and when. Ask it by meaning, such as "who orders rye?". For every customer, run the best-customers report.
 
 graph: menu
 label: Menu

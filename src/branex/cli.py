@@ -33,7 +33,7 @@ fields: text: text
 graph: visitors
 label: Visitors
 description: |
-  One memory per visitor: who they are and what they said.
+  One memory for each message a visitor sends: who they are and what they said.
 
 ## AGENTS
 agent: greeter

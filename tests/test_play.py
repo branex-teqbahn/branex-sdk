@@ -51,7 +51,8 @@ class TestPlay(unittest.TestCase):
         self.assertIn('id="keyhint"', page)                 # a start-here line until a key is in
         self.assertIn("/^bxk_[0-9a-f]{64}$/", page)          # a fingerprint pasted as a key is never sent
         self.assertIn("if (KEY && !isKey(KEY)) return", page)
-        self.assertIn("Prices and your other numbers are not memories", page)
+        self.assertIn("For a whole list, a count or a total, run a report", page)
+        self.assertIn('id="howmany"', page)
         self.assertIn("history.replaceState", page)            # a key handed over by branex ui leaves the address at once
         self.assertIn("offerSender(l.from)", page)              # customer:sam joins Send as once sam has written in
         self.assertIn("familyHint(", page)                      # a bare sam, refused, is told to try customer:sam

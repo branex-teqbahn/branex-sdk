@@ -76,8 +76,8 @@ button:disabled{opacity:.45;cursor:default}
     </section>
     <section class="card" id="recallcard"><h2>Recall from memory</h2>
       <div class="row"><select id="graph"></select></div>
-      <div class="row"><input id="question" placeholder="ask the memory a question"><button id="recall">Recall</button></div>
-      <div class="hint">Recall finds what your agents remembered, by meaning, with how close each memory is. Prices and your other numbers are not memories. They live in Constants, further down.</div>
+      <div class="row"><input id="question" placeholder="ask the memory a question"><select id="howmany" aria-label="how many memories" style="flex:0 0 auto"><option value="5">5</option><option value="10">10</option><option value="20">20</option></select><button id="recall">Recall</button></div>
+      <div class="hint">Recall finds the few memories closest in meaning to a question, such as "who orders rye?", one memory for each message remembered. For a whole list, a count or a total, run a report. Prices are not memories, they live in Constants.</div>
       <div class="out" id="recallout"></div>
     </section>
     <section class="card" id="reportcard"><h2>Reports</h2><div class="row" id="reports"></div><div class="out" id="reportout"></div></section>
@@ -257,10 +257,10 @@ if (!SPEC.graphs.length) $("recallcard").style.display = "none";
 SPEC.graphs.forEach(g => $("graph").insertAdjacentHTML("beforeend", `<option>${esc(g)}</option>`));
 $("recall").onclick = async () => {
   try {
-    const r = await asSender({ type: "recall", graph: $("graph").value, question: $("question").value, k: 5 });
+    const r = await asSender({ type: "recall", graph: $("graph").value, question: $("question").value, k: parseInt($("howmany").value) || 5 });
     if (r.decision === "refused" || r.ok === false) { $("recallout").innerHTML = `<span style="color:var(--refused)">${esc(reason(r))}</span>`; return; }
     const ms = r.memories || [];
-    $("recallout").innerHTML = (ms.length ? `<div class="hint">The ${ms.length} memories closest in meaning to your question, closest first. To find one sender, ask about them by name.</div>` : `<div class="hint">Nothing remembered here yet. A message is remembered only once the membrane and the gates accept it.</div>`) + `<table>${ms.map(m => `<tr><td class="mono">${m.score.toFixed(3)}</td><td>${esc(m.memory.sender)}</td><td>${esc(m.memory.kind)}</td><td>${esc(fieldsText(m.memory.fields))}</td></tr>`).join("")}</table>`;
+    $("recallout").innerHTML = (ms.length ? `<div class="hint">${ms.length === 1 ? "The one memory" : "The " + ms.length + " memories"} closest in meaning to your question, closest first. To find one sender, ask about them by name.${SPEC.reports.length ? " For a whole list, run a report in Reports, such as " + esc(SPEC.reports.join(" or ")) + "." : ""}</div>` : `<div class="hint">Nothing remembered here yet. A message is remembered only once the membrane and the gates accept it.</div>`) + `<table>${ms.map(m => `<tr><td class="mono">${m.score.toFixed(3)}</td><td>${esc(m.memory.sender)}</td><td>${esc(m.memory.kind)}</td><td>${esc(fieldsText(m.memory.fields))}</td></tr>`).join("")}</table>`;
   } catch (e) { $("recallout").textContent = "BraneX could not be reached at " + HOST; }
 };
 

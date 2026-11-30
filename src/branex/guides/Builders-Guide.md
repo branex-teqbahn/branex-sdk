@@ -160,7 +160,7 @@ A message field named `cents`, or ending in `_cents`, holds money the same way. 
 graph: customers
 label: Customers
 description: |
-  One memory per customer: what they order, when, and what they said.
+  One memory for each order a customer places: who, what, and when. Ask it by meaning, such as "who orders rye?". For every customer, run the best-customers report.
 ```
 
 Each graph is a semantic memory. Agents write to it (`writes:` and `remember`), and a sender with `may recall` asks it in plain words. Memories are found by meaning, not by keyword.
