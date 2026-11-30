@@ -56,6 +56,11 @@ class TestPlay(unittest.TestCase):
         self.assertNotIn("</script><b>x", page)
         self.assertEqual(story_of(page)["about"], "</script><b>x")
 
+    def test_a_key_the_door_turns_away_stops_the_story_with_its_reason(self):
+        page = (files("branex") / "ui_template.html").read_text(encoding="utf-8")
+        self.assertIn("The door won't play this story with the key above", page)
+        self.assertIn("Stopped at step", page)
+
     def test_a_members_brane_points_to_the_terminal(self):
         page = (files("branex") / "ui_template.html").read_text(encoding="utf-8")
         self.assertIn("plays from a terminal, where test tokens are made", page)

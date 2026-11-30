@@ -405,6 +405,11 @@ async function asWho(who, body) {
 }
 async function play() {
   if (!KEY) { $("playsay").textContent = "Enter your Builder's key above, under Key: the story goes through the door with it."; return; }
+  // the door must know this key before the story starts: a removed or mistyped key stops here, with the door's reason
+  try {
+    const j = await door({ type: "journal", brane: SPEC.brane, since: Number.MAX_SAFE_INTEGER });
+    if (j.ok === false) { $("playsay").innerHTML = `<span style="color:var(--refused)">The door won't play this story with the key above: ${esc(reason(j))}</span>`; return; }
+  } catch (e) { $("playsay").textContent = "BraneX could not be reached at " + HOST + "."; return; }
   playing = true; paused = false; $("pause").hidden = false; $("pause").textContent = "Pause"; $("play").disabled = true;
   if (at >= STORY.steps.length) { at = 0; tally = { accepted: 0, refused: 0, other: 0 }; }
   while (at < STORY.steps.length) {
@@ -414,6 +419,12 @@ async function play() {
     $("playsay").innerHTML = `<b>${esc(s.as)}</b> · ${esc(s.say || s.send || s.report || s.recall)}`;
     try {
       const r = await asWho(s.as, stepBody(s));
+      // the membrane or a rule refusing is part of the story; the door refusing the call itself is not: stop, and say why
+      if (r.ok === false && !r.decision) {
+        playing = false; $("pause").hidden = true; $("play").disabled = false; $("play").textContent = "Resume";
+        $("playsay").innerHTML = `<span style="color:var(--refused)">Stopped at step ${at + 1}: the door said ${esc(reason(r))}</span>`;
+        return;
+      }
       if (r.decision === "accepted") tally.accepted++; else if (r.decision === "refused") tally.refused++; else tally.other++;
     } catch (e) { $("playsay").textContent = "BraneX could not be reached at " + HOST + ". Paused"; paused = true; continue; }
     quick(); at++;
