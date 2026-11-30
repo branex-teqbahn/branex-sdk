@@ -148,6 +148,8 @@ Your prices, rates and hours, as you would write them. BraneX reads each one by 
 
 `branex check` refuses money in another currency, an unknown currency, and more decimal places than the currency has. Money is kept in minor units, so no rule ever rounds.
 
+A message field named `cents`, or ending in `_cents`, holds money the same way. Wherever a Brane is shown, in `branex journal` and `send`, on its page and in its guide, the value comes first, as kept, and then what it means in the Brane's currency: `cents=1500 (15.00 USD)`. When you type one on the page, type the minor units: `850` for 8.50 USD.
+
 **You change them live, without a deploy.** `branex constants my-bakery price.rye=7.00` (a bare amount takes the Brane's currency), or the **Constants** card on your page. BraneX checks the new value has the same kind as the spec's, journals the change as a `Constants` line from `builder:<your key's name>`, and uses it from the next message on. The spec keeps the defaults; `branex constants my-bakery` shows what is current. Only your Builder's key can change them: never a member. The currency itself changes only in the spec.
 
 `## PARAMS` is the older name, and still reads.
@@ -546,8 +548,8 @@ branex send my-bakery owner Close
 Each answer is the line the membrane wrote, then (as `then` lines) what the agents did next: their sends, and any gate that refused or figure that held. `branex send` exits non-zero when one did. The journal has it all, in order:
 
 ```
-#08  counter        -> baker        Bake       item=croissant, order=2, qty=4
-#09  counter        -> ledger       Paid       cents=1500, order=2
+#08  counter        -> baker        Bake       item=croissant, order=2, price_cents=375 (3.75 USD), qty=4
+#09  counter        -> ledger       Paid       cents=1500 (15.00 USD), order=2
 #10  baker          -> courier      Baked      order=2
 #11  courier        -> ledger       Delivered  order=2
 #14  counter        ->              Refund     REFUSED (order=2, note=not mine, trying anyway): refused by counter: rule refund-own-order answered FAIL for 'customer:ben'

@@ -54,6 +54,30 @@ def parse(name: str, value: str):
     return "text", v
 
 
+def money(minor: int, code: str) -> str:
+    """850, USD -> 8.50 USD: minor units shown in the currency's own decimal places."""
+    d = DIGITS.get(code, 2)
+    sign, m = ("-" if minor < 0 else ""), abs(int(minor))
+    return f"{sign}{m // 10 ** d}" + (f".{m % 10 ** d:0{d}d}" if d else "") + f" {code}"
+
+
+def is_money(name: str) -> bool:
+    """A field named cents, or ending in _cents, holds money in minor units."""
+    return name == "cents" or name.endswith("_cents")
+
+
+def field_text(name: str, value, currency: str | None = None) -> str:
+    """price_cents=850 (8.50 USD): the value as kept, then what it means, when the Brane has a currency."""
+    s = f"{name}={value}"
+    if currency in DIGITS and is_money(name) and isinstance(value, int) and not isinstance(value, bool):
+        s += f" ({money(value, currency)})"
+    return s
+
+
+def fields_text(fields: dict | None, currency: str | None = None) -> str:
+    return ", ".join(field_text(k, v, currency) for k, v in (fields or {}).items())
+
+
 def check(declared: dict) -> list:
     """(name, reason) for every constant that does not read, or is money in another currency."""
     out, currency = [], declared.get("currency")

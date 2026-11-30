@@ -102,6 +102,10 @@ __INSIGHT_JS__
 </script>
 <script>
 const SPEC = __SPEC__;
+// money is kept in minor units (850); shown beside it in the Brane's currency (8.50 USD)
+const isMoney = k => k === "cents" || k.endsWith("_cents");
+function money(m) { const d = SPEC.digits ?? 2, p = 10 ** d, a = Math.abs(m); return (m < 0 ? "-" : "") + Math.floor(a / p) + (d ? "." + String(a % p).padStart(d, "0") : "") + " " + SPEC.currency; }
+function fieldsText(fs) { return Object.entries(fs || {}).map(([k, v]) => k + "=" + v + (SPEC.currency && isMoney(k) && Number.isInteger(v) ? " (" + money(v) + ")" : "")).join(", "); }
 const GUIDES = __GUIDES__;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -187,7 +191,7 @@ function drawFields() {
     ? `<div class="row"><span class="fl">${esc(f)}</span><input data-f="${esc(f)}" data-t="${esc(t)}" data-counter="1" readonly aria-label="${esc(f)}" title="The next free number: one already used belongs to whoever used it first"></div>`
     : pick[f]
     ? `<div class="row"><span class="fl">${esc(f)}</span><select data-f="${esc(f)}" data-t="${esc(t)}" aria-label="${esc(f)}">${pick[f].map(v => `<option>${esc(v)}</option>`).join("")}</select></div>`
-    : `<div class="row"><span class="fl">${esc(f)}</span><input data-f="${esc(f)}" data-t="${esc(t)}" placeholder="${esc(t)}" aria-label="${esc(f)}"></div>`).join("") || `<div class="hint">No fields.</div>`;
+    : `<div class="row"><span class="fl">${esc(f)}</span><input data-f="${esc(f)}" data-t="${esc(t)}" placeholder="${esc(SPEC.currency && isMoney(f) ? "minor units: 850 is " + money(850) : t)}" aria-label="${esc(f)}"></div>`).join("") || `<div class="hint">No fields.</div>`;
 }
 // the next free number for a counted kind: one more than any this page has seen or sent
 const highest = {};
@@ -215,7 +219,7 @@ $("recall").onclick = async () => {
   try {
     const r = await asSender({ type: "recall", graph: $("graph").value, question: $("question").value, k: 5 });
     if (r.decision === "refused" || r.ok === false) { $("recallout").innerHTML = `<span style="color:var(--refused)">${esc(reason(r))}</span>`; return; }
-    $("recallout").innerHTML = `<table>${(r.memories || []).map(m => `<tr><td class="mono">${m.score.toFixed(3)}</td><td>${esc(m.memory.sender)}</td><td>${esc(m.memory.kind)}</td><td>${esc(Object.entries(m.memory.fields || {}).map(([k, v]) => k + "=" + v).join(", "))}</td></tr>`).join("")}</table>`;
+    $("recallout").innerHTML = `<table>${(r.memories || []).map(m => `<tr><td class="mono">${m.score.toFixed(3)}</td><td>${esc(m.memory.sender)}</td><td>${esc(m.memory.kind)}</td><td>${esc(fieldsText(m.memory.fields))}</td></tr>`).join("")}</table>`;
   } catch (e) { $("recallout").textContent = "BraneX could not be reached at " + HOST; }
 };
 
@@ -342,7 +346,7 @@ async function poll() {
       since = Math.max(since, l.seq);
       const counted = (SPEC.counters || {})[l.kind];
       if (counted && l.fields) seen(l.kind, counted, l.fields[counted]);
-      const fields = Object.entries(l.fields || {}).map(([k, v]) => k + "=" + v).join(", ");
+      const fields = fieldsText(l.fields);
       $("journal").insertAdjacentHTML("afterbegin", `<tr class="${esc(l.decision)}"><td class="mono">${l.seq}</td><td>${esc(l.from)}</td><td>${esc(l.to || "")}</td><td>${esc(l.kind)}</td><td><span class="tag">${esc(l.decision)}</span></td><td>${l.decision === "accepted" ? esc(fields) : (fields ? `<span class="mono">${esc(fields)}</span> · ` : "") + esc(l.reason)}</td></tr>`);
       if (first) continue;
       const from = cy.$id("a:" + l.from).length ? cy.$id("a:" + l.from) : senderNode(l.from);

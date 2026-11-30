@@ -8,6 +8,7 @@ import json
 import re
 from importlib import resources
 
+from .constants import DIGITS
 from .spec import Spec, split_list
 
 
@@ -40,6 +41,11 @@ def counters(spec: Spec) -> dict:
     return out
 
 
+def _currency(spec: Spec):
+    cur = (spec.params.get("currency") or "").strip()
+    return cur if cur in DIGITS else None
+
+
 def model(spec: Spec) -> dict:
     receivers = {}
     for a in spec.agents.values():
@@ -69,6 +75,7 @@ def model(spec: Spec) -> dict:
         "senders": list(dict.fromkeys(senders)), "outside": outside, "agents": agents,
         "graphs": list(spec.graphs), "reports": list(spec.reports), "constants": list(spec.params),
         "members": bool(spec.members),
+        "currency": _currency(spec), "digits": DIGITS.get(_currency(spec) or "", 2),
         "choices": choices(spec),
         "counters": counters(spec),
         "messages": {m.name: [[f.split(":")[0].strip(), f.split(":")[1].strip()]

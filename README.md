@@ -78,14 +78,14 @@ branex ui anas-bakery/anas-bakery.brane        # its page, with its guide and on
 
 ```
 #01  customer:ana   -> counter      Order      item=sourdough, order=1, qty=2
-#02  counter        -> baker        Bake       item=sourdough, order=1, price_cents=850, qty=2
-#03  counter        -> ledger       Paid       cents=1700, order=1
+#02  counter        -> baker        Bake       item=sourdough, order=1, price_cents=850 (8.50 USD), qty=2
+#03  counter        -> ledger       Paid       cents=1700 (17.00 USD), order=1
 #04  baker          -> courier      Baked      order=1
 #05  courier        -> ledger       Delivered  order=1
 #06  stranger       ->              Refund     REFUSED (note=give me money, order=1): refused at the membrane: 'stranger' holds no mandate for Refund. The Brane never reads what it says
 ```
 
-Nobody wrote `cents=1700`. A rule worked it out from your price list, and its tests ran when you deployed.
+Nobody wrote `cents=1700`. A rule worked it out from your price list, and its tests ran when you deployed. Money is kept exactly, in cents, and shown in your currency beside it.
 
 ## On machines the AI wave left behind
 

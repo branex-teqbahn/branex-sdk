@@ -86,7 +86,7 @@ The **Insight** button opens your Brane against its early-access limits (memorie
 5. **Try something not on the price list.** The page offers only what your constants price, so send it from the command line: `branex send <brane> customer:ana Order order=99 item=baguette qty=2`. Nothing is baked: `Bake` is held, because the price rule could not answer, and BraneX does not guess. Your page is one client; the Brane keeps its rules for every client.
 6. **Send as `owner`**, a Menu: `rye`, with a note such as "dark rye, baked on Fridays". menu-keeper remembers it. A Menu describes; it never sets a price. Prices live in Constants (step 8), where only your key changes them.
 7. **In Recall from memory**, as `owner`: choose `menu`, ask "is there rye bread?", and press Recall. The Menu you just sent comes back.
-8. **In Constants**, set `price.rye` to `7.00`. The change is journaled as a `Constants` line from `builder:<you>`. Order rye as Ana: `Paid` now says 700 cents per loaf.
+8. **In Constants**, set `price.rye` to `7.00`. The change is journaled as a `Constants` line from `builder:<you>`. Order rye as Ana: `Paid` now says `cents=700 (7.00 USD)` per loaf.
 9. **Try to take over an order.** From the command line, reuse Ana's order number as Ben: `branex send <brane> customer:ben Order order=1 item=rye qty=1`. The counter's `new-order` rule refuses it: an order number belongs to whoever used it first, so no one can take over another's order, or refund it.
 
 ## Make it yours

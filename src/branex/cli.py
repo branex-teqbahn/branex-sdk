@@ -50,10 +50,28 @@ text: A message belongs to whoever sent it, never to what it claims.
 LATER = {}
 
 
-def show(line: dict) -> str:
+CURRENCY = {}
+
+
+def currency_of(brane: str) -> str | None:
+    """The Brane's currency, asked once, and only when a line holds money. None if it can't be read."""
+    if brane not in CURRENCY:
+        from . import client
+        try:
+            code, body = client.constants(brane)
+            CURRENCY[brane] = body.get("currency") if code == 200 and isinstance(body, dict) else None
+        except Exception:
+            CURRENCY[brane] = None
+    return CURRENCY[brane]
+
+
+def show(line: dict, brane: str | None = None) -> str:
+    from .constants import fields_text, is_money
     seq, frm, to = line.get("seq", 0), line.get("from", ""), line.get("to") or ""
     kind, dec, why = line.get("kind", ""), line.get("decision", ""), line.get("reason", "")
-    fields = ", ".join(f"{k}={v}" for k, v in (line.get("fields") or {}).items())
+    f = line.get("fields") or {}
+    cur = currency_of(brane) if brane and any(is_money(k) for k in f) else None
+    fields = fields_text(f, cur)
     head = f"#{seq:02}  {frm:<14} -> {to:<12} {kind:<10}"
     if dec == "accepted":
         return f"{head} {fields}"
@@ -114,11 +132,11 @@ def cmd_send(brane: str, sender: str, kind: str, pairs: list) -> int:
         print(f"not sent ({code or 'no connection'}):")
         problems_out(body)
         return 1
-    print(show(body))
+    print(show(body, brane))
     if body.get("decision") != "accepted":
         return 1
     turned = False
-    for line in follow(brane, body, lambda l: print("  then " + show(l))):
+    for line in follow(brane, body, lambda l: print("  then " + show(l, brane))):
         turned = turned or line.get("decision") in ("refused", "held")
     return 1 if turned else 0
 
@@ -158,12 +176,14 @@ def cmd_recall(brane: str, sender: str, graph: str, question: str, k: int) -> in
         problems_out(body)
         return 1
     if body.get("decision") == "refused":
-        print(show(body))
+        print(show(body, brane))
         return 1
     mems = body.get("memories", [])
     for m in mems:
         r = m.get("memory", {})
-        fields = ", ".join(f"{k}={v}" for k, v in (r.get("fields") or {}).items())
+        from .constants import fields_text, is_money
+        rf = r.get("fields") or {}
+        fields = fields_text(rf, currency_of(brane) if any(is_money(k) for k in rf) else None)
         print(f"{m.get('score', 0):.3f}  {r.get('sender', ''):<14} {r.get('kind', ''):<8} {fields}")
     print(f"\n{len(mems)} {'memory' if len(mems) == 1 else 'memories'} from {graph}, nearest first (journaled as #{body.get('seq')})")
     return 0
@@ -177,7 +197,7 @@ def cmd_report(brane: str, sender: str, name: str, cap: int) -> int:
         problems_out(body)
         return 1
     if body.get("decision") == "refused":
-        print(show(body))
+        print(show(body, brane))
         return 1
     res = body.get("result", {})
     cols, rows = res.get("fields", []), res.get("rows", [])
@@ -481,7 +501,7 @@ def cmd_journal(brane: str, since: int) -> int:
         return 1
     lines = body.get("journal", [])
     for line in lines:
-        print(show(line))
+        print(show(line, brane))
     refused = sum(1 for l in lines if l.get("decision") == "refused")
     held = sum(1 for l in lines if l.get("decision") == "held")
     print(f"\n{len(lines)} messages journaled, {refused} refused{f', {held} held' if held else ''}, each with its reason")

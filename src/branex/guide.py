@@ -10,6 +10,7 @@ import re
 from importlib import resources
 from pathlib import Path
 
+from .constants import fields_text
 from .spec import Spec, split_list
 
 EXAMPLE = {"int": 1, "float": 1.5, "bool": True, "date": "2027-01-01"}
@@ -150,10 +151,13 @@ def _who(sender: str, host: str, keyed: bool) -> str:
             f'<label>Key</label><input value="{"••••••••" if keyed else ""}" readonly size="9" placeholder="Builder&#39;s key"></div>')
 
 
+CURRENCY = {"code": None}
+
+
 def _journal(lines: list) -> str:
     rows = []
     for l in lines:
-        fields = ", ".join(f"{k}={v}" for k, v in (l.get("fields") or {}).items())
+        fields = fields_text(l.get("fields"), CURRENCY["code"])
         dec = l.get("decision", "")
         what = esc(fields) if dec == "accepted" else ((f'<span class="mono">{esc(fields)}</span> · ' if fields else "") + esc(l.get("reason", "")))
         rows.append(f'<tr class="{esc(dec)}"><td class="mono">{esc(l.get("seq"))}</td><td>{esc(l.get("from"))}</td>'
@@ -199,7 +203,7 @@ def _came_back(s: dict) -> str:
                 f'<p class="hint">{len(res.get("rows", []))} row{"" if len(res.get("rows", [])) == 1 else "s"}, {esc(res.get("ms", 0))} ms, journaled as #{esc(body.get("seq"))}</p></div>')
     mems = body.get("memories", [])
     rows = "".join(f'<tr><td class="mono">{m.get("score", 0):.3f}</td><td>{esc(m["memory"].get("sender"))}</td><td>{esc(m["memory"].get("kind"))}</td>'
-                   f'<td>{esc(", ".join(f"{k}={v}" for k, v in (m["memory"].get("fields") or {}).items()))}</td></tr>' for m in mems)
+                   f'<td>{esc(fields_text(m["memory"].get("fields"), CURRENCY["code"]))}</td></tr>' for m in mems)
     return (f'<div class="back"><b>What came back</b><p>The nearest memories, by meaning, with how near each one is:</p>'
             f'<table>{rows}</table><p class="hint">Journaled as #{esc(body.get("seq"))}</p></div>')
 
@@ -272,6 +276,7 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--bg
 
 def render(spec: Spec, steps: list, host: str, live: bool, file: str = "") -> str:
     title = spec.flow.get("name") or spec.brane_id
+    CURRENCY["code"] = (spec.params.get("currency") or "").strip() or None
     senders = list(dict.fromkeys([s for _, s, _ in spec.membrane + spec.recall + spec.report_mandate]))
     family = next((x[:-1] for x in senders if x.endswith("*")), "")
     star = (f'A <code>*</code> means any name: <code>{esc(family)}ana</code>, <code>{esc(family)}ben</code>.' if family else "")
