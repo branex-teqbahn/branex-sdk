@@ -1,7 +1,7 @@
 {
   "id": "own-loan",
-  "name": "Only the member who borrowed a tool may return it",
-  "version": "1.0",
+  "name": "Only the member who has a tool out may return it",
+  "version": "1.1",
   "inputs": [
     {
       "name": "sender",
@@ -10,15 +10,33 @@
     {
       "name": "owner",
       "type": "verdict"
+    },
+    {
+      "name": "out",
+      "type": "number?"
     }
   ],
   "logic": {
-    "op": "==",
-    "l": {
-      "var": "sender"
+    "if": {
+      "op": "==",
+      "l": {
+        "var": "out"
+      },
+      "r": {
+        "null": null
+      }
     },
-    "r": {
-      "var": "owner"
+    "then": {
+      "verdict": "FAIL"
+    },
+    "else": {
+      "op": "==",
+      "l": {
+        "var": "sender"
+      },
+      "r": {
+        "var": "owner"
+      }
     }
   },
   "output": "verdict",
@@ -26,21 +44,32 @@
     {
       "in": {
         "sender": "a",
-        "owner": "a"
+        "owner": "a",
+        "out": 3
       },
       "out": "PASS"
     },
     {
       "in": {
         "sender": "a",
-        "owner": "b"
+        "owner": "b",
+        "out": 3
       },
       "out": "FAIL"
     },
     {
       "in": {
         "sender": "a",
-        "owner": null
+        "owner": "a",
+        "out": null
+      },
+      "out": "FAIL"
+    },
+    {
+      "in": {
+        "sender": "a",
+        "owner": null,
+        "out": null
       },
       "out": "FAIL"
     }

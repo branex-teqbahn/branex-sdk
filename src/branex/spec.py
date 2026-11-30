@@ -433,6 +433,29 @@ def kept_tables(agent) -> set:
     return out
 
 
+def cautions(spec: Spec) -> list:
+    """Not problems, but worth a look: a kind that a whole family may send, kept in a table by a field the
+    sender chooses, with no gate that reads a kept row. Then one sender could replace another's row."""
+    out = []
+    for _, sender, kinds in spec.membrane:
+        if not sender.endswith(":*"):
+            continue
+        for kind in kinds:
+            for name, a in spec.agents.items():
+                for step in split_list(a.fields.get(f"on {kind}", "")):
+                    w = step.split()
+                    if w[:1] != ["keep"] or len(w) != 4:
+                        continue
+                    table, key = w[1], w[3]
+                    if re.search(r"[a-z_][a-z0-9_-]*\[[a-z_][a-z0-9_]*\]\.", a.fields.get(f"gate {kind}", "")):
+                        continue
+                    out.append(f"anyone in {sender} may send {kind}, and {name} keeps it in {table} by {key}, which the sender chooses: "
+                               f"one {sender[:-2]} could replace another's row. If any of them may (a shared count, say), that's as meant. "
+                               f"If each row is its sender's own, a gate that reads it keeps it theirs, "
+                               f"for example: gate {kind}: <rule>, owner = {table}[{key}].sender")
+    return out
+
+
 def check_source(src: str, kept: set, params: dict) -> str:
     """Where a rule input comes from: a field, the sender, the agent's own table, or a constant."""
     if src == "sender" or re.match(r"^[a-z][a-z0-9_]*$", src):

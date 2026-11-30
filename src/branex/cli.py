@@ -614,6 +614,9 @@ def cmd_check(path: str) -> int:
         print(f"  asks     {len(spec.questions)}: {', '.join(spec.questions)} (the decision model proposes; your rules decide)")
     if spec.other:
         print(f"  left to the engine: ## {', ## '.join(spec.other)}")
+    from .spec import cautions
+    for c in cautions(spec):
+        print(f"  worth a look: {c}")
     print(f"Next: branex deploy {path}")
     return 0
 

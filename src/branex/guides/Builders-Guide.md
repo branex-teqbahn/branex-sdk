@@ -263,7 +263,7 @@ The journal shows every ask as a `PROPOSED` line, with each answer and its proba
 #03  desk           -> router       Route      department=billing, id=1, priority=2, urgency=1.3886
 #04  customer:ben   -> desk         Ticket     body=I have a question., id=2, subject=Hello
 #05  desk           ->              Ask        PROPOSED (department=support, department_p=0.4859, urgency=0.723, urgency_p=0.4567): ...
-#06  desk           ->              Ticket     REFUSED (...): refused by desk: rule sure-enough answered FAIL for 'customer:ben'
+#06  desk           ->              Ticket     REFUSED (...): refused by desk: An id not used before, and the model is sure enough of the team to go on without a person (rule sure-enough answered FAIL for 'customer:ben')
 ```
 
 The model was 96% sure the refund belongs to billing, so the gate let it through. It was only 49% sure about "I have a question.", so the gate refused it, and a person routes it.
@@ -353,7 +353,7 @@ Your Brane keeps its books as tables, made from the spec. You write no schema:
 | --- | --- |
 | `messages` | Every message: `seq`, `at`, `sender`, `receiver`, `kind`, `decision`, `reason`, `fields` (JSON) |
 | `"Order"`, `"Paid"`, … | One per message kind: the accepted ones, with `seq`, `at`, `sender` and one typed column per field. Quote the name |
-| `counter_orders`, … | One per kept table (`<agent>_<table>`), as it stands now: its fields and `sender` |
+| `counter_orders`, … | One per kept table (`<agent>_<table>`), as it stands now: its fields and `sender`. A table that two kinds keep has both kinds' fields; each row holds the fields of the message that last wrote it |
 | `constants` | Your constants as they stand now: `name`, `value`, `kind`, `amount`, `minor`, `unit`, and `scale` (100 for USD) to turn minor units into amounts |
 
 `at` is a full timestamp; `strftime("at", '%Y-%m-%d %H:%M')` shows it to the minute. A report is one read-only statement (`SELECT` or `WITH`). BraneX runs every report against your empty tables at deploy, and refuses the deploy if one fails. Rows are capped.
@@ -430,7 +430,7 @@ With `BRANEX_MEMBER_TOKEN` set, the sender argument is ignored: the token decide
 | `branex docs [--out <folder>]` | Writes this guide, the UI Guide, Why BraneX and the two companions as pages on your machine |
 | `branex new "<Name>" [--from <archetype>]` | Writes a starter spec, or an archetype (or the examples `bakery` and `members`) made yours |
 | `branex draft "<Name>" "<idea>" [--from <archetype>]` | A model drafts a Brane from your idea, held to `branex check`. Never deploys. See [Building with a model](Build-With-A-Model.md) |
-| `branex check <spec>` | Checks the spec on your machine. Names the line and the reason for every problem. Sends nothing |
+| `branex check <spec>` | Checks the spec on your machine. Names the line and the reason for every problem. Sends nothing. It also says what's worth a look: a kind a whole family may send, kept by a field the sender chooses, with no gate that reads the row, so one sender could replace another's |
 | `branex deploy <spec>` | Brings the Brane alive, or updates it. State and memory are kept |
 | `branex send <brane> <sender> <Kind> field=value ..` | Sends one message, as one sender |
 | `branex journal <brane> [--since N]` | Every message, accepted or refused, with the reason |
@@ -552,7 +552,7 @@ Each answer is the line the membrane wrote, then (as `then` lines) what the agen
 #09  counter        -> ledger       Paid       cents=1500 (15.00 USD), order=2
 #10  baker          -> courier      Baked      order=2
 #11  courier        -> ledger       Delivered  order=2
-#14  counter        ->              Refund     REFUSED (order=2, note=not mine, trying anyway): refused by counter: rule refund-own-order answered FAIL for 'customer:ben'
+#14  counter        ->              Refund     REFUSED (order=2, note=not mine, trying anyway): refused by counter: A refund is for the sender's own order (rule refund-own-order answered FAIL for 'customer:ben')
 ```
 
 | # | Shows |
@@ -641,7 +641,7 @@ A `session` opened with a member's `token` instead of a `sender` works only on a
 | --- | --- |
 | `accepted` | The message passed the membrane, or moved between agents |
 | `refused` at the membrane | The sender holds no mandate for that kind, or a field is wrong. The content was not read |
-| `refused` by an agent | A gate's rule answered FAIL or could not answer. The line carries the refused message's fields, and its reason names who sent it |
+| `refused` by an agent | A gate's rule answered FAIL or could not answer. The reason says why in the rule's own words, its `name`, then which rule answered what for whom. The line carries the refused message's fields |
 | `held` | A figure's rule could not answer, so the message it belonged to was not sent |
 
 Every member sign-in is journaled too, as a `SignIn` line: the sender BraneX set, the issuer, and when the token ends. A refused sign-in shows the reason (expired, wrong audience, bad signature).

@@ -29,6 +29,15 @@
       }
     },
     {
+      "say": "Dev asks for the drill while Ana has it",
+      "as": "member:dev",
+      "send": "Borrow",
+      "fields": {
+        "tool": "drill",
+        "days": 2
+      }
+    },
+    {
       "say": "Dev tries to return the drill he never borrowed",
       "as": "member:dev",
       "send": "Return",
@@ -65,7 +74,7 @@
       }
     },
     {
-      "say": "Eve borrows the drill",
+      "say": "Eve borrows the drill, back on the shelf",
       "as": "member:eve",
       "send": "Borrow",
       "fields": {

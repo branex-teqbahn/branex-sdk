@@ -10,7 +10,8 @@ commissioner: A community tool library
 domain: Sharing / Lending
 acceptance_test: |
   Ana borrows the drill and returns it "works fine, a bit dusty": no fee.
-  Ben returns the ladder "one rung snapped": a fee. Cy can't return Ana's drill.
+  Ben returns the ladder "one rung snapped": a fee. Cy can't return Ana's drill, or borrow it
+  while Ana has it; once Ana brings it back, Cy can.
 
 ## MEMBRANE
 member:*     may send    Borrow, Return
@@ -52,11 +53,11 @@ role: worker
 accepts: Borrow, Return
 sends: till
 writes: returns
-gate Borrow: known-tool, price = constants.replace[tool]
+gate Borrow: known-tool, price = constants.replace[tool], out = loans[tool].days
 on Borrow: keep loans by tool
 ask Return: condition
-gate Return: own-loan, owner = loans[tool].sender
-on Return: keep returns by tool, remember returns, send Fee to till
+gate Return: own-loan, owner = loans[tool].sender, out = loans[tool].days
+on Return: keep returns by tool, keep loans by tool, remember returns, send Fee to till
 figure Fee.cents: condition-fee, condition = condition, sure = condition_p, replace = constants.replace[tool]
 
 agent: till
@@ -77,8 +78,7 @@ file: rules/condition-fee.json
 ## REPORTS
 report: on-loan
 sql: |
-  SELECT l.tool, l.sender AS member, l.days FROM desk_loans l
-  LEFT JOIN desk_returns r ON r.tool = l.tool WHERE r.tool IS NULL ORDER BY l.tool
+  SELECT tool, sender AS member, days FROM desk_loans WHERE days IS NOT NULL ORDER BY tool
 
 report: fees
 sql: |
@@ -93,5 +93,9 @@ text: |
   well but judges poorly, so the fee follows the name: nothing for good or worn, half the replacement
   price for damaged, the full price for broken. A damaged or broken tool the model is less than 60%
   sure of is held for the keeper to look at, never charged on a guess. known-tool lends only tools
-  the library has a replacement price for. own-loan lets only the borrower return a tool. Every fee
+  the library has a replacement price for, and only while they're in. own-loan lets only the
+  borrower return a tool. Every fee
   is kept, one per return: the fees report reads them all.
+  A loan is a row in loans, by tool. A return writes over it, and a return has no days, so a tool
+  whose row has days is out. known-tool lends only a tool that is in; own-loan takes a tool back only
+  from the member who has it out, once.
