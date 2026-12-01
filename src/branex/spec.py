@@ -302,6 +302,11 @@ def check(text: str) -> tuple[Spec, list]:
             p(Problem(r.lines.get("sql", r.line), f"report {r.name}: {first or 'this'} is not a read. A report begins with SELECT or WITH"))
         elif ";" in sql.rstrip().rstrip(";"):
             p(Problem(r.lines.get("sql", r.line), f"report {r.name}: one statement only"))
+        for h in sorted(set(re.findall(r"\{[^{}]*\}", sql))):
+            if h != "{me}":
+                p(Problem(r.lines.get("sql", r.line), f"report {r.name}: {h} is not something BraneX fills in. Only {{me}}, the sender asking"))
+        if re.search(r"['\"]\{me\}['\"]", sql):
+            p(Problem(r.lines.get("sql", r.line), f"report {r.name}: write {{me}} without quotes. BraneX quotes the sender itself"))
     for n, sender, graphs in spec.recall:
         if not SENDER.match(sender):
             p(Problem(n, f"sender '{sender}' reads name, name:* or name:id in lowercase"))

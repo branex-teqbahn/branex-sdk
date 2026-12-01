@@ -16,6 +16,7 @@ supplier     may send  Restock
 owner:*      may send  Menu, Close
 owner:*      may recall  customers, menu
 owner:*      may report  sales-by-item, takings, best-customers
+customer:*   may report  my-orders
 
 ## MEMBERS
 issuer: https://bakery.example.com
@@ -135,6 +136,10 @@ report: best-customers
 sql: |
   SELECT sender AS customer, count(*) AS orders, sum(qty) AS pieces
   FROM "Order" GROUP BY sender ORDER BY orders DESC, pieces DESC
+
+report: my-orders
+sql: |
+  SELECT "order", item, qty FROM "Order" WHERE sender = {me} ORDER BY "order"
 
 ## NOTES
 note: owner_is_sender

@@ -358,6 +358,18 @@ Your Brane keeps its books as tables, made from the spec. You write no schema:
 
 `at` is a full timestamp; `strftime("at", '%Y-%m-%d %H:%M')` shows it to the minute. A report is one read-only statement (`SELECT` or `WITH`). BraneX runs every report against your empty tables at deploy, and refuses the deploy if one fails. Rows are capped.
 
+**A report about the one asking.** Write `{me}` where the sender asking belongs, and the report answers only about them:
+
+```
+customer:*   may report  my-orders
+
+report: my-orders
+sql: |
+  SELECT "order", item, qty FROM "Order" WHERE sender = {me} ORDER BY "order"
+```
+
+BraneX puts in the sender of the session: for a member, the one their sign-in token made; with your key, the sender you name. Nothing sent can change it, so Sam's `my-orders` is only ever Sam's. Write `{me}` without quotes, since BraneX quotes it. A sender holding characters a sender name may not, such as a quote, is refused for a `{me}` report, and the refusal is journaled. This is how a Business's Customers see their own orders, visits or tickets without seeing anyone else's.
+
 ### `## NOTES`: the rules in plain words
 
 ```
