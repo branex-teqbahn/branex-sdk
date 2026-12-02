@@ -242,6 +242,11 @@
       "as": "reviewer",
       "recall": "applications",
       "question": "who has sold to schools or enterprises?"
+    },
+    {
+      "say": "A candidate sees where their applications stand, and only theirs",
+      "as": "candidate:a4",
+      "report": "my-applications"
     }
   ]
 }

@@ -242,6 +242,11 @@
       "as": "owner",
       "recall": "tickets",
       "question": "who cannot log in at all?"
+    },
+    {
+      "say": "A customer sees their own tickets, and only theirs",
+      "as": "customer:ike",
+      "report": "my-tickets"
     }
   ]
 }

@@ -14,6 +14,7 @@ acceptance_test: |
 
 ## MEMBRANE
 guest:*      may send    Booking
+guest:*      may report  my-bookings
 manager      may recall  bookings
 manager      may report  calendar, special-needs
 
@@ -86,6 +87,12 @@ sql: |
 report: special-needs
 sql: |
   SELECT id, day, event, need FROM calendar_booked WHERE check_needs = 1 ORDER BY day
+
+report: my-bookings
+sql: |
+  SELECT r.id, r.day, r.guests, b.event, b.deposit_cents / any_value(c.scale) AS deposit, any_value(c.unit) AS currency
+  FROM desk_requests r LEFT JOIN calendar_booked b ON b.id = r.id CROSS JOIN (SELECT scale, unit FROM constants WHERE name = 'currency') c
+  WHERE r.sender = {me} GROUP BY r.id, r.day, r.guests, b.event, b.deposit_cents ORDER BY r.day
 
 ## NOTES
 note: who-decides

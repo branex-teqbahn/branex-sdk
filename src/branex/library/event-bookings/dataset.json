@@ -242,6 +242,11 @@
       "as": "manager",
       "recall": "bookings",
       "question": "which events have food allergies or diets?"
+    },
+    {
+      "say": "A guest sees their own bookings, and only theirs",
+      "as": "guest:lars",
+      "report": "my-bookings"
     }
   ]
 }

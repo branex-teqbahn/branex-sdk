@@ -200,6 +200,11 @@
       "as": "manager",
       "recall": "repairs",
       "question": "anything that could be dangerous?"
+    },
+    {
+      "say": "A tenant sees their own repairs, and only theirs",
+      "as": "tenant:4b",
+      "report": "my-repairs"
     }
   ]
 }

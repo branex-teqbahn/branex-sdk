@@ -242,6 +242,11 @@
       "as": "coordinator",
       "recall": "volunteers",
       "question": "who can cook for a crowd?"
+    },
+    {
+      "say": "A volunteer sees where they are placed, and only theirs",
+      "as": "volunteer:ivy",
+      "report": "my-placement"
     }
   ]
 }

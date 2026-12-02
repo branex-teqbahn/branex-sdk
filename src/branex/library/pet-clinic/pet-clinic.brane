@@ -16,6 +16,7 @@ acceptance_test: |
 
 ## MEMBRANE
 client:*     may send    VisitRequest
+client:*     may report  my-visits
 vet          may send    Seen
 vet          may recall  requests
 vet          may report  todays-list, visits-by-kind
@@ -89,6 +90,12 @@ report: visits-by-kind
 sql: |
   SELECT visit, count(*) AS requests, round(avg(within_days), 1) AS avg_days
   FROM scheduler_bookings GROUP BY visit ORDER BY requests DESC
+
+report: my-visits
+sql: |
+  SELECT q.id, q.pet, b.visit, b.within_days, s.outcome FROM desk_requests q
+  LEFT JOIN scheduler_bookings b ON b.id = q.id LEFT JOIN scheduler_seen s ON s.id = q.id
+  WHERE q.sender = {me} ORDER BY q.id
 
 ## NOTES
 note: who-decides

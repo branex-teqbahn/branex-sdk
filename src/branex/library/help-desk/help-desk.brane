@@ -14,6 +14,7 @@ acceptance_test: |
 
 ## MEMBRANE
 customer:*   may send    Ticket
+customer:*   may report  my-tickets
 owner        may recall  tickets
 owner        may report  open-tickets, what-the-model-proposed
 
@@ -76,6 +77,11 @@ report: what-the-model-proposed
 sql: |
   SELECT fields->>'department' AS department, count(*) AS asked, round(avg(CAST(fields->>'department_p' AS DOUBLE)), 2) AS sure
   FROM messages WHERE kind = 'Ask' GROUP BY 1 ORDER BY asked DESC
+
+report: my-tickets
+sql: |
+  SELECT t.id, t.subject, r.department, r.priority FROM desk_tickets t
+  LEFT JOIN router_routes r ON r.id = t.id WHERE t.sender = {me} ORDER BY t.id
 
 ## NOTES
 note: who-decides

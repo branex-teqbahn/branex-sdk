@@ -197,6 +197,11 @@
       "as": "tutor",
       "recall": "requests",
       "question": "who is learning a language?"
+    },
+    {
+      "say": "A student sees their own sessions, and only theirs",
+      "as": "student:ben",
+      "report": "my-sessions"
     }
   ]
 }

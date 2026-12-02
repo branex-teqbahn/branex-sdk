@@ -14,6 +14,7 @@ acceptance_test: |
 
 ## MEMBRANE
 tenant:*     may send    Repair
+tenant:*     may report  my-repairs
 manager      may send    Done
 manager      may recall  repairs
 manager      may report  open-jobs, repairs-by-unit
@@ -87,6 +88,12 @@ report: repairs-by-unit
 sql: |
   SELECT unit, count(*) AS jobs, round(avg(urgency), 2) AS urgency FROM dispatch_jobs
   GROUP BY unit ORDER BY jobs DESC
+
+report: my-repairs
+sql: |
+  SELECT r.id, r.unit, j.trade, j.respond_hours, CASE WHEN d.id IS NULL THEN 'open' ELSE 'done' END AS status
+  FROM intake_reports r LEFT JOIN dispatch_jobs j ON j.id = r.id LEFT JOIN dispatch_done d ON d.id = r.id
+  WHERE r.sender = {me} ORDER BY r.id
 
 ## NOTES
 note: who-decides

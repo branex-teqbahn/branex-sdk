@@ -15,6 +15,7 @@ acceptance_test: |
 
 ## MEMBRANE
 member:*     may send    Borrow, Return
+member:*     may report  my-loans
 keeper       may recall  returns
 keeper       may report  on-loan, fees
 
@@ -85,6 +86,10 @@ sql: |
   SELECT f.seq, f.tool, f.condition, f.cents / any_value(c.scale) AS fee, any_value(c.unit) AS currency
   FROM "Fee" f CROSS JOIN (SELECT scale, unit FROM constants WHERE name = 'currency') c
   GROUP BY f.seq, f.tool, f.condition, f.cents ORDER BY f.seq
+
+report: my-loans
+sql: |
+  SELECT tool, days FROM desk_loans WHERE sender = {me} AND days IS NOT NULL ORDER BY tool
 
 ## NOTES
 note: who-decides

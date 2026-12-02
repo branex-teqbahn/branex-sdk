@@ -14,6 +14,7 @@ acceptance_test: |
 
 ## MEMBRANE
 student:*    may send    HelpRequest
+student:*    may report  my-sessions
 tutor        may recall  requests
 tutor        may report  sessions-by-subject
 
@@ -70,6 +71,11 @@ report: sessions-by-subject
 sql: |
   SELECT subject, count(*) AS sessions, sum(minutes) AS minutes FROM planner_sessions
   GROUP BY subject ORDER BY minutes DESC
+
+report: my-sessions
+sql: |
+  SELECT q.id, s.subject, s.minutes FROM desk_requests q
+  LEFT JOIN planner_sessions s ON s.id = q.id WHERE q.sender = {me} ORDER BY q.id
 
 ## NOTES
 note: who-decides

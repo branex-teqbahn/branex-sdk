@@ -211,6 +211,20 @@
       "as": "keeper",
       "recall": "returns",
       "question": "what has happened to the drill?"
+    },
+    {
+      "say": "Ana borrows the drill again, now that it is back",
+      "as": "member:ana",
+      "send": "Borrow",
+      "fields": {
+        "tool": "drill",
+        "days": 2
+      }
+    },
+    {
+      "say": "A member sees what they have on loan, and only theirs",
+      "as": "member:ana",
+      "report": "my-loans"
     }
   ]
 }

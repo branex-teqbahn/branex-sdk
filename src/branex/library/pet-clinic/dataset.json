@@ -200,6 +200,11 @@
       "as": "vet",
       "recall": "requests",
       "question": "which older pets need medicine?"
+    },
+    {
+      "say": "A client sees their own visits, and only theirs",
+      "as": "client:sue",
+      "report": "my-visits"
     }
   ]
 }

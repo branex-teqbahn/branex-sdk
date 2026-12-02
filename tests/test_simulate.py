@@ -112,7 +112,8 @@ class TestSimulate(unittest.TestCase):
                     with contextlib.redirect_stdout(out):
                         self.assertEqual(main(["simulate", "my-desk/my-desk.brane"]), 0)
                     text = out.getvalue()
-                    self.assertIn("playing 26 steps from dataset.json", text)
+                    self.assertIn("playing 27 steps from dataset.json", text)
+                    self.assertIn("report my-tickets", text)      # the story ends with a customer asking for their own
                     self.assertIn("proposed department=billing 93%", text)
                     self.assertIn("REFUSED by sure-enough", text)
                     self.assertIn("Route to router", text)

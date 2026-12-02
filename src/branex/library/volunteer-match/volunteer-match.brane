@@ -14,6 +14,7 @@ acceptance_test: |
 
 ## MEMBRANE
 volunteer:*  may send    Offer
+volunteer:*  may report  my-placement
 coordinator  may send    Shift
 coordinator  may recall  volunteers
 coordinator  may report  by-area, shifts
@@ -79,6 +80,12 @@ sql: |
 report: shifts
 sql: |
   SELECT area, day, count(*) AS shifts FROM coordinator_shifts GROUP BY area, day ORDER BY area, day
+
+report: my-placement
+sql: |
+  SELECT o.id, p.area, sh.day FROM intake_offers o
+  LEFT JOIN coordinator_placed p ON p.id = o.id LEFT JOIN coordinator_shifts sh ON sh.id = o.id
+  WHERE o.sender = {me} ORDER BY o.id
 
 ## NOTES
 note: who-decides
