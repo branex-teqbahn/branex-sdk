@@ -421,7 +421,9 @@ Your app opens a member's session with the token:
 {"type": "session", "brane": "corner-bakery", "token": "<the JWT from your sign-in>"}
 ```
 
-and gets back the `session_id` and the `sender` BraneX set. The session ends when the token does. A member session reaches only its own Brane, and may send, recall and report as the membrane allows. It never deploys or reads the journal.
+and gets back the `session_id` and the `sender` BraneX set. The session ends when the token does.
+
+**What a sender name may hold.** Any script: `customer:josé`, `customer:कृष्ण` and `customer:王小明` all sign in. In plain ASCII, only letters, digits and `_ . : @ | + -`, so ids like `auth0|64ab…`, `user_2abc` and email addresses work as they are. A token whose sender would hold a quote, a backslash, a semicolon, a backtick or a space is refused at sign-in, and the refusal is journaled. The same rule holds wherever BraneX puts a sender, including `{me}` in a report. A member session reaches only its own Brane, and may send, recall and report as the membrane allows. It never deploys or reads the journal.
 
 **Never put your Builder's key in a public page.** A member's page carries only that member's token.
 
