@@ -168,7 +168,7 @@ def follow(brane: str, body: dict, each=None) -> list:
         time.sleep(0.25)
 
 
-RECALL_CLOSE, RECALL_RELATED = 0.6, 0.4
+RECALL_CLOSE, RECALL_RELATED, RECALL_STANDS_OUT = 0.6, 0.4, 0.12
 PRICE_Q = re.compile(r"\b(price|prices|cost|costs|how much)\b", re.I)
 COUNT_Q = re.compile(r"\b(how many|count|list|every|total|totals|sum|average|takings|revenue|all (the|my|our))\b", re.I)
 
@@ -203,19 +203,26 @@ def cmd_recall(brane: str, sender: str, graph: str, question: str, k: int, every
     if steer:
         print(steer + "\n")
     near = [m for m in mems if everything or m.get("score", 0) >= RECALL_RELATED]
+    # a score is a scale, not a verdict: with nothing related, one memory clearly ahead of the rest is the best match
+    lone = (not near and mems and (len(mems) == 1 or mems[0].get("score", 0) - mems[1].get("score", 0) >= RECALL_STANDS_OUT))
+    if lone:
+        near = mems[:1]
     far = len(mems) - len(near)
     groups = {}
     for m in near:
         groups.setdefault(m.get("memory", {}).get("sender", ""), []).append(m)
     if mems and not near:
         print(f"Nothing close to that in {graph}. Try other words, or ask about someone by name.")
+    if lone:
+        print(f"Nothing close to that in {graph}, but one memory stands out from the rest:")
     for who, ms in groups.items():
-        print(f"{who}  {len(ms)} {'memory' if len(ms) == 1 else 'memories'}, {closeness(ms[0].get('score', 0))}")
+        print(f"{who}  {len(ms)} {'memory' if len(ms) == 1 else 'memories'}, {'the best match, though not close' if lone else closeness(ms[0].get('score', 0))}")
         for m in ms:
             r = m.get("memory", {})
             rf = r.get("fields") or {}
             fields = fields_text(rf, currency_of(brane) if any(is_money(f) for f in rf) else None)
-            print(f"  {closeness(m.get('score', 0)):<8} {m.get('score', 0):.3f}  {r.get('kind', ''):<8} {fields}")
+            word = "best" if lone else closeness(m.get("score", 0))
+            print(f"  {word:<8} {m.get('score', 0):.3f}  {r.get('kind', ''):<8} {fields}")
     tail = f", {far} distant left out (--all shows them)" if far else ""
     print(f"\n{len(near)} {'memory' if len(near) == 1 else 'memories'} from {graph}, closest in meaning first{tail} (journaled as #{body.get('seq')})")
     return 0

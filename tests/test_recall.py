@@ -33,9 +33,20 @@ class TestRecall(unittest.TestCase):
         self.assertIn("1 distant left out (--all shows them)", out)
         self.assertIn("customer:cy", recall("who orders baguettes?", "--all"))
 
+    def test_one_memory_that_stands_out_is_shown_even_when_none_is_close(self):
+        ben = {"score": 0.348, "memory": {"sender": "customer:ben", "kind": "Refund", "fields": {"note": "Two were squashed in the box.", "order": 2}}}
+        out = recall("anything squashed or damaged?", mems=[ben] + MEMS[3:])
+        self.assertIn("one memory stands out from the rest", out)
+        self.assertIn("customer:ben  1 memory, the best match, though not close", out)
+        self.assertIn("squashed in the box", out)
+        self.assertNotIn("distant  0.348", out)                    # the row agrees with its heading
+        self.assertNotIn("customer:cy", out)
+
     def test_nothing_close_says_so(self):
-        out = recall("anything squashed?", mems=MEMS[3:])
+        flat = [dict(MEMS[3]), {"score": 0.140, "memory": {"sender": "customer:ana", "kind": "Order", "fields": {"item": "rye"}}}]
+        out = recall("anything squashed?", mems=flat)
         self.assertIn("Nothing close to that in customers", out)
+        self.assertNotIn("stands out", out)
 
     def test_price_and_count_questions_are_pointed_elsewhere(self):
         self.assertIn("Prices aren't memories: branex constants my-bakery", recall("what is the price of rye?"))
