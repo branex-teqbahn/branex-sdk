@@ -596,25 +596,30 @@ branex send my-bakery customer:ana Pizza size=large
 
 ```
 branex recall my-bakery owner customers "what does ana order?"
+branex recall my-bakery owner customers "anything burnt?"
 branex recall my-bakery customer:ana customers "what does ben order?"
 branex report my-bakery owner takings
-branex report my-bakery customer:ana takings
 ```
 
 ```
 customer:ana  2 memories, related
-  related  0.511  Order    item=sourdough, order=1, qty=2
-  related  0.433  Order    item=croissant, order=2, qty=4
+  related  0.621  Order    item=sourdough, order=1, qty=2
+  related  0.616  Order    item=croissant, order=2, qty=4
 
 2 memories from customers, closest in meaning first (journaled as #21)
-#23  customer:ana   ->   Recall  REFUSED: refused at the membrane: 'customer:ana' holds no mandate to recall customers
+customer:ana  1 memory, close
+  close    0.494  Refund   note=one was burnt, order=2
+
+1 memory from customers, closest in meaning first, 2 distant left out (--all shows them) (journaled as #22)
+#23  customer:ana   ->              Recall     REFUSED (graph=customers, question=what does ben order?): refused at the membrane: 'customer:ana' holds no mandate to recall customers
 payments  amount  currency
 --------  ------  --------
-2         32.0    USD
+2         32.00   USD
 
-1 row, 2 ms (journaled as #25)
-#27  customer:ana   ->   Report  REFUSED: refused at the membrane: 'customer:ana' holds no mandate to report takings
+1 row, 11 ms (journaled as #24)
 ```
+
+All three of ana's memories answer "what does ana order?", so none rises above the others. Her two orders score high enough on their own to count; her refund doesn't. Asked about something burnt, her refund rises well above the orders and is close.
 
 **Your constants, changed live**
 
@@ -623,7 +628,7 @@ branex constants my-bakery price.rye=7.00
 ```
 
 ```
-changed, journaled as #28. Used from the next message on
+changed, journaled as #25. Used from the next message on
 
   name             value     kind      default
   currency         USD       currency
