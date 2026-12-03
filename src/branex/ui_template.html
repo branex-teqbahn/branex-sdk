@@ -18,7 +18,7 @@ button{background:var(--accent);border-color:var(--accent);color:#fff;cursor:poi
 main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;padding:6px 20px 24px}
 @media (max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:6px 16px 20px}header{padding:16px}}
 .copy{float:right;font-size:12px;padding:2px 10px;margin:-4px 0 0 8px}.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.card h2{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-input.locked{background:transparent;border-color:transparent;cursor:default}#cy{height:400px;border-radius:8px}@media (max-width:600px){#cy{height:320px}}.span{grid-column:1/-1}.stack{display:grid;gap:14px;align-content:start}
+.memwho{margin:10px 0 2px;font-size:14px}.steer{border-left:3px solid var(--accent);padding-left:10px}td.accent{color:var(--accent);font-weight:600}details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:8px}input.locked{background:transparent;border-color:transparent;cursor:default}#cy{height:400px;border-radius:8px}@media (max-width:600px){#cy{height:320px}}.span{grid-column:1/-1}.stack{display:grid;gap:14px;align-content:start}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.row>*{flex:1 1 140px}.row button{flex:0 0 auto}.row>.fl{flex:0 0 96px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}input[readonly]{background:var(--bg);color:var(--muted);cursor:default}
 .out{margin-top:6px;font-size:13px;color:var(--muted);min-height:1.2em;overflow-wrap:anywhere}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}
@@ -261,12 +261,36 @@ $("send").onclick = async () => {
 // ---- recall ----
 if (!SPEC.graphs.length) $("recallcard").style.display = "none";
 SPEC.graphs.forEach(g => $("graph").insertAdjacentHTML("beforeend", `<option>${esc(g)}</option>`));
+// Recall finds what was said, by meaning. It doesn't count, list, add up or look up a price: a question that asks for
+// those is steered to a report or to Constants. Closeness is said in words (close, related, distant), the distant are
+// tucked away, and memories are grouped by who sent them.
+const CLOSE = 0.6, RELATED = 0.4;
+const closeness = s => s >= CLOSE ? "close" : s >= RELATED ? "related" : "distant";
+const PRICEQ = /\b(price|prices|cost|costs|how much)\b/i;
+const COUNTQ = /\b(how many|count|list|every|total|totals|sum|average|takings|revenue|all (the|my|our))\b/i;
+function steerHTML(q) {
+  if (PRICEQ.test(q) && SPEC.constants.length)
+    return `<div class="hint steer"><b>Prices aren’t memories.</b> They live in <b>Constants</b>, further down, where only your key changes them.</div>`;
+  if (COUNTQ.test(q) && SPEC.reports.length)
+    return `<div class="hint steer"><b>For a count, a list or a total</b>, a report answers exactly: ${esc(SPEC.reports.join(", "))}, in <b>Reports</b> below. Recall finds what was said, by meaning.</div>`;
+  return "";
+}
+function memoriesHTML(ms, q, graph) {
+  if (!ms.length) return steerHTML(q) + `<div class="hint">Nothing remembered in ${esc(graph)} yet. A message is remembered only once the membrane and the gates accept it.</div>`;
+  const near = ms.filter(m => m.score >= RELATED), far = ms.filter(m => m.score < RELATED);
+  const groups = [];
+  near.forEach(m => { let g = groups.find(x => x.who === m.memory.sender); if (!g) groups.push(g = { who: m.memory.sender, ms: [] }); g.ms.push(m); });
+  const rows = list => `<table>${list.map(m => `<tr><td class="${m.score >= CLOSE ? "accent" : ""}" title="${m.score.toFixed(3)}">${closeness(m.score)}</td><td>${esc(m.memory.kind)}</td><td>${esc(fieldsText(m.memory.fields))}</td></tr>`).join("")}</table>`;
+  const body = groups.map(g => `<div class="memwho"><b>${esc(g.who)}</b> · ${g.ms.length} ${g.ms.length === 1 ? "memory" : "memories"}, ${closeness(g.ms[0].score)}</div>${rows(g.ms)}`).join("");
+  const farHTML = far.length ? `<details><summary>${far.length} distant ${far.length === 1 ? "memory" : "memories"}, probably not what you meant</summary>${rows(far)}</details>` : "";
+  const head = near.length ? `<div class="hint">What was said closest in meaning to your question, grouped by who said it.</div>` : `<div class="hint"><b>Nothing close to that</b> in ${esc(graph)}. Try other words, or ask about someone by name.</div>`;
+  return steerHTML(q) + head + body + farHTML;
+}
 $("recall").onclick = async () => {
   try {
     const r = await asSender({ type: "recall", graph: $("graph").value, question: $("question").value, k: parseInt($("howmany").value) || 5 });
     if (r.decision === "refused" || r.ok === false) { $("recallout").innerHTML = `<span style="color:var(--refused)">${esc(reason(r))}</span>`; return; }
-    const ms = r.memories || [];
-    $("recallout").innerHTML = (ms.length ? `<div class="hint">${ms.length === 1 ? "The one memory" : "The " + ms.length + " memories"} closest in meaning to your question, closest first. To find one sender, ask about them by name.${SPEC.reports.length ? " For a whole list, run a report in Reports, such as " + esc(SPEC.reports.join(" or ")) + "." : ""}</div>` : `<div class="hint">Nothing remembered here yet. A message is remembered only once the membrane and the gates accept it.</div>`) + `<table>${ms.map(m => `<tr><td class="mono">${m.score.toFixed(3)}</td><td>${esc(m.memory.sender)}</td><td>${esc(m.memory.kind)}</td><td>${esc(fieldsText(m.memory.fields))}</td></tr>`).join("")}</table>`;
+    $("recallout").innerHTML = memoriesHTML(r.memories || [], $("question").value, $("graph").value);
   } catch (e) { $("recallout").textContent = "BraneX could not be reached at " + HOST; }
 };
 

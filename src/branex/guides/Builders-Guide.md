@@ -160,12 +160,14 @@ A message field named `cents`, or ending in `_cents`, holds money the same way. 
 graph: customers
 label: Customers
 description: |
-  One memory for each order a customer places: who, what, and when. Ask it by meaning, such as "who orders rye?". For every customer, run the best-customers report.
+  One memory for each order a customer places, and for each refund they ask for, with its note. Ask it by meaning, such as "who orders rye?" or "anything squashed?". For every customer, run the best-customers report.
 ```
 
 Each graph is a semantic memory. Agents write to it (`writes:` and `remember`), and a sender with `may recall` asks it in plain words. Memories are found by meaning, not by keyword.
 
-**What a memory is.** One `remember` writes one memory. When an agent's wiring says `remember customers`, each message it handles that way is stored in `customers`: who sent it, its kind and fields, when, and its *meaning*, as 384 numbers a small language model works out from its words. `recall` works out a question's meaning the same way and answers with the nearest memories first, so "what does ana order?" finds her sourdough without sharing a keyword with it. In the bakery, each Order the counter handles is one memory. In early access a Brane holds up to 300 memories across all its graphs (see "Early access limits").
+**What a memory is.** One `remember` writes one memory. When an agent's wiring says `remember customers`, each message it handles that way is stored in `customers`: who sent it, its kind and fields, when, and its *meaning*, as 384 numbers a small language model works out from its words. `recall` works out a question's meaning the same way and answers with the nearest memories first, so "what does ana order?" finds her sourdough without sharing a keyword with it. In the bakery, each Order and each Refund the counter accepts is one memory.
+
+**What recall answers, and what it doesn't.** Recall finds what was said, by meaning. It shines on words people wrote, like a refund's note or a ticket's subject. It doesn't count, list, add up or look up a price: a report or your constants answer those exactly, and a question that asks for them is pointed there. Each answer says how close it is in words: **close** (0.6 and above), **related** (0.4 to 0.6) or **distant**. Distant memories are left out unless you ask for them (`--all`, or "show distant" on your page), and answers are grouped by who said them. In early access a Brane holds up to 300 memories across all its graphs (see "Early access limits").
 
 ### `## AGENTS`: who does what
 
@@ -600,10 +602,11 @@ branex report my-bakery customer:ana takings
 ```
 
 ```
-0.511  customer:ana   Order    item=sourdough, order=1, qty=2
-0.433  customer:ana   Order    item=croissant, order=2, qty=4
+customer:ana  2 memories, related
+  related  0.511  Order    item=sourdough, order=1, qty=2
+  related  0.433  Order    item=croissant, order=2, qty=4
 
-2 memories from customers, nearest first (journaled as #21)
+2 memories from customers, closest in meaning first (journaled as #21)
 #23  customer:ana   ->   Recall  REFUSED: refused at the membrane: 'customer:ana' holds no mandate to recall customers
 payments  amount  currency
 --------  ------  --------

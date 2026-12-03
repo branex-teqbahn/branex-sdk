@@ -168,7 +168,26 @@ def follow(brane: str, body: dict, each=None) -> list:
         time.sleep(0.25)
 
 
-def cmd_recall(brane: str, sender: str, graph: str, question: str, k: int) -> int:
+RECALL_CLOSE, RECALL_RELATED = 0.6, 0.4
+PRICE_Q = re.compile(r"\b(price|prices|cost|costs|how much)\b", re.I)
+COUNT_Q = re.compile(r"\b(how many|count|list|every|total|totals|sum|average|takings|revenue|all (the|my|our))\b", re.I)
+
+
+def closeness(score: float) -> str:
+    return "close" if score >= RECALL_CLOSE else "related" if score >= RECALL_RELATED else "distant"
+
+
+def recall_steer(question: str, brane: str) -> str:
+    """Recall finds what was said, by meaning. A question that asks for a price, or a count, a list or a total,
+    is pointed to Constants or to a report, which answer exactly."""
+    if PRICE_Q.search(question):
+        return f"Prices aren't memories: branex constants {brane} shows them."
+    if COUNT_Q.search(question):
+        return f"For a count, a list or a total, a report answers exactly: branex report {brane} <sender> <report>."
+    return ""
+
+
+def cmd_recall(brane: str, sender: str, graph: str, question: str, k: int, everything: bool = False) -> int:
     from . import client
     code, body = client.recall(brane, sender, graph, question, k)
     if code != 200:
@@ -179,13 +198,26 @@ def cmd_recall(brane: str, sender: str, graph: str, question: str, k: int) -> in
         print(show(body, brane))
         return 1
     mems = body.get("memories", [])
-    for m in mems:
-        r = m.get("memory", {})
-        from .constants import fields_text, is_money
-        rf = r.get("fields") or {}
-        fields = fields_text(rf, currency_of(brane) if any(is_money(k) for k in rf) else None)
-        print(f"{m.get('score', 0):.3f}  {r.get('sender', ''):<14} {r.get('kind', ''):<8} {fields}")
-    print(f"\n{len(mems)} {'memory' if len(mems) == 1 else 'memories'} from {graph}, nearest first (journaled as #{body.get('seq')})")
+    from .constants import fields_text, is_money
+    steer = recall_steer(question, brane)
+    if steer:
+        print(steer + "\n")
+    near = [m for m in mems if everything or m.get("score", 0) >= RECALL_RELATED]
+    far = len(mems) - len(near)
+    groups = {}
+    for m in near:
+        groups.setdefault(m.get("memory", {}).get("sender", ""), []).append(m)
+    if mems and not near:
+        print(f"Nothing close to that in {graph}. Try other words, or ask about someone by name.")
+    for who, ms in groups.items():
+        print(f"{who}  {len(ms)} {'memory' if len(ms) == 1 else 'memories'}, {closeness(ms[0].get('score', 0))}")
+        for m in ms:
+            r = m.get("memory", {})
+            rf = r.get("fields") or {}
+            fields = fields_text(rf, currency_of(brane) if any(is_money(f) for f in rf) else None)
+            print(f"  {closeness(m.get('score', 0)):<8} {m.get('score', 0):.3f}  {r.get('kind', ''):<8} {fields}")
+    tail = f", {far} distant left out (--all shows them)" if far else ""
+    print(f"\n{len(near)} {'memory' if len(near) == 1 else 'memories'} from {graph}, closest in meaning first{tail} (journaled as #{body.get('seq')})")
     return 0
 
 
@@ -803,6 +835,7 @@ def main(argv=None) -> int:
     rp = sub.add_parser("recall", help="ask a Brane's memory, through its membrane")
     rp.add_argument("brane"); rp.add_argument("sender"); rp.add_argument("graph"); rp.add_argument("question")
     rp.add_argument("-k", type=int, default=5)
+    rp.add_argument("--all", action="store_true", help="show distant memories too")
     rp = sub.add_parser("retire", help="retire a Brane: it stops and is kept, and your key may deploy another")
     rp.add_argument("brane"); rp.add_argument("--yes", action="store_true")
     sub.add_parser("retired", help="the Branes your key has retired, newest first, each one ready to bring back")
@@ -852,7 +885,7 @@ def main(argv=None) -> int:
     if a.cmd == "report":
         return cmd_report(a.brane, a.sender, a.name, a.cap)
     if a.cmd == "recall":
-        return cmd_recall(a.brane, a.sender, a.graph, a.question, a.k)
+        return cmd_recall(a.brane, a.sender, a.graph, a.question, a.k, a.all)
     if a.cmd == "retire":
         return cmd_retire(a.brane, a.yes)
     if a.cmd == "retired":

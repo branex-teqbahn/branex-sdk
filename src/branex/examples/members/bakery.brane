@@ -63,7 +63,7 @@ price.rye: 6.50 USD
 graph: customers
 label: Customers
 description: |
-  One memory for each order a customer places: who, what, and when. Ask it by meaning, such as "who orders rye?". For every customer, run the best-customers report.
+  One memory for each order a customer places, and for each refund they ask for, with its note. Ask it by meaning, such as "who orders rye?" or "anything squashed?". For every customer, run the best-customers report.
 
 graph: menu
 label: Menu
@@ -78,7 +78,7 @@ sends: baker, ledger
 writes: customers
 on Order: keep orders by order, remember customers, send Bake to baker, send Paid to ledger
 gate Order: new-order, owner = orders[order].sender
-on Refund: keep refunds by order
+on Refund: keep refunds by order, remember customers
 gate Refund: refund-own-order, owner = orders[order].sender
 figure Bake.price_cents: price-of, price = constants.price[item]
 figure Paid.cents: order-total, price_cents = constants.price[item]
