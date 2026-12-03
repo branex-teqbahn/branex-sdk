@@ -283,8 +283,8 @@ SPEC.graphs.forEach(g => $("graph").insertAdjacentHTML("beforeend", `<option>${e
 // Recall finds what was said, by meaning. It doesn't count, list, add up or look up a price: a question that asks for
 // those is steered to a report or to Constants. Closeness is said in words (close, related, distant), the distant are
 // tucked away, and memories are grouped by who sent them.
-const CLOSE = 0.6, RELATED = 0.4, STANDS_OUT = 0.12;
-const closeness = s => s >= CLOSE ? "close" : s >= RELATED ? "related" : "distant";
+// What a score means depends on the memory model, so the host says, with every recall. These are today's otherwise.
+const CUT = { close: 0.6, related: 0.4, stands_out: 0.12 };
 const PRICEQ = /\b(price|prices|cost|costs|how much)\b/i;
 const COUNTQ = /\b(how many|count|list|every|total|totals|sum|average|takings|revenue|all (the|my|our))\b/i;
 function steerHTML(q) {
@@ -294,27 +294,30 @@ function steerHTML(q) {
     return `<div class="hint steer"><b>For a count, a list or a total</b>, a report answers exactly: ${esc(SPEC.reports.join(", "))}, in <b>Reports</b> below. Recall finds what was said, by meaning.</div>`;
   return "";
 }
-function memoriesHTML(ms, q, graph) {
-  if (!ms.length) return steerHTML(q) + `<div class="hint">Nothing remembered in ${esc(graph)} yet. A message is remembered only once the membrane and the gates accept it.</div>`;
+function memoriesHTML(ms, q, graph, cut, ready) {
+  const c = Object.assign({}, CUT, cut || {});
+  const closeness = s => s >= c.close ? "close" : s >= c.related ? "related" : "distant";
+  const readyHTML = ready ? `<div class="hint">${esc(graph)} is still being read by its memory model: ${ready.memories} of ${ready.of} memories ready, so some may not show yet. Ask again in a moment.</div>` : "";
+  if (!ms.length) return steerHTML(q) + (readyHTML || `<div class="hint">Nothing remembered in ${esc(graph)} yet. A message is remembered only once the membrane and the gates accept it.</div>`);
   // a score is a scale, not a verdict: when nothing is related but one memory clearly stands out from the rest, it is
   // shown as the best match, though not close (a short note beside other fields scores lower than its meaning deserves)
-  let near = ms.filter(m => m.score >= RELATED);
-  const lone = !near.length && ms.length && (ms.length === 1 || ms[0].score - ms[1].score >= STANDS_OUT) ? ms[0] : null;
+  let near = ms.filter(m => m.score >= c.related);
+  const lone = !near.length && ms.length && (ms.length === 1 || ms[0].score - ms[1].score >= c.stands_out) ? ms[0] : null;
   if (lone) near = [lone];
   const far = ms.filter(m => !near.includes(m));
   const groups = [];
   near.forEach(m => { let g = groups.find(x => x.who === m.memory.sender); if (!g) groups.push(g = { who: m.memory.sender, ms: [] }); g.ms.push(m); });
-  const rows = list => `<table>${list.map(m => `<tr><td class="${m.score >= CLOSE ? "accent" : ""}" title="${m.score.toFixed(3)}">${m === lone ? "best match" : closeness(m.score)}</td><td>${esc(m.memory.kind)}</td><td>${esc(fieldsText(m.memory.fields))}</td></tr>`).join("")}</table>`;
+  const rows = list => `<table>${list.map(m => `<tr><td class="${m.score >= c.close ? "accent" : ""}" title="${m.score.toFixed(3)}">${m === lone ? "best match" : closeness(m.score)}</td><td>${esc(m.memory.kind)}</td><td>${esc(fieldsText(m.memory.fields))}</td></tr>`).join("")}</table>`;
   const body = groups.map(g => `<div class="memwho"><b>${esc(g.who)}</b> · ${g.ms.length} ${g.ms.length === 1 ? "memory" : "memories"}, ${lone ? "the best match, though not close" : closeness(g.ms[0].score)}</div>${rows(g.ms)}`).join("");
   const farHTML = far.length ? `<details><summary>${far.length} distant ${far.length === 1 ? "memory" : "memories"}, probably not what you meant</summary>${rows(far)}</details>` : "";
   const head = near.length ? `<div class="hint">What was said closest in meaning to your question, grouped by who said it.</div>` : `<div class="hint"><b>Nothing close to that</b> in ${esc(graph)}. Try other words, or ask about someone by name.</div>`;
-  return steerHTML(q) + head + body + farHTML;
+  return steerHTML(q) + readyHTML + head + body + farHTML;
 }
 $("recall").onclick = async () => {
   try {
     const r = await asSender({ type: "recall", graph: $("graph").value, question: $("question").value, k: parseInt($("howmany").value) || 5 });
     if (r.decision === "refused" || r.ok === false) { $("recallout").innerHTML = `<span style="color:var(--refused)">${esc(reason(r))}</span>`; return; }
-    $("recallout").innerHTML = memoriesHTML(r.memories || [], $("question").value, $("graph").value);
+    $("recallout").innerHTML = memoriesHTML(r.memories || [], $("question").value, $("graph").value, r.cutoffs, r.ready);
   } catch (e) { $("recallout").textContent = "BraneX could not be reached at " + HOST; }
 };
 

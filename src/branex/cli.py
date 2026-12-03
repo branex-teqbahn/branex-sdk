@@ -173,8 +173,17 @@ PRICE_Q = re.compile(r"\b(price|prices|cost|costs|how much)\b", re.I)
 COUNT_Q = re.compile(r"\b(how many|count|list|every|total|totals|sum|average|takings|revenue|all (the|my|our))\b", re.I)
 
 
-def closeness(score: float) -> str:
-    return "close" if score >= RECALL_CLOSE else "related" if score >= RECALL_RELATED else "distant"
+def cutoffs(body: dict) -> tuple:
+    """What a score means depends on the memory model, so the host says, with every recall. Today's values otherwise."""
+    c = body.get("cutoffs") or {}
+    try:
+        return float(c.get("close", RECALL_CLOSE)), float(c.get("related", RECALL_RELATED)), float(c.get("stands_out", RECALL_STANDS_OUT))
+    except (TypeError, ValueError):
+        return RECALL_CLOSE, RECALL_RELATED, RECALL_STANDS_OUT
+
+
+def closeness(score: float, close: float = RECALL_CLOSE, related: float = RECALL_RELATED) -> str:
+    return "close" if score >= close else "related" if score >= related else "distant"
 
 
 def recall_steer(question: str, brane: str) -> str:
@@ -198,13 +207,18 @@ def cmd_recall(brane: str, sender: str, graph: str, question: str, k: int, every
         print(show(body, brane))
         return 1
     mems = body.get("memories", [])
+    close, related, stands_out = cutoffs(body)
     from .constants import fields_text, is_money
     steer = recall_steer(question, brane)
     if steer:
         print(steer + "\n")
-    near = [m for m in mems if everything or m.get("score", 0) >= RECALL_RELATED]
+    ready = body.get("ready")
+    if ready:
+        print(f"{graph} is still being read by its memory model: {ready.get('memories')} of {ready.get('of')} memories ready, "
+              "so some may not show yet. Ask again in a moment.\n")
+    near = [m for m in mems if everything or m.get("score", 0) >= related]
     # a score is a scale, not a verdict: with nothing related, one memory clearly ahead of the rest is the best match
-    lone = (not near and mems and (len(mems) == 1 or mems[0].get("score", 0) - mems[1].get("score", 0) >= RECALL_STANDS_OUT))
+    lone = (not near and mems and (len(mems) == 1 or mems[0].get("score", 0) - mems[1].get("score", 0) >= stands_out))
     if lone:
         near = mems[:1]
     far = len(mems) - len(near)
@@ -216,12 +230,12 @@ def cmd_recall(brane: str, sender: str, graph: str, question: str, k: int, every
     if lone:
         print(f"Nothing close to that in {graph}, but one memory stands out from the rest:")
     for who, ms in groups.items():
-        print(f"{who}  {len(ms)} {'memory' if len(ms) == 1 else 'memories'}, {'the best match, though not close' if lone else closeness(ms[0].get('score', 0))}")
+        print(f"{who}  {len(ms)} {'memory' if len(ms) == 1 else 'memories'}, {'the best match, though not close' if lone else closeness(ms[0].get('score', 0), close, related)}")
         for m in ms:
             r = m.get("memory", {})
             rf = r.get("fields") or {}
             fields = fields_text(rf, currency_of(brane) if any(is_money(f) for f in rf) else None)
-            word = "best" if lone else closeness(m.get("score", 0))
+            word = "best" if lone else closeness(m.get("score", 0), close, related)
             print(f"  {word:<8} {m.get('score', 0):.3f}  {r.get('kind', ''):<8} {fields}")
     tail = f", {far} distant left out (--all shows them)" if far else ""
     print(f"\n{len(near)} {'memory' if len(near) == 1 else 'memories'} from {graph}, closest in meaning first{tail} (journaled as #{body.get('seq')})")

@@ -17,9 +17,10 @@ MEMS = [
 ]
 
 
-def recall(question, *extra, mems=MEMS):
+def recall(question, *extra, mems=MEMS, more=None):
     out = io.StringIO()
-    with mock.patch.object(client, "recall", return_value=(200, {"decision": "accepted", "seq": 9, "memories": mems})), redirect_stdout(out):
+    body = {"decision": "accepted", "seq": 9, "memories": mems, **(more or {})}
+    with mock.patch.object(client, "recall", return_value=(200, body)), redirect_stdout(out):
         main(["recall", "my-bakery", "owner", "customers", question, *extra])
     return out.getvalue()
 
@@ -55,8 +56,28 @@ class TestRecall(unittest.TestCase):
 
     def test_the_page_does_the_same(self):
         page = (Path(__file__).resolve().parent.parent / "src" / "branex" / "ui_template.html").read_text(encoding="utf-8")
-        for piece in ("function memoriesHTML(", "const CLOSE = 0.6, RELATED = 0.4", "Nothing close to that", "Prices aren’t memories", "distant ${far.length === 1"):
+        for piece in ("function memoriesHTML(", "const CUT = { close: 0.6, related: 0.4, stands_out: 0.12 }", "r.cutoffs, r.ready",
+                      "still being read by its memory model", "Nothing close to that", "Prices aren’t memories", "distant ${far.length === 1"):
             self.assertIn(piece, page)
+
+    def test_the_hosts_own_cutoffs_are_used(self):
+        """A memory model scores on its own scale: the host sends what its scores mean, and recall reads them by it."""
+        gemma = {"cutoffs": {"close": 0.40, "related": 0.27, "stands_out": 0.06}, "memory_model": "google/embeddinggemma-300m"}
+        mems = [{"score": 0.452, "memory": {"sender": "customer:ben", "kind": "Refund", "fields": {"note": "Two were squashed in the box.", "order": 2}}},
+                {"score": 0.301, "memory": {"sender": "customer:cy", "kind": "Refund", "fields": {"note": "Refund me instead.", "order": 1}}},
+                {"score": 0.201, "memory": {"sender": "customer:ana", "kind": "Order", "fields": {"item": "rye", "order": 7, "qty": 2}}}]
+        out = recall("anything squashed?", mems=mems, more=gemma)
+        self.assertIn("customer:ben  1 memory, close", out)
+        self.assertIn("customer:cy  1 memory, related", out)
+        self.assertNotIn("customer:ana", out)
+        today = recall("anything squashed?", mems=mems)                                  # today's scale, without them
+        self.assertIn("customer:ben  1 memory, related", today)
+        self.assertNotIn("customer:cy", today)
+
+    def test_a_memory_still_being_read_says_so(self):
+        out = recall("anything squashed?", more={"ready": {"memories": 32, "of": 70}})
+        self.assertIn("still being read by its memory model: 32 of 70 memories ready", out)
+        self.assertNotIn("still being read", recall("anything squashed?"))
 
     def test_the_bakery_remembers_refund_notes(self):
         here = Path(__file__).resolve().parent.parent / "src" / "branex" / "examples"
