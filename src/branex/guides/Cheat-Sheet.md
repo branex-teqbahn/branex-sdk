@@ -109,18 +109,52 @@ branex report anas-bakery owner best-customers
 branex report anas-bakery owner takings
 ```
 
-**To find what was said, recall it, by meaning:**
+**To find what was said, recall it, by meaning.** First give it more to remember: `simulate` plays the story that came with the bakery, a morning of orders and refunds from ten customers (step 10 says more).
 
 ```bash
+branex simulate anas-bakery/anas-bakery.brane
 branex recall anas-bakery owner customers "who orders baguettes?"
+branex recall anas-bakery owner customers "anything squashed?"
+branex recall anas-bakery owner customers "who mentioned their dog?"
 ```
 
 ```
-customer:eli  3 memories, close
-  close    0.719  Order    item=baguette, order=14, qty=2
+customer:eli  1 memory, related
+  related  0.568  Order    item=baguette, order=5, qty=2
+
+1 memory from customers, closest in meaning first, 4 distant left out (--all shows them) (journaled as #82)
 ```
 
-Each answer says how close it is: **close**, **related** or **distant**. Distant ones are left out (`--all` shows them). If nothing is close but one answer clearly stands out, it is shown as the best match. Recall doesn't count, list, add up or look up prices, and it says so when you ask it to.
+```
+Nothing close to that in customers, but one memory stands out from the rest:
+customer:ben  1 memory, the best match, though not close
+  best     0.390  Refund   note=Two were squashed in the box., order=2
+
+1 memory from customers, closest in meaning first, 4 distant left out (--all shows them) (journaled as #83)
+```
+
+```
+Nothing close to that in customers. Try other words, or ask about someone by name.
+
+0 memories from customers, closest in meaning first, 5 distant left out (--all shows them) (journaled as #84)
+```
+
+Each answer is judged against the rest of its memory and says how close it is: **close**, **related** or **distant**. Every memory in a bakery is an order, so being an order isn't enough to count: the croissant orders are left out of the baguette question. Distant ones are left out (`--all` shows them). If nothing is related but one answer clearly stands out, it is shown as the best match, and a question nothing answers gets "Nothing close to that".
+
+Ask in your own language. The memories are in English; the question needn't be:
+
+```bash
+branex recall anas-bakery owner customers "¿quién pidió que le devolvieran el dinero?"
+```
+
+```
+customer:ben  1 memory, related
+  related  0.312  Refund   note=Two were squashed in the box., order=2
+
+1 memory from customers, closest in meaning first, 4 distant left out (--all shows them) (journaled as #86)
+```
+
+Recall doesn't count, list, add up or look up prices, and it says so when you ask it to.
 
 ## 10. From the Library
 
