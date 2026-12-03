@@ -706,12 +706,15 @@ def cmd_check(path: str) -> int:
     return 0
 
 
+COPY_SCRIPT = 'function addCopyButtons(root) {\n  root.querySelectorAll("pre").forEach(pre => {\n    if (pre.parentNode.classList && pre.parentNode.classList.contains("codewrap")) return;\n    const wrap = document.createElement("div"); wrap.className = "codewrap";\n    pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);\n    const b = document.createElement("button"); b.type = "button"; b.className = "copy"; b.textContent = "Copy";\n    b.setAttribute("aria-label", "Copy this to paste in your terminal");\n    b.onclick = () => {\n      const text = pre.innerText.replace(/\\n+$/, "");\n      const done = () => { b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 1400); };\n      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => old(text, done));\n      else old(text, done);\n    };\n    wrap.appendChild(b);\n  });\n  function old(text, done) { const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";\n    document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) {} t.remove(); }\n}\n'
+
+
 def cmd_docs(out: str) -> int:
     """The guides, as pages on your machine: the same words as on GitHub, readable without it."""
     import re
     from importlib import resources
     from .ui import guide_html
-    names = {"Builders-Guide": "BraneX Builder's Guide", "UI-Guide": "BraneX UI Guide",
+    names = {"Cheat-Sheet": "BraneX cheat sheet", "Builders-Guide": "BraneX Builder's Guide", "UI-Guide": "BraneX UI Guide",
              "Build-Your-UI": "Build your own UI", "Build-With-A-Model": "Building with a model", "Why-BraneX": "Why BraneX"}
     folder = Path(out or "branex-guides")
     folder.mkdir(parents=True, exist_ok=True)
@@ -720,13 +723,14 @@ def cmd_docs(out: str) -> int:
              "pre{background:#fff;border:1px solid #ddd;border-radius:8px;padding:10px;overflow:auto}code{font-family:ui-monospace,Menlo,monospace;font-size:14px}"
              "table{border-collapse:collapse;margin:8px 0}td,th{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}"
              "nav a{margin-right:14px}a{color:#1a7a66}blockquote{margin:10px 0;padding:2px 14px;border-left:3px solid #1a7a66}"
-             "@media (prefers-color-scheme:dark){body{background:#171a18;color:#e6e8e4}pre{background:#202421;border-color:#333}td,th{border-color:#333}a{color:#5cc3a8}}")
+             "@media (prefers-color-scheme:dark){body{background:#171a18;color:#e6e8e4}pre{background:#202421;border-color:#333}td,th{border-color:#333}a{color:#5cc3a8}}"
+             ".codewrap{position:relative}.codewrap .copy{position:absolute;top:6px;right:6px;font-size:12px;padding:2px 10px;border-radius:6px;border:1px solid #c9d6d2;background:#fff;color:#1a7a66;cursor:pointer;opacity:.85}.codewrap .copy:hover{opacity:1}@media (prefers-color-scheme:dark){.codewrap .copy{background:#202421;border-color:#3a443f;color:#5cc3a8}}")
     nav = " ".join(f'<a href="{n}.html">{t}</a>' for n, t in names.items())
     for n, title in names.items():
         md = re.sub(r"\(([\w-]+)\.md(#[\w-]*)?\)", lambda m: f"({m.group(1)}.html{m.group(2) or ''})", g.joinpath(f"{n}.md").read_text(encoding="utf-8"))
         body = guide_html(md).replace(' target="_blank" rel="noopener"', "")
         (folder / f"{n}.html").write_text(f"<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-                                       f"<title>{title}</title><style>{style}</style></head><body><nav>{nav}</nav>{body}</body></html>\n", encoding="utf-8")
+                                       f"<title>{title}</title><style>{style}</style></head><body><nav>{nav}</nav>{body}<script>{COPY_SCRIPT}addCopyButtons(document);</script></body></html>\n", encoding="utf-8")
     print(f"wrote the guides to {folder}/, as pages to read in any browser:")
     for n, title in names.items():
         print(f"  {folder}/{n}.html   {title}")

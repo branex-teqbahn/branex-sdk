@@ -18,7 +18,7 @@ button{background:var(--accent);border-color:var(--accent);color:#fff;cursor:poi
 main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;padding:6px 20px 24px}
 @media (max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:6px 16px 20px}header{padding:16px}}
 .copy{float:right;font-size:12px;padding:2px 10px;margin:-4px 0 0 8px}.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.card h2{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.memwho{margin:10px 0 2px;font-size:14px}.steer{border-left:3px solid var(--accent);padding-left:10px}td.accent{color:var(--accent);font-weight:600}details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:8px}input.locked{background:transparent;border-color:transparent;cursor:default}#cy{height:400px;border-radius:8px}@media (max-width:600px){#cy{height:320px}}.span{grid-column:1/-1}.stack{display:grid;gap:14px;align-content:start}
+.memwho{margin:10px 0 2px;font-size:14px}.steer{border-left:3px solid var(--accent);padding-left:10px}td.accent{color:var(--accent);font-weight:600}details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:8px}.codewrap{position:relative}.codewrap .copy{position:absolute;top:6px;right:6px;font-size:12px;padding:2px 10px;border-radius:6px;border:1px solid #c9d6d2;background:#fff;color:#1a7a66;cursor:pointer;opacity:.85}.codewrap .copy:hover{opacity:1}@media (prefers-color-scheme:dark){.codewrap .copy{background:#202421;border-color:#3a443f;color:#5cc3a8}}input.locked{background:transparent;border-color:transparent;cursor:default}#cy{height:400px;border-radius:8px}@media (max-width:600px){#cy{height:320px}}.span{grid-column:1/-1}.stack{display:grid;gap:14px;align-content:start}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.row>*{flex:1 1 140px}.row button{flex:0 0 auto}.row>.fl{flex:0 0 96px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}input[readonly]{background:var(--bg);color:var(--muted);cursor:default}
 .out{margin-top:6px;font-size:13px;color:var(--muted);min-height:1.2em;overflow-wrap:anywhere}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}
@@ -146,8 +146,27 @@ $("sender").onblur = e => { if (!e.target.value.trim() && e.target.dataset.was) 
 function showGuide(which) {
   document.querySelectorAll("#guide .tab").forEach(t => t.classList.toggle("on", t.dataset.g === which));
   document.getElementById("guidebody").innerHTML = GUIDES[which];
+  addCopyButtons(document.getElementById("guidebody"));
   document.getElementById("guidebody").scrollTop = 0;
   document.querySelectorAll("#guidebody a[data-guide]").forEach(a => a.onclick = e => { e.preventDefault(); showGuide(a.dataset.guide); });
+}
+function addCopyButtons(root) {
+  root.querySelectorAll("pre").forEach(pre => {
+    if (pre.parentNode.classList && pre.parentNode.classList.contains("codewrap")) return;
+    const wrap = document.createElement("div"); wrap.className = "codewrap";
+    pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+    const b = document.createElement("button"); b.type = "button"; b.className = "copy"; b.textContent = "Copy";
+    b.setAttribute("aria-label", "Copy this to paste in your terminal");
+    b.onclick = () => {
+      const text = pre.innerText.replace(/\n+$/, "");
+      const done = () => { b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 1400); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => old(text, done));
+      else old(text, done);
+    };
+    wrap.appendChild(b);
+  });
+  function old(text, done) { const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) {} t.remove(); }
 }
 const guideOpen = on => { document.getElementById("guide").classList.toggle("open", on); document.body.classList.toggle("guiding", on); setTimeout(() => { try { fitAll(); } catch (e) {} }, 60); };
 document.getElementById("openguide").onclick = () => { guideOpen(true); showGuide("ui"); };

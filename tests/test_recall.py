@@ -66,3 +66,41 @@ class TestRecall(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestCheatSheet(unittest.TestCase):
+    def test_the_cheat_sheet_ships_and_branex_docs_writes_it_first(self):
+        import tempfile
+        here = Path(__file__).resolve().parent.parent
+        sheet = (here / "src" / "branex" / "guides" / "Cheat-Sheet.md").read_text(encoding="utf-8")
+        for step in ("## 1. Install", "## 3. Early access", "## 6. Its page", "## 9. Ask it", "## 11. Your room", "## When something goes wrong"):
+            self.assertIn(step, sheet)
+        self.assertIn("Cheat-Sheet.md", (here / "README.md").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as d, redirect_stdout(io.StringIO()) as out:
+            main(["docs", "--out", d])
+            page = (Path(d) / "Cheat-Sheet.html").read_text(encoding="utf-8")
+        self.assertIn("UI-Guide.html", page)                               # its links work offline too
+        self.assertLess(out.getvalue().index("Cheat-Sheet"), out.getvalue().index("Builders-Guide"))
+
+
+class TestCommandBlocks(unittest.TestCase):
+    def test_no_command_block_holds_a_comment_or_an_angle_placeholder(self):
+        # zsh on a Mac reads a pasted "# comment" as more words for the command, and "<you>" as a redirect
+        import re
+        here = Path(__file__).resolve().parent.parent
+        files = [here / "README.md", here / "AGENTS.md"] + sorted((here / "src" / "branex" / "guides").glob("*.md"))
+        bad = []
+        for f in files:
+            inside, lang = False, ""
+            for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+                if line.startswith("```"):
+                    inside, lang = not inside, line[3:].strip()
+                    continue
+                if inside and lang in ("bash", "sh", "shell", "zsh") and (re.search(r"\s#\s", line) or re.search(r"<[A-Za-z_]+>", line)):
+                    bad.append(f"{f.name}:{n}: {line}")
+        self.assertEqual(bad, [])
+
+    def test_guide_pages_and_the_drawer_have_copy_buttons(self):
+        here = Path(__file__).resolve().parent.parent / "src" / "branex"
+        self.assertIn('addCopyButtons(document.getElementById("guidebody"))', (here / "ui_template.html").read_text(encoding="utf-8"))
+        self.assertIn("addCopyButtons(document)", (here / "cli.py").read_text(encoding="utf-8"))

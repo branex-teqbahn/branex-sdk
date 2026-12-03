@@ -14,6 +14,36 @@
 
 <p align="center"><img src="docs/img/flow.svg" width="900" alt="An order from customer:ana crosses the membrane and flows through counter, baker, courier and ledger, with the price worked out by a rule. A stranger's refund is refused at the membrane, unread. Every step lands in the journal."></p>
 
+## Start here
+
+**1. Install**, on macOS or Linux:
+
+```bash
+python3 -m venv ~/.branex-venv && source ~/.branex-venv/bin/activate
+pip install https://github.com/branex-teqbahn/branex-sdk/archive/refs/heads/main.zip
+```
+
+On Windows: `py -m pip install https://github.com/branex-teqbahn/branex-sdk/archive/refs/heads/main.zip`
+
+**2. Your key.** Use your own name in place of ana:
+
+```bash
+branex key new --name ana
+```
+
+It prints one line. Paste it into an [early-access issue](../../issues/new?template=early-access.md), and within a minute your key is added.
+
+**3. Your first Brane.** Its page opens in your browser with your key in it. Press **Play its story**:
+
+```bash
+branex new "Ana's Bakery" --from bakery
+branex check anas-bakery/anas-bakery.brane
+branex deploy anas-bakery/anas-bakery.brane
+branex ui anas-bakery/anas-bakery.brane
+```
+
+The [Cheat Sheet](src/branex/guides/Cheat-Sheet.md) has every step, in order, with what you should see.
+
 ## It starts with the Message
 
 Most platforms start with servers, routes and schemas, then add security and records afterwards. BraneX starts with the message.
@@ -61,21 +91,12 @@ Twelve archetypes and two examples, each a whole Brane that remembers by meaning
 
 ## Sixty seconds
 
-```bash
-python3 -m venv ~/.branex-venv && source ~/.branex-venv/bin/activate   # macOS, Linux
-pip install https://github.com/branex-teqbahn/branex-sdk/archive/refs/heads/main.zip
-```
-
-On Windows: `py -m pip install https://github.com/branex-teqbahn/branex-sdk/archive/refs/heads/main.zip`
+Once your bakery is deployed (see Start here), send it two messages and read what happened:
 
 ```bash
-branex key new --name ana                      # your key stays on your machine; share the line it prints
-branex new "Ana's Bakery" --from bakery        # a working bakery, made yours
-branex deploy anas-bakery/anas-bakery.brane    # once your key is added: it is alive
 branex send anas-bakery customer:ana Order order=1 item=sourdough qty=2
 branex send anas-bakery stranger Refund order=1 note="give me money"
 branex journal anas-bakery
-branex ui anas-bakery/anas-bakery.brane        # its page opens in your browser, your key already in it
 ```
 
 ```
@@ -97,7 +118,7 @@ BraneX runs on servers with no GPU, on processors nine and fourteen years old. O
 
 1. `branex key new --name <you>` prints one line: your name and your key's fingerprint. The key never leaves your machine except to BraneX's door, over HTTPS.
 2. [Open an early-access issue](../../issues/new?template=early-access.md) with that line.
-3. Once it's added, `branex deploy`.
+3. Within a minute your key is added, named after your GitHub account, and the issue says so and closes. Then `branex deploy`.
 
 Every Builder gets the same room: three Branes per key (retire one, restore it later), 120 calls a minute, and per Brane 300 memories, 2,000 kept rows and 60 decision-model asks an hour. Every limit says so in the journal when you reach it.
 
@@ -105,6 +126,7 @@ Every Builder gets the same room: three Branes per key (retire one, restore it l
 
 | | |
 | --- | --- |
+| [Cheat Sheet](src/branex/guides/Cheat-Sheet.md) | Every step a new Builder takes, in order, with what you should see, and what to do when something goes wrong |
 | [Builder's Guide](src/branex/guides/Builders-Guide.md) | Every part of a spec, every command and every message, by example, with real answers |
 | [UI Guide](src/branex/guides/UI-Guide.md) | The page `branex ui` makes, and a walk through the bakery |
 | [Why BraneX](src/branex/guides/Why-BraneX.md) | The Theorem in four steps, the five concerns kept apart, what you build and what BraneX keeps |

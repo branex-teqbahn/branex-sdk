@@ -8,17 +8,19 @@ You can build a working Brane without a person in the loop. Everything is plain 
 
 ## The loop
 
-```bash
-branex library                           # twelve archetypes to start from
-branex new "<Name>" --from help-desk     # the nearest archetype, made yours; or no --from, for a one-agent starter
-branex check <folder>/<name>.brane       # local; exit code 0 means ok
-branex deploy <folder>/<name>.brane      # needs a Builder's key: BRANEX_KEY, or ~/.branex/key
-branex simulate <folder>/<name>.brane   # play dataset.json: each step, what the Brane did, and why
-branex send <brane_id> <sender> <Kind> field=value ...
-branex journal <brane_id>                # read what happened; refusals carry their reason
-branex insight --days 1                  # hints: what was refused, how often, and the likely fix
-branex export <brane_id>                 # the whole journal, the system of record, on your machine
-```
+| Command | What it does |
+| --- | --- |
+| `branex library` | Twelve archetypes to start from |
+| `branex new "<Name>" --from help-desk` | The nearest archetype, made yours; without `--from`, a one-agent starter |
+| `branex check <folder>/<name>.brane` | Checks on this machine; exit code 0 means ok |
+| `branex deploy <folder>/<name>.brane` | Needs a Builder's key: `BRANEX_KEY`, or `~/.branex/key` |
+| `branex simulate <folder>/<name>.brane` | Plays `dataset.json`: each step, what the Brane did, and why |
+| `branex send <brane_id> <sender> <Kind> field=value ...` | One message through the door |
+| `branex journal <brane_id>` | What happened; refusals carry their reason |
+| `branex insight --days 1` | Hints: what was refused, how often, and the likely fix |
+| `branex export <brane_id>` | The whole journal, the system of record, on your machine |
+
+The `<…>` parts are yours to fill in: never type the angle brackets themselves.
 
 1. Write or change the spec.
 2. Run `branex check` until it says `ok`. Each problem is `line N: reason`, and every rule's tests run here too. Fix that line; don't guess elsewhere.

@@ -91,14 +91,14 @@ Pick the archetype nearest your idea with `branex library`. The model learns the
 
 Claude Code, Cursor, Codex, Aider and the rest can build a Brane without you in the loop. Point them at [`AGENTS.md`](AGENTS.md), and give them this loop:
 
-```bash
-branex library                       # pick the nearest archetype
-branex new "<Name>" --from <archetype>
-branex check <folder>/<name>.brane   # until ok: each problem is line N: reason, and failing rule tests are named
-branex deploy <folder>/<name>.brane
-branex send <brane> <sender> <Kind> field=value ...    # the acceptance test, message by message
-branex journal <brane>               # every proposal, decision and refusal, with its reason
-```
+| Step | Command | What comes back |
+| --- | --- | --- |
+| 1 | `branex library` | The archetypes; pick the nearest |
+| 2 | `branex new "<Name>" --from <archetype>` | A working Brane, made yours |
+| 3 | `branex check <folder>/<name>.brane` | Until ok: each problem is `line N: reason`, and failing rule tests are named |
+| 4 | `branex deploy <folder>/<name>.brane` | Alive, with every rule's tests run again |
+| 5 | `branex send <brane> <sender> <Kind> field=value ...` | The acceptance test, message by message |
+| 6 | `branex journal <brane>` | Every proposal, decision and refusal, with its reason |
 
 Everything the agent needs comes back as text with a reason. Nothing in the loop needs a browser or a person to read a screen.
 
