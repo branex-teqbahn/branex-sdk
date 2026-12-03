@@ -354,7 +354,7 @@ Your Brane keeps its books as tables, made from the spec. You write no schema:
 | Table | Holds |
 | --- | --- |
 | `messages` | Every message: `seq`, `at`, `sender`, `receiver`, `kind`, `decision`, `reason`, `fields` (JSON) |
-| `"Order"`, `"Paid"`, … | One per message kind: the accepted ones, with `seq`, `at`, `sender` and one typed column per field. Quote the name |
+| `"Order"`, `"Paid"`, … | One per message kind: every one the membrane let in, with `seq`, `at`, `sender` and one typed column per field. Quote the name. A gate can still refuse one after that, so for what your Brane took on, read its kept tables |
 | `counter_orders`, … | One per kept table (`<agent>_<table>`), as it stands now: its fields and `sender`. A table that two kinds keep has both kinds' fields; each row holds the fields of the message that last wrote it |
 | `constants` | Your constants as they stand now: `name`, `value`, `kind`, `amount`, `minor`, `unit`, and `scale` (100 for USD) to turn minor units into amounts |
 
@@ -367,7 +367,7 @@ customer:*   may report  my-orders
 
 report: my-orders
 sql: |
-  SELECT "order", item, qty FROM "Order" WHERE sender = {me} ORDER BY "order"
+  SELECT "order", item, qty FROM counter_orders WHERE sender = {me} ORDER BY "order"
 ```
 
 BraneX puts in the sender of the session: for a member, the one their sign-in token made; with your key, the sender you name. Nothing sent can change it, so Sam's `my-orders` is only ever Sam's. Write `{me}` without quotes, since BraneX quotes it. A sender holding characters a sender name may not, such as a quote, is refused for a `{me}` report, and the refusal is journaled. This is how a Business's Customers see their own orders, visits or tickets without seeing anyone else's.

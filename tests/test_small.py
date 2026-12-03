@@ -60,5 +60,23 @@ class TestSmall(unittest.TestCase):
             never.assert_not_called()
 
 
+class TestReportsReadWhatWasKept(unittest.TestCase):
+    def test_no_start_reports_on_a_kind_a_gate_can_refuse(self):
+        """A kind's table holds what the membrane let in, a gate's refusals too: a report on it would count them."""
+        import re
+        from importlib import resources
+        root = Path(str(resources.files("branex")))
+        seen = 0
+        for f in sorted(list(root.glob("library/*/*.brane")) + list(root.glob("examples/*/*.brane"))):
+            s = f.read_text(encoding="utf-8")
+            gated = set(re.findall(r"^gate (\w+):", s, re.M))
+            reports = s.split("## REPORTS", 1)[1].split("\n## ", 1)[0] if "## REPORTS" in s else ""
+            for name, sql in re.findall(r"report: (\S+)\nsql: \|\n((?:  .*\n)+)", reports):
+                seen += 1
+                read = set(re.findall(r'"([A-Z]\w*)"', sql)) & gated
+                self.assertFalse(read, f"{f.parent.name} {name} reads {read}: read the kept table instead")
+        self.assertGreater(seen, 20)
+
+
 if __name__ == "__main__":
     unittest.main()

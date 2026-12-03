@@ -116,7 +116,7 @@ file: rules/price-of.json
 report: sales-by-item
 sql: |
   SELECT item, count(*) AS orders, sum(qty) AS pieces
-  FROM "Order" GROUP BY item ORDER BY pieces DESC
+  FROM counter_orders GROUP BY item ORDER BY pieces DESC
 
 report: takings
 sql: |
@@ -125,8 +125,11 @@ sql: |
 
 report: best-customers
 sql: |
-  SELECT sender AS customer, count(*) AS orders, sum(qty) AS pieces
-  FROM "Order" GROUP BY sender ORDER BY orders DESC, pieces DESC
+  SELECT o.sender AS customer, count(*) AS orders, sum(o.qty) AS pieces,
+         coalesce(sum(p.cents), 0) / any_value(c.scale) AS paid, any_value(c.unit) AS currency
+  FROM counter_orders o LEFT JOIN ledger_payments p ON p."order" = o."order"
+  CROSS JOIN (SELECT scale, unit FROM constants WHERE name = 'currency') c
+  GROUP BY o.sender ORDER BY paid DESC, orders DESC, pieces DESC
 
 ## NOTES
 note: owner_is_sender
