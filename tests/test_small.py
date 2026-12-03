@@ -62,7 +62,7 @@ class TestSmall(unittest.TestCase):
 
 class TestReportsReadWhatWasKept(unittest.TestCase):
     def test_no_start_reports_on_a_kind_a_gate_can_refuse(self):
-        """A kind's table holds what the membrane let in, a gate's refusals too: a report on it would count them."""
+        """The starts report from their kept tables: what each agent took on, as it stands now, so a refusal never counts."""
         import re
         from importlib import resources
         root = Path(str(resources.files("branex")))

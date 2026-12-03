@@ -353,8 +353,8 @@ Your Brane keeps its books as tables, made from the spec. You write no schema:
 
 | Table | Holds |
 | --- | --- |
-| `messages` | Every message: `seq`, `at`, `sender`, `receiver`, `kind`, `decision`, `reason`, `fields` (JSON) |
-| `"Order"`, `"Paid"`, … | One per message kind: every one the membrane let in, with `seq`, `at`, `sender` and one typed column per field. Quote the name. A gate can still refuse one after that, so for what your Brane took on, read its kept tables |
+| `messages` | Every message: `seq`, `at`, `sender`, `receiver`, `kind`, `decision`, `reason`, `fields` (JSON), and on a refusal or a hold, `about`: the `seq` of the message it is about |
+| `"Order"`, `"Paid"`, … | One per message kind: the ones your Brane took on, with `seq`, `at`, `sender` and one typed column per field. A message a gate refused, or held because the decision model gave no answer, is left out. Quote the name |
 | `counter_orders`, … | One per kept table (`<agent>_<table>`), as it stands now: its fields and `sender`. A table that two kinds keep has both kinds' fields; each row holds the fields of the message that last wrote it |
 | `constants` | Your constants as they stand now: `name`, `value`, `kind`, `amount`, `minor`, `unit`, and `scale` (100 for USD) to turn minor units into amounts |
 
