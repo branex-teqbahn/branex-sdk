@@ -296,19 +296,23 @@ function steerHTML(q) {
 }
 function memoriesHTML(ms, q, graph, cut, ready) {
   const c = Object.assign({}, CUT, cut || {});
-  const closeness = s => s >= c.close ? "close" : s >= c.related ? "related" : "distant";
+  // the host judges each answer against its own graph, by the rule measured for its memory model; an older host sends
+  // scores alone, judged here as they always were
+  const judged = ms.length && ms.every(m => m.closeness);
+  const closeness = m => judged ? m.closeness : m.score >= c.close ? "close" : m.score >= c.related ? "related" : "distant";
   const readyHTML = ready ? `<div class="hint">${esc(graph)} is still being read by its memory model: ${ready.memories} of ${ready.of} memories ready, so some may not show yet. Ask again in a moment.</div>` : "";
   if (!ms.length) return steerHTML(q) + (readyHTML || `<div class="hint">Nothing remembered in ${esc(graph)} yet. A message is remembered only once the membrane and the gates accept it.</div>`);
   // a score is a scale, not a verdict: when nothing is related but one memory clearly stands out from the rest, it is
   // shown as the best match, though not close (a short note beside other fields scores lower than its meaning deserves)
-  let near = ms.filter(m => m.score >= c.related);
-  const lone = !near.length && ms.length && (ms.length === 1 || ms[0].score - ms[1].score >= c.stands_out) ? ms[0] : null;
+  let near = ms.filter(m => closeness(m) === "close" || closeness(m) === "related");
+  const lone = judged ? (ms[0].closeness === "best" ? ms[0] : null)
+    : (!near.length && ms.length && (ms.length === 1 || ms[0].score - ms[1].score >= c.stands_out) ? ms[0] : null);
   if (lone) near = [lone];
   const far = ms.filter(m => !near.includes(m));
   const groups = [];
   near.forEach(m => { let g = groups.find(x => x.who === m.memory.sender); if (!g) groups.push(g = { who: m.memory.sender, ms: [] }); g.ms.push(m); });
-  const rows = list => `<table>${list.map(m => `<tr><td class="${m.score >= c.close ? "accent" : ""}" title="${m.score.toFixed(3)}">${m === lone ? "best match" : closeness(m.score)}</td><td>${esc(m.memory.kind)}</td><td>${esc(fieldsText(m.memory.fields))}</td></tr>`).join("")}</table>`;
-  const body = groups.map(g => `<div class="memwho"><b>${esc(g.who)}</b> · ${g.ms.length} ${g.ms.length === 1 ? "memory" : "memories"}, ${lone ? "the best match, though not close" : closeness(g.ms[0].score)}</div>${rows(g.ms)}`).join("");
+  const rows = list => `<table>${list.map(m => `<tr><td class="${closeness(m) === "close" ? "accent" : ""}" title="${m.score.toFixed(3)}">${m === lone ? "best match" : closeness(m)}</td><td>${esc(m.memory.kind)}</td><td>${esc(fieldsText(m.memory.fields))}</td></tr>`).join("")}</table>`;
+  const body = groups.map(g => `<div class="memwho"><b>${esc(g.who)}</b> · ${g.ms.length} ${g.ms.length === 1 ? "memory" : "memories"}, ${lone ? "the best match, though not close" : closeness(g.ms[0])}</div>${rows(g.ms)}`).join("");
   const farHTML = far.length ? `<details><summary>${far.length} distant ${far.length === 1 ? "memory" : "memories"}, probably not what you meant</summary>${rows(far)}</details>` : "";
   const head = near.length ? `<div class="hint">What was said closest in meaning to your question, grouped by who said it.</div>` : `<div class="hint"><b>Nothing close to that</b> in ${esc(graph)}. Try other words, or ask about someone by name.</div>`;
   return steerHTML(q) + readyHTML + head + body + farHTML;

@@ -216,11 +216,19 @@ def cmd_recall(brane: str, sender: str, graph: str, question: str, k: int, every
     if ready:
         print(f"{graph} is still being read by its memory model: {ready.get('memories')} of {ready.get('of')} memories ready, "
               "so some may not show yet. Ask again in a moment.\n")
-    near = [m for m in mems if everything or m.get("score", 0) >= related]
-    # a score is a scale, not a verdict: with nothing related, one memory clearly ahead of the rest is the best match
-    lone = (not near and mems and (len(mems) == 1 or mems[0].get("score", 0) - mems[1].get("score", 0) >= stands_out))
-    if lone:
-        near = mems[:1]
+    judged = bool(mems) and all("closeness" in m for m in mems)
+    if judged:
+        # the host judges each answer against its own graph, by the rule measured for its memory model
+        word_of = lambda m: m["closeness"]
+        lone = mems[0]["closeness"] == "best"
+        near = [m for m in mems if everything or m["closeness"] != "distant"]
+    else:
+        # an older host: a score is a scale, not a verdict. With nothing related, one memory clearly ahead is the best match
+        word_of = lambda m: closeness(m.get("score", 0), close, related)
+        near = [m for m in mems if everything or m.get("score", 0) >= related]
+        lone = bool(not near and mems and (len(mems) == 1 or mems[0].get("score", 0) - mems[1].get("score", 0) >= stands_out))
+        if lone:
+            near = mems[:1]
     far = len(mems) - len(near)
     groups = {}
     for m in near:
@@ -230,12 +238,12 @@ def cmd_recall(brane: str, sender: str, graph: str, question: str, k: int, every
     if lone:
         print(f"Nothing close to that in {graph}, but one memory stands out from the rest:")
     for who, ms in groups.items():
-        print(f"{who}  {len(ms)} {'memory' if len(ms) == 1 else 'memories'}, {'the best match, though not close' if lone else closeness(ms[0].get('score', 0), close, related)}")
+        print(f"{who}  {len(ms)} {'memory' if len(ms) == 1 else 'memories'}, {'the best match, though not close' if lone and ms[0] is mems[0] else word_of(ms[0])}")
         for m in ms:
             r = m.get("memory", {})
             rf = r.get("fields") or {}
             fields = fields_text(rf, currency_of(brane) if any(is_money(f) for f in rf) else None)
-            word = "best" if lone else closeness(m.get("score", 0), close, related)
+            word = "best" if lone and m is mems[0] else word_of(m)
             print(f"  {word:<8} {m.get('score', 0):.3f}  {r.get('kind', ''):<8} {fields}")
     tail = f", {far} distant left out (--all shows them)" if far else ""
     print(f"\n{len(near)} {'memory' if len(near) == 1 else 'memories'} from {graph}, closest in meaning first{tail} (journaled as #{body.get('seq')})")

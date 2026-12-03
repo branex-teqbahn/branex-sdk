@@ -57,12 +57,35 @@ class TestRecall(unittest.TestCase):
     def test_the_page_does_the_same(self):
         page = (Path(__file__).resolve().parent.parent / "src" / "branex" / "ui_template.html").read_text(encoding="utf-8")
         for piece in ("function memoriesHTML(", "const CUT = { close: 0.6, related: 0.4, stands_out: 0.12 }", "r.cutoffs, r.ready",
+                      "ms.every(m => m.closeness)", 'ms[0].closeness === "best"',
                       "still being read by its memory model", "Nothing close to that", "Prices aren’t memories", "distant ${far.length === 1"):
             self.assertIn(piece, page)
 
-    def test_the_hosts_own_cutoffs_are_used(self):
-        """A memory model scores on its own scale: the host sends what its scores mean, and recall reads them by it."""
-        gemma = {"cutoffs": {"close": 0.40, "related": 0.27, "stands_out": 0.06}, "memory_model": "google/embeddinggemma-300m"}
+    def test_the_hosts_own_judgement_is_shown(self):
+        """The host judges each answer against its own graph, and says so in a word: recall shows that word."""
+        def m(score, lift, word, who, kind, fields):
+            return {"score": score, "lift": lift, "closeness": word, "memory": {"sender": who, "kind": kind, "fields": fields}}
+        rule = {"rule": {"by": "how far an answer rises above its graph's 25th percentile"}, "background": 0.389}
+        baguettes = [m(0.568, 0.179, "related", "customer:eli", "Order", {"item": "baguette", "order": 5, "qty": 2}),
+                     m(0.565, 0.176, "related", "customer:eli", "Order", {"item": "baguette", "order": 14, "qty": 2}),
+                     m(0.468, 0.079, "distant", "customer:hana", "Order", {"item": "croissant", "order": 9, "qty": 4})]
+        out = recall("who orders baguettes?", mems=baguettes, more=rule)
+        self.assertIn("customer:eli  2 memories, related", out)
+        self.assertNotIn("customer:hana", out)                    # 0.468 is a high score, but no higher than a bakery's orders
+        self.assertIn("1 distant left out", out)
+        squashed = [m(0.390, 0.152, "best", "customer:ben", "Refund", {"note": "Two were squashed in the box.", "order": 2}),
+                    m(0.289, 0.051, "distant", "customer:gus", "Order", {"item": "sourdough", "order": 8, "qty": 1})]
+        out = recall("anything squashed?", mems=squashed, more=rule)
+        self.assertIn("one memory stands out from the rest", out)
+        self.assertIn("customer:ben  1 memory, the best match, though not close", out)
+        self.assertNotIn("customer:gus", out)
+        dog = [m(0.211, 0.036, "distant", "customer:hana", "Order", {"item": "croissant", "order": 9, "qty": 4})]
+        out = recall("who mentioned their dog?", mems=dog, more=rule)
+        self.assertIn("Nothing close to that in customers", out)
+        self.assertNotIn("stands out", out)
+
+    def test_an_older_host_is_judged_by_its_cutoffs(self):
+        gemma = {"cutoffs": {"close": 0.40, "related": 0.27, "stands_out": 0.06}}
         mems = [{"score": 0.452, "memory": {"sender": "customer:ben", "kind": "Refund", "fields": {"note": "Two were squashed in the box.", "order": 2}}},
                 {"score": 0.301, "memory": {"sender": "customer:cy", "kind": "Refund", "fields": {"note": "Refund me instead.", "order": 1}}},
                 {"score": 0.201, "memory": {"sender": "customer:ana", "kind": "Order", "fields": {"item": "rye", "order": 7, "qty": 2}}}]
@@ -70,9 +93,6 @@ class TestRecall(unittest.TestCase):
         self.assertIn("customer:ben  1 memory, close", out)
         self.assertIn("customer:cy  1 memory, related", out)
         self.assertNotIn("customer:ana", out)
-        today = recall("anything squashed?", mems=mems)                                  # today's scale, without them
-        self.assertIn("customer:ben  1 memory, related", today)
-        self.assertNotIn("customer:cy", today)
 
     def test_a_memory_still_being_read_says_so(self):
         out = recall("anything squashed?", more={"ready": {"memories": 32, "of": 70}})
