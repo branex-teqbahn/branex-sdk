@@ -83,9 +83,22 @@ if __name__ == "__main__":
 
 
 class TestUiOpens(unittest.TestCase):
-    def test_branex_ui_opens_the_page_with_the_key_after_the_hash(self):
-        import webbrowser
+    def test_branex_ui_hands_the_key_to_the_page_through_a_private_opener(self):
+        # a browser opening a local file can drop what follows #, so the key never rides on the address it is given
+        import json, stat, subprocess, webbrowser
         from unittest import mock
+        seen = {}
+
+        def browser(url):
+            from urllib.parse import unquote, urlparse
+            seen["url"] = url
+            path = unquote(urlparse(url).path)
+            if os.name == "nt" and path.startswith("/"):
+                path = path[1:]
+            seen["mode"] = stat.S_IMODE(os.stat(path).st_mode)
+            seen["html"] = Path(path).read_text(encoding="utf-8")
+            return True
+
         with tempfile.TemporaryDirectory() as d:
             here = os.getcwd(); os.chdir(d)
             key = "bxk_" + "0f" * 32
@@ -94,15 +107,32 @@ class TestUiOpens(unittest.TestCase):
                     main(["new", "My Desk", "--from", "help-desk"])
                 out = io.StringIO()
                 out.isatty = lambda: True
-                with mock.patch.dict(os.environ, {"BRANEX_KEY": key}), \
-                     mock.patch.object(webbrowser, "open", return_value=True) as opened, redirect_stdout(out):
+                with mock.patch.dict(os.environ, {"BRANEX_KEY": key}), mock.patch.object(webbrowser, "open", side_effect=browser), \
+                     mock.patch.object(subprocess, "Popen") as tidy, redirect_stdout(out):
                     self.assertEqual(main(["ui", "my-desk/my-desk.brane"]), 0)
+                page = (Path(d) / "my-desk" / "my-desk.html").resolve().as_uri()
                 with redirect_stdout(io.StringIO()), mock.patch.object(webbrowser, "open") as never:
                     main(["ui", "my-desk/my-desk.brane", "--no-open"])
             finally:
                 os.chdir(here)
-        url = opened.call_args[0][0]
-        self.assertTrue(url.startswith("file:") and url.endswith("#key=" + key))
+        self.assertNotIn(key, seen["url"])                                     # the browser is given no key
+        self.assertTrue(seen["url"].endswith("/open.html"))
+        if os.name != "nt":
+            self.assertEqual(seen["mode"], 0o600)                              # the opener is the user's alone
+        self.assertIn(json.dumps(page + "#key=" + key), seen["html"])           # it sends the browser on, key after #
+        self.assertIn("rmtree", tidy.call_args[0][0][2])                       # and is deleted after
         self.assertIn("already in it", out.getvalue())
-        self.assertNotIn(key, out.getvalue())                  # the key is never printed
+        self.assertNotIn(key, out.getvalue())                                  # the key is never printed
         never.assert_not_called()
+
+
+class TestPageLocks(unittest.TestCase):
+    def test_the_address_and_a_known_key_are_locked_and_the_view_can_be_reset(self):
+        page = (Path(__file__).resolve().parent.parent / "src" / "branex" / "ui_template.html").read_text(encoding="utf-8")
+        self.assertIn('id="host" size="26" readonly', page)                   # the address is never typed over
+        self.assertNotIn('localStorage.getItem("branex.host.', page)           # nor remembered from an older page
+        self.assertIn('$("devkey").readOnly = locked', page)                   # a known key is shown locked
+        self.assertIn('id="otherkey"', page)                                   # with a way to use another
+        self.assertIn('id="resetview"', page)                                  # the canvas comes back
+        self.assertIn("cy.minZoom(z * 0.5)", page)                             # and can't shrink to a speck
+        self.assertIn("didn't deploy", page)                                   # "not your Brane", said plainly

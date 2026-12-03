@@ -8,7 +8,9 @@
 branex ui corner-bakery.brane
 ```
 
-That writes the page next to your spec, named after your `brane_id`, and opens it in your browser with your Builder's key already in it. There is nothing to paste. The key goes to the page after `#` in its address, which a browser never sends anywhere, and the page takes it out of the address at once and keeps it in this browser for every Brane's page.
+That writes the page next to your spec, named after your `brane_id`, and opens it in your browser with your Builder's key already in it. There is nothing to paste. `branex ui` opens a one-time page, readable only by you and deleted half a minute later, that hands your key to the Brane's page after `#` in its address. A browser never sends that part anywhere, and the page takes it out of the address at once and keeps it in this browser for every Brane's page.
+
+At the top, the **BraneX** address and your **Key** are shown, not typed: the address is the one `branex ui` wrote in, and the key is locked once the page has it. **Use another key**, beside it, is for the rare time you need a different one. If the canvas ever gets lost, **Reset view** (or a double-click on its background) fits the whole Brane again.
 
 The page is made from your spec, so run `branex ui` again after you change the spec, or after you upgrade `branex`, and reload the page.
 

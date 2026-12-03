@@ -18,7 +18,7 @@ button{background:var(--accent);border-color:var(--accent);color:#fff;cursor:poi
 main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;padding:6px 20px 24px}
 @media (max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:6px 16px 20px}header{padding:16px}}
 .copy{float:right;font-size:12px;padding:2px 10px;margin:-4px 0 0 8px}.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.card h2{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-#cy{height:400px;border-radius:8px}@media (max-width:600px){#cy{height:320px}}.span{grid-column:1/-1}.stack{display:grid;gap:14px;align-content:start}
+input.locked{background:transparent;border-color:transparent;cursor:default}#cy{height:400px;border-radius:8px}@media (max-width:600px){#cy{height:320px}}.span{grid-column:1/-1}.stack{display:grid;gap:14px;align-content:start}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.row>*{flex:1 1 140px}.row button{flex:0 0 auto}.row>.fl{flex:0 0 96px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}input[readonly]{background:var(--bg);color:var(--muted);cursor:default}
 .out{margin-top:6px;font-size:13px;color:var(--muted);min-height:1.2em;overflow-wrap:anywhere}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}
@@ -56,14 +56,14 @@ button:disabled{opacity:.45;cursor:default}
     <button class="ghost" id="openonto" aria-haspopup="dialog">Ontology</button>
     <span class="pair"><label for="sender">Send as</label><input id="sender" list="senders" value="" size="16" placeholder="pick a sender"></span>
     <datalist id="senders"></datalist>
-    <span class="pair"><label for="host">BraneX</label><input id="host" size="26"></span>
+    <span class="pair"><label for="host">BraneX</label><input id="host" size="26" readonly class="locked" title="The page talks to this BraneX. branex ui writes it in when it makes the page."></span>
     <span class="pair" id="tokenpair"><label for="mtoken">Member token</label><input id="mtoken" type="password" size="14" placeholder="from your sign-in" autocomplete="new-password" data-1p-ignore data-lpignore="true"></span>
-    <span class="pair"><label for="devkey">Key</label><input id="devkey" type="password" size="14" placeholder="Builder's key" autocomplete="new-password" data-1p-ignore data-lpignore="true"></span>
+    <span class="pair"><label for="devkey">Key</label><input id="devkey" type="password" size="14" placeholder="Builder's key" autocomplete="new-password" data-1p-ignore data-lpignore="true"><button class="ghost" id="otherkey" hidden title="Type or paste a different Builder's key">Use another key</button></span>
   </div>
 </header>
 <div id="keyhint" hidden><span id="keyhintwhat"><b>Start here.</b> Put your Builder's key in the <b>Key</b> box above. It is in <code>~/.branex/key</code> on your machine (on a Mac, <code>pbcopy &lt; ~/.branex/key</code> copies it without showing it). Then press <b>Play its story</b>.</span></div>
 <main>
-  <section class="card"><h2>The Brane, its agents and its flows</h2><div id="cy"></div>
+  <section class="card"><h2>The Brane, its agents and its flows <button class="ghost" id="resetview" style="float:right;font-size:13px" title="Fit the whole Brane in view again">Reset view</button></h2><div id="cy"></div>
     <div class="legend"><span><i style="background:var(--accent)"></i>through the membrane</span><span><i></i>between agents</span><span><i style="border-top:2px dashed var(--muted);background:none"></i>remembered</span><span><i style="background:var(--refused)"></i>refused</span></div>
     <div class="play" id="playbar"><button id="play">Play its story</button><button class="ghost" id="pause" hidden>Pause</button><span class="n" id="playn"></span><span class="say" id="playsay"></span></div>
   </section>
@@ -118,8 +118,9 @@ function fieldsText(fs) { return Object.entries(fs || {}).map(([k, v]) => k + "=
 const GUIDES = __GUIDES__;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let HOST = (() => { try { return localStorage.getItem("branex.host." + SPEC.brane) } catch (e) { return null } })() || "__HOST__";
-$("host").value = HOST; $("host").onchange = e => { HOST = e.target.value.replace(/\/$/, ""); try { localStorage.setItem("branex.host." + SPEC.brane, HOST) } catch (e) {} };
+// the BraneX this page talks to is the one branex ui wrote in when it made the page: never typed over, never remembered
+let HOST = "__HOST__";
+$("host").value = HOST;
 $("title").textContent = SPEC.name || SPEC.brane; $("desc").textContent = SPEC.desc || "";
 document.title = (SPEC.name || SPEC.brane) + " · BraneX";
 // senders to try, from this spec's membrane: two people from each family (member:* -> member:ana), each named sender, and a stranger
@@ -148,7 +149,7 @@ function showGuide(which) {
   document.getElementById("guidebody").scrollTop = 0;
   document.querySelectorAll("#guidebody a[data-guide]").forEach(a => a.onclick = e => { e.preventDefault(); showGuide(a.dataset.guide); });
 }
-const guideOpen = on => { document.getElementById("guide").classList.toggle("open", on); document.body.classList.toggle("guiding", on); setTimeout(() => { try { cy.resize(); cy.fit(undefined, 24); } catch (e) {} }, 60); };
+const guideOpen = on => { document.getElementById("guide").classList.toggle("open", on); document.body.classList.toggle("guiding", on); setTimeout(() => { try { fitAll(); } catch (e) {} }, 60); };
 document.getElementById("openguide").onclick = () => { guideOpen(true); showGuide("ui"); };
 document.getElementById("closeguide").onclick = () => guideOpen(false);
 document.getElementById("guide").onclick = e => { if (e.target.id === "guide") guideOpen(false); };
@@ -172,10 +173,13 @@ const isKey = k => /^bxk_[0-9a-f]{64}$/.test(k);
 const NOTAKEY = "That isn't a Builder's key. Your key starts with bxk_, and it is in ~/.branex/key on your machine (on a Mac, pbcopy < ~/.branex/key copies it without showing it). The line branex key show prints is its fingerprint, the part you share, and the page never sends it. Nothing was sent";
 const START = $("keyhintwhat").innerHTML;
 const keyHint = () => {
-  $("keyhint").hidden = !!KEY && isKey(KEY);
+  const locked = !!KEY && isKey(KEY);
+  $("devkey").readOnly = locked; $("devkey").classList.toggle("locked", locked); $("otherkey").hidden = !locked;
+  $("keyhint").hidden = locked;
   $("keyhintwhat").innerHTML = KEY && !isKey(KEY) ? "<b>Check the Key box.</b> " + esc(NOTAKEY.replace(" Nothing was sent", "")) : START;
 };
 keyHint();
+$("otherkey").onclick = () => { $("devkey").readOnly = false; $("devkey").classList.remove("locked"); $("otherkey").hidden = true; $("devkey").value = ""; $("devkey").focus(); };
 $("devkey").onchange = e => { KEY = e.target.value.trim(); keyHint(); for (const k in sessions) delete sessions[k]; quick(); try { localStorage.setItem(KEYSLOT, KEY) } catch (e) {} if (SPEC.constants.length) loadConstants(); };
 const plainHttp = u => /^http:\/\//i.test(u) && !/^http:\/\/(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|[^/:]+\.local)/i.test(u);   // a key never travels unencrypted
 async function call(method, path, body) {
@@ -216,6 +220,8 @@ async function asSender(body) {
 }
 const reason = r => {
   const why = r.reason || (r.problems || []).join("; ");
+  if (/is not your Brane/.test(why))
+    return `The key this page has didn't deploy ${SPEC.brane}. Run branex ui again on the machine you deployed it from: it hands this page that key`;
   return /key is not known here/.test(why)
     ? "BraneX doesn't know the key in the Key box yet. If your terminal works with your key, this box holds another one: paste your key again from ~/.branex/key (it starts with bxk_). If your key is new, it works a few minutes after your early-access request is answered"
     : why;
@@ -363,7 +369,14 @@ const cy = cytoscape({
     { selector: ".refusedflash", style: { width: 4, "line-color": css("--refused"), "border-width": 4, "border-color": css("--refused"), "background-color": css("--refused-soft") } },
   ],
 });
-let fitTimer; window.addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => { cy.resize(); cy.fit(undefined, 24); }, 120); });
+// the whole Brane always fits; zoom stays between half and three times that, and the view can't be dragged away
+const fitAll = () => { cy.resize(); cy.minZoom(1e-3); cy.maxZoom(1e3); cy.fit(undefined, 24); const z = cy.zoom(); cy.minZoom(z * 0.5); cy.maxZoom(z * 3); };
+const keepInView = () => { const b = cy.elements().renderedBoundingBox(), w = cy.width(), h = cy.height(), m = 60;
+  if (b.x2 < m || b.y2 < m || b.x1 > w - m || b.y1 > h - m) cy.fit(undefined, 24); };
+fitAll(); cy.on("dragpan viewport", () => { clearTimeout(cy._kiv); cy._kiv = setTimeout(keepInView, 250); });
+cy.on("dbltap", e => { if (e.target === cy) fitAll(); });
+$("resetview").onclick = fitAll;
+let fitTimer; window.addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitAll, 120); });
 const flash = (el, cls) => { if (!el || !el.length) return; el.addClass(cls); setTimeout(() => el.removeClass(cls), 1400); };
 const senderNode = s => { const exact = cy.$id("out:" + s); if (exact.length) return exact; const p = SPEC.senders.find(x => x.endsWith(":*") && s.startsWith(x.slice(0, -1))); return p ? cy.$id("out:" + p) : null; };
 

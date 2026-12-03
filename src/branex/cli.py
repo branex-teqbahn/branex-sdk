@@ -296,10 +296,8 @@ def cmd_ui(path: str, out: str, show: bool = True) -> int:
     key = current()
     opened = False
     if show and sys.stdout.isatty():
-        import webbrowser
-        url = target.resolve().as_uri() + (f"#key={key}" if key.startswith("bxk_") else "")
         try:
-            opened = webbrowser.open(url)
+            opened = _open_with_key(target, key)
         except Exception:
             opened = False
     if opened:
@@ -320,6 +318,31 @@ def cmd_ui(path: str, out: str, show: bool = True) -> int:
     print(f"\nThe page talks to {client.host_url()} through messages only. Its Ontology button opens {onto}"
           + (", written now from the spec" if wrote_onto else ""))
     return 0
+
+
+def _open_with_key(page, key):
+    """Open a Brane's page in the browser with the Builder's key already in it.
+
+    A browser opening a local file drops anything after # on some systems (macOS among them), so the key can't
+    ride on the page's own address. Instead a one-time opener, in a folder only this user can read, sends the
+    browser on to the page with the key after #; the page keeps the key and takes it out of its address at once.
+    The opener is deleted half a minute later, by a small process of its own, so this command doesn't wait."""
+    import json, os, subprocess, tempfile, webbrowser
+    url = page.resolve().as_uri()
+    if not key.startswith("bxk_"):
+        return webbrowser.open(url)
+    folder = tempfile.mkdtemp(prefix="branex-open-")            # readable by this user only
+    opener = os.path.join(folder, "open.html")
+    fd = os.open(opener, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write("<!doctype html><meta charset=\"utf-8\"><title>Opening your Brane</title>"
+                f"<script>location.replace({json.dumps(url + '#key=' + key)})</script>")
+    tidy = ("import os, shutil, sys, time\ntime.sleep(30)\n"
+            "shutil.rmtree(sys.argv[1], ignore_errors=True)")
+    extra = {"creationflags": 0x00000008} if os.name == "nt" else {"start_new_session": True}   # outlives this command
+    subprocess.Popen([sys.executable, "-c", tidy, folder], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                     stderr=subprocess.DEVNULL, close_fds=True, **extra)
+    return webbrowser.open(Path(opener).as_uri())
 
 
 EARLY_ACCESS = "https://github.com/branex-teqbahn/branex-sdk/issues/new?template=early-access.md"
