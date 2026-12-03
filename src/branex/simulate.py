@@ -46,18 +46,23 @@ def story(spec: Spec, s: dict) -> str:
             for q in spec.questions:
                 if q not in f:
                     continue
-                if spec.questions[q].fields.get("type", "").strip() == "noul" and isinstance(f[q], (int, float)):
+                qtype = spec.questions[q].fields.get("type", "").strip()
+                if qtype == "noul" and isinstance(f[q], (int, float)):
                     said.append(f"{q}={'yes' if f[q] > 0.5 else 'no'}{_pct(max(f[q], 1 - f[q]))}")
+                elif qtype == "score" and isinstance(f[q], (int, float)) and not isinstance(f[q], bool):
+                    levels = [o.strip() for o in spec.questions[q].fields.get("options", "").split(",") if o.strip()]
+                    name = levels[max(0, min(len(levels) - 1, round(f[q])))] if levels else ""
+                    said.append(f"{q}={name} ({f[q]:.2f}){_pct(f.get(q + '_p'))}" if name else f"{q}={f[q]:.2f}{_pct(f.get(q + '_p'))}")
                 else:
                     said.append(f"{q}={f[q]}{_pct(f.get(q + '_p'))}")
             parts.append("proposed " + ", ".join(said))
         elif dec in ("refused", "held"):
             why = l.get("reason", "")
             rule = why.split("rule ", 1)[1].split(" ", 1)[0] if "rule " in why else ""
-            parts.append(f"{dec.upper()}" + (f" by {rule}" if rule else f": {why}"))
+            parts.append(f"then {dec.upper()}" + (f" by {rule}" if rule else f": {why}"))
         elif l.get("to"):
             parts.append(f"{l.get('kind')} to {l.get('to')}")
-    return "accepted" + ("; " + "; ".join(parts) if parts else "")
+    return "let in" + ("; " + "; ".join(parts) if parts else "")
 
 
 def summary(spec: Spec, lines: list) -> list:

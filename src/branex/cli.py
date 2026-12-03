@@ -240,7 +240,9 @@ def cmd_report(brane: str, sender: str, name: str, cap: int) -> int:
         return 1
     res = body.get("result", {})
     cols, rows = res.get("fields", []), res.get("rows", [])
-    cells = [[("" if v is None else str(v)) for v in r] for r in rows]
+    # a report that names its currency shows its amounts as money: 242.00, not 242.0
+    money = "currency" in cols
+    cells = [[("" if v is None else f"{v:.2f}" if money and isinstance(v, float) else str(v)) for v in r] for r in rows]
     widths = [max([len(c)] + [len(r[i]) for r in cells]) for i, c in enumerate(cols)]
     print("  ".join(c.ljust(w) for c, w in zip(cols, widths)))
     print("  ".join("-" * w for w in widths))
@@ -501,7 +503,7 @@ def cmd_constants(brane: str, pairs: list) -> int:
     changes = {}
     for p in pairs:
         if "=" not in p:
-            print(f"branex: {p} should read name=value, for example price.rye=7.00")
+            print(f"branex: {p} should read name=value, for example price.rye=7.00, or price.rye=default for the spec's value")
             return 2
         k, v = p.split("=", 1)
         changes[k] = v
@@ -511,6 +513,9 @@ def cmd_constants(brane: str, pairs: list) -> int:
         kinds = {r["name"]: r for r in body.get("constants", [])}
         for k, v in changes.items():
             r = kinds.get(k)
+            if r and v.strip().lower() == "default":
+                # back to the spec's value: what it holds by default, or its value if it was never changed
+                changes[k] = v = (r.get("default") if r.get("changed") else r.get("value")) or r.get("value")
             if r and r.get("kind") == "money" and re.match(r"^-?\d+(\.\d+)?$", v.strip()):
                 changes[k] = f"{v.strip()} {r.get('unit')}"
         code, body = client.constants(brane, changes)
@@ -709,7 +714,7 @@ def cmd_check(path: str) -> int:
 COPY_SCRIPT = 'function addCopyButtons(root) {\n  root.querySelectorAll("pre").forEach(pre => {\n    if (pre.parentNode.classList && pre.parentNode.classList.contains("codewrap")) return;\n    const wrap = document.createElement("div"); wrap.className = "codewrap";\n    pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);\n    const b = document.createElement("button"); b.type = "button"; b.className = "copy"; b.textContent = "Copy";\n    b.setAttribute("aria-label", "Copy this to paste in your terminal");\n    b.onclick = () => {\n      const text = pre.innerText.replace(/\\n+$/, "");\n      const done = () => { b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 1400); };\n      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => old(text, done));\n      else old(text, done);\n    };\n    wrap.appendChild(b);\n  });\n  function old(text, done) { const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";\n    document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) {} t.remove(); }\n}\n'
 
 
-def cmd_docs(out: str) -> int:
+def cmd_docs(out: str, show: bool = True) -> int:
     """The guides, as pages on your machine: the same words as on GitHub, readable without it."""
     import re
     from importlib import resources
@@ -734,7 +739,19 @@ def cmd_docs(out: str) -> int:
     print(f"wrote the guides to {folder}/, as pages to read in any browser:")
     for n, title in names.items():
         print(f"  {folder}/{n}.html   {title}")
-    print(f"Open the Builder's Guide: open {folder}/Builders-Guide.html   (Windows: start, Linux: xdg-open)")
+    first = (folder / "Cheat-Sheet.html").resolve()
+    opened = False
+    if show and sys.stdout.isatty():
+        try:
+            import webbrowser
+            opened = webbrowser.open(first.as_uri())
+        except Exception:
+            opened = False
+    if opened:
+        print("The Cheat Sheet is open in your browser; every guide links to the others.")
+    else:
+        opener = {"darwin": "open", "win32": "start \"\""}.get(sys.platform, "xdg-open")
+        print(f"Open the Cheat Sheet: {opener} {folder}/Cheat-Sheet.html")
     return 0
 
 
@@ -815,7 +832,8 @@ def main(argv=None) -> int:
     sub.add_parser("check", help="check a .brane spec on this machine").add_argument("spec")
     np = sub.add_parser("new", help="write a starter .brane spec, or an archetype from the Library made yours with --from")
     np.add_argument("name"); np.add_argument("--from", dest="start", default="", help="a Library archetype (branex library lists them), or the examples bakery and members")
-    sub.add_parser("docs", help="the guides, as pages on your machine, to read without GitHub").add_argument("--out", default="")
+    dp = sub.add_parser("docs", help="the guides, as pages on your machine, to read without GitHub")
+    dp.add_argument("--out", default=""); dp.add_argument("--no-open", action="store_true", help="write the pages only: don't open them")
     sub.add_parser("library", help="the Library: archetypes to start from, each with memory, tables, the decision model and rules")
     xp = sub.add_parser("export", help="take a Brane's system of record home: its whole journal, and its constants")
     xp.add_argument("brane"); xp.add_argument("--to", default="", help="the folder to write (default <brane>-export)")
@@ -866,7 +884,7 @@ def main(argv=None) -> int:
     if a.cmd == "library":
         return cmd_library()
     if a.cmd == "docs":
-        return cmd_docs(a.out)
+        return cmd_docs(a.out, not a.no_open)
     if a.cmd == "export":
         return cmd_export(a.brane, a.to)
     if a.cmd == "draft":

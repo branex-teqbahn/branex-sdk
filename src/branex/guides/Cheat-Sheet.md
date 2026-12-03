@@ -98,7 +98,7 @@ branex constants anas-bakery
 branex constants anas-bakery price.baguette=4.50
 ```
 
-The change is journaled under your key and used from the next message on. A live change survives your next deploy, and `branex constants` shows the spec's value beside it as the default. To go back to the spec's price, set it to that value again.
+The change is journaled under your key and used from the next message on. A live change survives your next deploy, and `branex constants` shows the spec's value beside it as the default. To go back to the spec's price, use `price.baguette=default`.
 
 ## 9. Ask it
 
@@ -134,8 +134,8 @@ branex simulate my-clinic/my-clinic.brane
 `simulate` plays the Brane's whole story and says, for each step, what the decision model proposed and how sure it was, and what the rules did with it:
 
 ```
-  8  client:hal   VisitRequest   accepted; proposed visit=injury 92%, ... Book to scheduler
- 13  client:otto  VisitRequest   accepted; proposed visit=illness 29%, ... REFUSED by sure-of-visit
+  8  client:hal   VisitRequest   let in; proposed visit=injury 92%, soon=within a few days (1.78) 46%, ... Book to scheduler
+ 13  client:otto  VisitRequest   let in; proposed visit=illness 29%, ... then REFUSED by sure-of-visit
 ```
 
 The model only proposes. A rule decides: here it refused to guess when the model was only 29% sure.

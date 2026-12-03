@@ -150,7 +150,7 @@ Your prices, rates and hours, as you would write them. BraneX reads each one by 
 
 A message field named `cents`, or ending in `_cents`, holds money the same way. Wherever a Brane is shown, in `branex journal` and `send`, on its page and in its guide, the value comes first, as kept, and then what it means in the Brane's currency: `cents=1500 (15.00 USD)`. When you type one on the page, type the minor units: `850` for 8.50 USD.
 
-**You change them live, without a deploy.** `branex constants my-bakery price.rye=7.00` (a bare amount takes the Brane's currency), or the **Constants** card on your page. BraneX checks the new value has the same kind as the spec's, journals the change as a `Constants` line from `builder:<your key's name>`, and uses it from the next message on. The spec keeps the defaults; `branex constants my-bakery` shows what is current. Only your Builder's key can change them: never a member. The currency itself changes only in the spec.
+**You change them live, without a deploy.** `branex constants my-bakery price.rye=7.00` (a bare amount takes the Brane's currency), or the **Constants** card on your page. BraneX checks the new value has the same kind as the spec's, journals the change as a `Constants` line from `builder:<your key's name>`, and uses it from the next message on. The spec keeps the defaults; `branex constants my-bakery` shows what is current, and `price.rye=default` puts the spec's value back. A live change survives a deploy. Only your Builder's key can change them: never a member. The currency itself changes only in the spec.
 
 `## PARAMS` is the older name, and still reads.
 
