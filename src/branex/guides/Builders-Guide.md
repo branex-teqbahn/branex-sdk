@@ -673,6 +673,8 @@ Every member sign-in is journaled too, as a `SignIn` line: the sender BraneX set
 
 ## 7. Where your data lives
 
+The [privacy notice](https://github.com/branex-teqbahn/branex-sdk/blob/main/PRIVACY.md) says it whole: what BraneX keeps, why, for how long, and what you and your users can ask of us.
+
 Your spec, journal, agents' state, memory and tables live on BraneX's own hardware, in your Brane's own folder. No Brane can see another's.
 
 The **journal is the system of record**. Every message, and what happened to it, is added in order and never changed, except to erase a person who asks (below). Tables and memory are made from it. `branex export <brane>` writes the whole journal, and your constants, to your machine, whenever you like. Nothing in your Brane trains any model: the decision model and the embedding model answer and keep nothing. And BraneX doesn't hold your users' identities, and never will: they live in your sign-in, and a Brane only ever sees a sender.

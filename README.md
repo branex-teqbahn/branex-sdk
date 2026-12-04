@@ -122,6 +122,8 @@ BraneX runs on servers with no GPU, on processors nine and fourteen years old. O
 
 Every Builder gets the same room: three Branes per key (retire one, restore it later), 120 calls a minute, and per Brane 300 memories, 2,000 kept rows and 60 decision-model asks an hour. Every limit says so in the journal when you reach it.
 
+What BraneX keeps, why, and what you and your users can ask of us, erasure included: the [privacy notice](PRIVACY.md).
+
 ## Go deeper
 
 | | |
