@@ -72,6 +72,9 @@ def show(line: dict, brane: str | None = None) -> str:
     f = line.get("fields") or {}
     cur = currency_of(brane) if brane and any(is_money(k) for k in f) else None
     fields = fields_text(f, cur)
+    if dec == "erased":
+        # a line whose person asked to be erased: its place stays, who and what are gone
+        return f"#{seq:02}  {'(erased)':<14} -> {to:<12} {kind:<10} ERASED at the request of the person it was about (#{line.get('erased_by', '?')})"
     head = f"#{seq:02}  {frm:<14} -> {to:<12} {kind:<10}"
     if dec == "accepted":
         return f"{head} {fields}"
@@ -576,6 +579,61 @@ def cmd_retire(brane: str, yes: bool) -> int:
     return 0
 
 
+def _erase_found(f: dict) -> str:
+    n = lambda k, one, many: f"{f.get(k, 0)} {one if f.get(k, 0) == 1 else many}"
+    return f"{n('lines', 'journal line', 'journal lines')}, {n('rows', 'kept row', 'kept rows')}, {n('memories', 'memory', 'memories')}"
+
+
+def cmd_erase(brane: str, sender: str, mentions: str, yes: bool) -> int:
+    """Erase a person from a Brane, at their request: what the DPDP Act 2023 (India) and the GDPR's Article 17 let
+    them ask. A dry run first, always: --yes erases."""
+    from . import client
+    ask = {"type": "erase", "brane": brane, "sender": sender, **({"mentions": mentions} if mentions else {})}
+    code, body = client.door({**ask, "apply": bool(yes)})
+    if code != 200:
+        print(f"{'not erased' if yes else 'could not look'} ({code or 'no connection'}):")
+        problems_out(body)
+        return 1
+    places = body.get("branes", [])
+    total = sum(sum((b.get("found") or {}).get(k, 0) for k in ("lines", "rows", "memories")) for b in places)
+    logs = body.get("log_lines", 0)
+    if not total and not logs:
+        print(f"{brane} holds nothing from {sender}" + (f", and nothing that says {mentions!r}" if mentions else "") + ", running or retired.")
+        if not mentions:
+            print(f"If they are named in other people's words, a word finds them: branex erase {brane} {sender} --mentions <their name>")
+        return 0
+    w = max(len(b.get("in", "")) for b in places)
+    print(f"{'Erased' if yes else 'Erasing'} {sender}{f' and every mention of {mentions!r}' if mentions else ''} {'from' if yes else 'in'} {brane}{'' if yes else ' would take'}:")
+    for b in places:
+        f = b.get("found") or {}
+        receipt = f"   the erasure is #{f['receipt']}" if f.get("receipt") else ""
+        print(f"  {b.get('in', ''):{w}}  {_erase_found(f)}{receipt}")
+    if logs:
+        print(f"  {'the door log':{w}}  {logs} line{'s' if logs != 1 else ''} naming them in a refusal: the name becomes (erased)")
+    said = [m for b in places for m in (b.get("found") or {}).get("mentioned", [])]
+    if said:
+        print(f"\nLines found only because their words say {mentions!r}: other senders' messages, which go whole:")
+        for m in said[:20]:
+            print("  " + show({**m, "to": "", "decision": "accepted"}, brane))
+        if len(said) > 20:
+            print(f"  ... and {len(said) - 20} more")
+    untraced = [((b.get("found") or {}).get("untraced_before"), b.get("in", "")) for b in places if (b.get("found") or {}).get("untraced_before")]
+    for at, where in untraced:
+        print(f"\nIn {where}, lines before #{at} don't say what followed from what: what {sender} sent goes, and their refusals,")
+        print(f"but what an agent sent on from it is found only by a word" + ("." if mentions else f": add --mentions <their name>."))
+    if not yes:
+        print("\nEach line goes as a tombstone: its number, time and kind stay, so the journal stays whole; who and what go.")
+        print("The erasure is journaled too, with how much went and when, never whose. Nothing has changed yet. To erase:")
+        print(f"\n  branex erase {brane} {sender}" + (f" --mentions {mentions!r}" if mentions else "") + " --yes")
+        return 2
+    for pr in body.get("problems", []):
+        print(f"  problem: {pr}")
+    if body.get("copies"):
+        print(f"\n{body['copies']}")
+    print("A journal you took home with branex export still holds them: erase them there too, or delete that copy.")
+    return 0 if body.get("ok") else 1
+
+
 def _when(at) -> str:
     import datetime
     try:
@@ -892,6 +950,10 @@ def main(argv=None) -> int:
     sub.add_parser("retired", help="the Branes your key has retired, newest first, each one ready to bring back")
     sp2 = sub.add_parser("restore", help="bring a retired Brane back, journal, memory, tables and constants as they were")
     sp2.add_argument("brane"); sp2.add_argument("--kept", default="")
+    ep = sub.add_parser("erase", help="erase a person from a Brane at their request (DPDP Act 2023, GDPR Article 17): shows what would go, --yes erases")
+    ep.add_argument("brane"); ep.add_argument("sender", help="the name the Brane knows them by, as customer:ana")
+    ep.add_argument("--mentions", default="", help="also erase lines, rows and memories whose words say this (their name, say)")
+    ep.add_argument("--yes", action="store_true")
     cp = sub.add_parser("constants", help="the Brane's business constants: list them, or change some with name=value")
     cp.add_argument("brane"); cp.add_argument("changes", nargs="*")
     ip = sub.add_parser("insight", help="who, where, when and what: your Branes, or every Brane with an admin key")
@@ -943,6 +1005,8 @@ def main(argv=None) -> int:
         return cmd_retired()
     if a.cmd == "restore":
         return cmd_restore(a.brane, a.kept)
+    if a.cmd == "erase":
+        return cmd_erase(a.brane, a.sender, a.mentions, a.yes)
     if a.cmd == "constants":
         return cmd_constants(a.brane, a.changes)
     if a.cmd == "insight":

@@ -454,6 +454,7 @@ With `BRANEX_MEMBER_TOKEN` set, the sender argument is ignored: the token decide
 | `branex retire <brane> --yes` | Stops your Brane and keeps it on BraneX's retired shelf, so your key may deploy another |
 | `branex retired` | Lists the Branes your key has retired, newest first, with how many messages each one's journal holds |
 | `branex restore <brane> [--kept <kept as>]` | Brings a retired Brane back under its name, as it was: journal, memory, tables and constants |
+| `branex erase <brane> <sender> [--mentions <word>] [--yes]` | Erases a person from your Brane when they ask you to: shows what would go first, and `--yes` erases. See [Erasing a person](#erasing-a-person) |
 | `branex constants <brane> [name=value ..]` | Lists your business constants, or changes some, live |
 | `branex insight [--days N]` | Who, where, when and what, across your Branes, with hints. `--page insight.html` writes it as a page |
 | `branex recall <brane> <sender> <graph> "<question>" [-k N]` | Asks the memory |
@@ -524,6 +525,7 @@ Your Brane has one endpoint, `POST /message`. Every call is a message, and its `
 | `retire` | `brane` | `retired`, and where it is kept |
 | `retired` | nothing more | `retired`: each Brane your key has retired, when, and its journal's length |
 | `restore` | `brane`, and `kept` to choose one | `restored`, and where it came from |
+| `erase` | `brane`, `sender`, and `mentions`, `apply` | `branes`: what each copy of the Brane holds of them (`lines`, `rows`, `memories`, the lines only a mention found), and with `apply`, the erasure's own `receipt` line |
 | `insight` | `scope` (`mine`), `days` | `insight`: who, where, when and what across your Branes, and `hints` |
 
 ```
@@ -665,6 +667,7 @@ A `session` opened with a member's `token` instead of a `sender` works only on a
 | `refused` at the membrane | The sender holds no mandate for that kind, or a field is wrong. The content was not read |
 | `refused` by an agent | A gate's rule answered FAIL or could not answer. The reason says why in the rule's own words, its `name`, then which rule answered what for whom. The line carries the refused message's fields |
 | `held` | A figure's rule could not answer, so the message it belonged to was not sent |
+| `erased` | The person this line was about asked to be erased. Its number, time, kind and receiver stay; who and what are gone. `erased_by` names the erasure's own line |
 
 Every member sign-in is journaled too, as a `SignIn` line: the sender BraneX set, the issuer, and when the token ends. A refused sign-in shows the reason (expired, wrong audience, bad signature).
 
@@ -672,9 +675,39 @@ Every member sign-in is journaled too, as a `SignIn` line: the sender BraneX set
 
 Your spec, journal, agents' state, memory and tables live on BraneX's own hardware, in your Brane's own folder. No Brane can see another's.
 
-The **journal is the system of record**. Every message, and what happened to it, is added in order and never changed. Tables and memory are made from it. `branex export <brane>` writes the whole journal, and your constants, to your machine, whenever you like. Nothing in your Brane trains any model: the decision model and the embedding model answer and keep nothing. And BraneX doesn't hold your users' identities, and never will: they live in your sign-in, and a Brane only ever sees a sender.
+The **journal is the system of record**. Every message, and what happened to it, is added in order and never changed, except to erase a person who asks (below). Tables and memory are made from it. `branex export <brane>` writes the whole journal, and your constants, to your machine, whenever you like. Nothing in your Brane trains any model: the decision model and the embedding model answer and keep nothing. And BraneX doesn't hold your users' identities, and never will: they live in your sign-in, and a Brane only ever sees a sender.
 
 BraneX also logs every call to the door, except a page asking for the journal and getting nothing new: your key's name (or, for a member, only the sender family, such as `customer`), the IP address and country it came from, the client, the message type, the Brane, how long it took, and why it was refused. Never your key, a token or a field value. This is what `branex insight` reads, and what BraneX uses to see where Builders get stuck.
+
+### Erasing a person
+
+People have a right to have their data erased: India's Digital Personal Data Protection Act 2023 gives it, and so does the GDPR's Article 17 for anyone in Europe, and other laws like them. Your Brane holds what your users send it, so when one of them asks, you answer, with one command.
+
+BraneX doesn't know who your users are: only you do. Find the sender your Brane knows them by, as `customer:ana`, and look first:
+
+```bash
+branex erase anas-bakery customer:ana
+```
+
+It shows what would go, in your running Brane and in every copy of it on your retired shelf, and changes nothing. Then:
+
+```bash
+branex erase anas-bakery customer:ana --yes
+```
+
+What goes:
+
+- **The journal**: every line they sent, everything that followed from those lines (the counter passing their order to the baker, the ledger's payment), every refusal of theirs, and every reason that names them. Each line becomes a tombstone: its number, time, kind and receiver stay, so the journal stays whole and in order, and who and what go.
+- **Kept rows** they sent, or that followed from what they sent.
+- **Memories** they made, with their vectors in every memory model.
+- **Report tables**, which are made again from what is left, at the next report.
+- **The door's log**, where a refusal named them: the name becomes `(erased)`.
+
+Other people's words can name them too: Cy writes "Ana said I could have hers". `--mentions Ana` finds those as well, and the look first lists each such line, so you see what a word would take before anything goes.
+
+The erasure is journaled, as the last line: when, by your key, and how much went. Never whose. An erasure can't happen unseen, and can't rewrite the record quietly.
+
+Two things it can't reach: a journal you took home with `branex export` (erase them there too, or delete that copy), and anything your own systems keep about them. Your Brane's journal remembers what followed from what since your Brane first woke on this host version; for older lines the look first says so, and `--mentions` finds the rest.
 
 ## 8. Early access limits
 

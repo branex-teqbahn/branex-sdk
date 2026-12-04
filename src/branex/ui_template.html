@@ -457,7 +457,7 @@ async function poll() {
       if (counted && l.fields) seen(l.kind, counted, l.fields[counted]);
       const fields = fieldsText(l.fields);
       offerSender(l.from);
-      $("journal").insertAdjacentHTML("afterbegin", `<tr class="${esc(l.decision)}"><td class="mono">${l.seq}</td><td>${esc(l.from)}</td><td>${esc(l.to || "")}</td><td>${esc(l.kind)}</td><td><span class="tag">${esc(l.decision)}</span></td><td>${l.decision === "accepted" ? esc(fields) : (fields ? `<span class="mono">${esc(fields)}</span> · ` : "") + esc(l.reason)}</td></tr>`);
+      $("journal").insertAdjacentHTML("afterbegin", `<tr class="${esc(l.decision)}"><td class="mono">${l.seq}</td><td>${esc(l.from)}</td><td>${esc(l.to || "")}</td><td>${esc(l.kind)}</td><td><span class="tag">${esc(l.decision)}</span></td><td>${l.decision === "accepted" ? esc(fields) : l.decision === "erased" ? "at the request of the person it was about" : (fields ? `<span class="mono">${esc(fields)}</span> · ` : "") + esc(l.reason)}</td></tr>`);
       if (first) continue;
       const from = cy.$id("a:" + l.from).length ? cy.$id("a:" + l.from) : senderNode(l.from);
       const later = fn => setTimeout(fn, 600 * turn++);   // one line after another, in the journal's order
