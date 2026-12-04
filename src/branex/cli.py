@@ -72,6 +72,12 @@ def show(line: dict, brane: str | None = None) -> str:
     f = line.get("fields") or {}
     cur = currency_of(brane) if brane and any(is_money(k) for k in f) else None
     fields = fields_text(f, cur)
+    if kind == "Say" and dec == "accepted":
+        # a chat line: who said it (as the agent they hold), on whose line, and what
+        f = line.get("fields") or {}
+        who = f"{frm} as {f['as']}" if f.get("as") else frm
+        where = "the room" if f.get("party") == "room" else (f"{f.get('party')}'s line with {f.get('with')}")
+        return f"#{seq:02}  {who} in {where}: {f.get('text', '')}"
     if dec == "erased":
         # a line whose person asked to be erased: its place stays, who and what are gone
         return f"#{seq:02}  {'(erased)':<14} -> {to:<12} {kind:<10} ERASED at the request of the person it was about (#{line.get('erased_by', '?')})"
@@ -579,6 +585,46 @@ def cmd_retire(brane: str, yes: bool) -> int:
     return 0
 
 
+def cmd_say(brane: str, sender: str, to: str, words: list, as_agent: str) -> int:
+    """A chat line through the membrane. ## PEOPLE says who may talk with whom; no rule ever reads it."""
+    from . import client
+    text = " ".join(words).strip()
+    if not text:
+        print("branex: say what? branex say <brane> <sender> <to> <words...>")
+        return 2
+    code, body = client.say(brane, sender, to, text, as_agent)
+    if code != 200:
+        print(f"not said ({code or 'no connection'}):")
+        problems_out(body)
+        return 1
+    print(show(body, brane))
+    return 0 if body.get("decision") == "accepted" else 1
+
+
+def cmd_chat(brane: str, sender: str, with_: str, since: int) -> int:
+    """The chat a sender may read, conversation by conversation, oldest first."""
+    from . import client
+    code, body = client.chat(brane, sender, with_, since)
+    if code != 200:
+        print(f"could not read ({code or 'no connection'}):")
+        problems_out(body)
+        return 1
+    lines = body.get("chat", [])
+    if not lines:
+        print(f"{sender} has nothing to read in {brane}'s chat" + (f" with {with_}" if with_ else "") + ".")
+        return 0
+    talks = {}
+    for l in lines:
+        talks.setdefault((l.get("party"), l.get("with")), []).append(l)
+    for (party, w), ls in talks.items():
+        print("the room" if party == "room" else f"{party} with {w}")
+        for l in ls:
+            who = f"{l.get('from')} as {l['as']}" if l.get("as") else l.get("from")
+            print(f"  #{l.get('seq', 0):02}  {_when(l.get('ts'))}  {who}: {l.get('text', '')}")
+        print()
+    return 0
+
+
 def _erase_found(f: dict) -> str:
     n = lambda k, one, many: f"{f.get(k, 0)} {one if f.get(k, 0) == 1 else many}"
     return f"{n('lines', 'journal line', 'journal lines')}, {n('rows', 'kept row', 'kept rows')}, {n('memories', 'memory', 'memories')}"
@@ -923,6 +969,11 @@ def main(argv=None) -> int:
     sub.add_parser("deploy", help="bring a Brane alive on BraneX").add_argument("spec")
     sp = sub.add_parser("send", help="post a message through a Brane's membrane")
     sp.add_argument("brane"); sp.add_argument("sender"); sp.add_argument("kind"); sp.add_argument("fields", nargs="*")
+    yp = sub.add_parser("say", help="say something in a Brane's chat: to the room, an agent, a person, or someone's own line")
+    yp.add_argument("brane"); yp.add_argument("sender"); yp.add_argument("to", help="room, an agent, a person as owner, or a sender as customer:ana")
+    yp.add_argument("words", nargs="+"); yp.add_argument("--as", dest="as_agent", default="", help="the agent you hold and speak as")
+    cp = sub.add_parser("chat", help="read the chat a sender may see: their own lines, the agents they hold, the room")
+    cp.add_argument("brane"); cp.add_argument("sender"); cp.add_argument("--with", dest="with_", default=""); cp.add_argument("--since", type=int, default=0)
     jp = sub.add_parser("journal", help="every message, accepted or refused, with the reason")
     jp.add_argument("brane"); jp.add_argument("--since", type=int, default=0)
     mp = sub.add_parser("member-token", help="make an HS256 member token, for testing a Brane with secret: registered")
@@ -983,6 +1034,10 @@ def main(argv=None) -> int:
         return cmd_deploy(a.spec)
     if a.cmd == "send":
         return cmd_send(a.brane, a.sender, a.kind, a.fields)
+    if a.cmd == "say":
+        return cmd_say(a.brane, a.sender, a.to, a.words, a.as_agent)
+    if a.cmd == "chat":
+        return cmd_chat(a.brane, a.sender, a.with_, a.since)
     if a.cmd == "member-token":
         return cmd_member_token(a.spec, a.sub, a.role, a.minutes)
     if a.cmd == "key":

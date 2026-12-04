@@ -17,6 +17,13 @@ owner        may send  Menu, Close
 owner        may recall  customers, menu
 owner        may report  sales-by-item, takings, best-customers
 
+## PEOPLE
+the room is   owner, staff:*
+counter     is held by     owner, staff:*
+baker       is held by     owner, staff:*
+customer:*  may talk with  owner, counter
+supplier    may talk with  baker
+
 ## MESSAGES
 message: Order
 fields: order: int, item: text, qty: int

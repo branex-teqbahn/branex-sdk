@@ -101,6 +101,19 @@ def send(brane: str, sender: str, kind: str, fields: dict) -> tuple[int, dict]:
     return _with_session(brane, sender, {"type": "message", "kind": kind, "fields": fields})
 
 
+def say(brane: str, sender: str, to: str, text: str, as_agent: str = "") -> tuple[int, dict]:
+    """A chat line, through the membrane: to the room, an agent, a person, or a sender's own line."""
+    body = {"type": "say", "to": to, "text": text}
+    if as_agent:
+        body["as"] = as_agent
+    return _with_session(brane, sender, body)
+
+
+def chat(brane: str, sender: str, with_: str = "", since: int = 0) -> tuple[int, dict]:
+    """The chat this sender may read: their own lines, the agents they hold, and the room if they are in it."""
+    return _with_session(brane, sender, {"type": "chat", "with": with_, "since": since})
+
+
 def journal(brane: str, since: int = 0) -> tuple[int, dict]:
     return door({"type": "journal", "brane": brane, "since": since})
 

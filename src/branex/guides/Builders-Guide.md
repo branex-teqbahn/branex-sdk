@@ -454,6 +454,8 @@ With `BRANEX_MEMBER_TOKEN` set, the sender argument is ignored: the token decide
 | `branex retire <brane> --yes` | Stops your Brane and keeps it on BraneX's retired shelf, so your key may deploy another |
 | `branex retired` | Lists the Branes your key has retired, newest first, with how many messages each one's journal holds |
 | `branex restore <brane> [--kept <kept as>]` | Brings a retired Brane back under its name, as it was: journal, memory, tables and constants |
+| `branex say <brane> <sender> <to> <words...> [--as <agent>]` | Says something in a Brane's chat: to `room`, an agent, a person as `owner`, or on someone's own line. See [Chat](#chat) |
+| `branex chat <brane> <sender> [--with <who>]` | Reads the chat a sender may see: their own lines, the agents they hold, and the room if they are in it |
 | `branex erase <brane> <sender> [--mentions <word>] [--yes]` | Erases a person from your Brane when they ask you to: shows what would go first, and `--yes` erases. See [Erasing a person](#erasing-a-person) |
 | `branex constants <brane> [name=value ..]` | Lists your business constants, or changes some, live |
 | `branex insight [--days N]` | Who, where, when and what, across your Branes, with hints. `--page insight.html` writes it as a page |
@@ -525,6 +527,8 @@ Your Brane has one endpoint, `POST /message`. Every call is a message, and its `
 | `retire` | `brane` | `retired`, and where it is kept |
 | `retired` | nothing more | `retired`: each Brane your key has retired, when, and its journal's length |
 | `restore` | `brane`, and `kept` to choose one | `restored`, and where it came from |
+| `say` | `session_id`, `to`, `text`, and `as` | the chat line, journaled as a `Say` |
+| `chat` | `session_id`, and `with`, `since` | `chat`: the lines this sender may read |
 | `erase` | `brane`, `sender`, and `mentions`, `apply` | `branes`: what each copy of the Brane holds of them (`lines`, `rows`, `memories`, the lines only a mention found), and with `apply`, the erasure's own `receipt` line |
 | `insight` | `scope` (`mine`), `days` | `insight`: who, where, when and what across your Branes, and `hints` |
 
@@ -680,6 +684,25 @@ Your spec, journal, agents' state, memory and tables live on BraneX's own hardwa
 The **journal is the system of record**. Every message, and what happened to it, is added in order and never changed, except to erase a person who asks (below). Tables and memory are made from it. `branex export <brane>` writes the whole journal, and your constants, to your machine, whenever you like. Nothing in your Brane trains any model: the decision model and the embedding model answer and keep nothing. And BraneX doesn't hold your users' identities, and never will: they live in your sign-in, and a Brane only ever sees a sender.
 
 BraneX also logs every call to the door, except a page asking for the journal and getting nothing new: your key's name (or, for a member, only the sender family, such as `customer`), the IP address and country it came from, the client, the message type, the Brane, how long it took, and why it was refused. Never your key, a token or a field value. This is what `branex insight` reads, and what BraneX uses to see where Builders get stuck.
+
+### Chat
+
+A Brane's people can talk through its door. `## PEOPLE` says who:
+
+```
+## PEOPLE
+the room is   owner, staff:*
+counter     is held by     owner, staff:*
+baker       is held by     owner, staff:*
+customer:*  may talk with  owner, counter
+supplier    may talk with  baker
+```
+
+- **The room** is the Brane's own: the people it names talk about the day's work. Never members, never strangers.
+- **An agent is held by** the people who speak as it, and read what is said to it. Priya holds the baker: `branex say corner-bakery staff:priya supplier "rye by Friday?" --as baker`.
+- **May talk with** gives each such sender their own private line with an agent or a person. Ana asks the owner: `branex say corner-bakery customer:ana owner "can I collect at 6?"`, and the owner answers on her line: `branex say corner-bakery owner customer:ana "yes, see you at 6"`.
+
+Each line crosses the membrane, and a stranger is refused unread, as for any message. The journal keeps each as a `Say`. A chat line never reaches an agent, and no rule ever reads one: chat sits beside the business, it doesn't run it. `branex chat <brane> <sender>` reads what that sender may see, and nothing else: Ben never reads Ana's line. Erasing Ana takes her chat too, what she said and what was said to her on her own line.
 
 ### Erasing a person
 

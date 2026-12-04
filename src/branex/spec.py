@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 
 RECORD_KEYS = {"MESSAGES": "message", "GRAPHS": "graph", "AGENTS": "agent",
                "NOTES": "note", "RULES": "rule", "REPORTS": "report", "QUESTIONS": "question", "STAGES": "stage", "TENDRIL": "tool"}
-KNOWN = {"FLOW", "POD", "MEMBRANE", "MEMBERS", "MESSAGES", "PARAMS", "CONSTANTS", "GRAPHS", "QUESTIONS", "AGENTS", "RULES", "REPORTS", "NOTES"}
+KNOWN = {"FLOW", "POD", "MEMBRANE", "MEMBERS", "MESSAGES", "PARAMS", "CONSTANTS", "GRAPHS", "QUESTIONS", "AGENTS", "RULES", "REPORTS", "NOTES", "PEOPLE"}
 # Sections of the full spec. Allowed, so a full spec still reads, and left to the engine.
 FULL_ONLY = {"STAGES", "EVAL", "UI", "TENDRIL"}
 # Fields BraneX assigns at deploy time. A Builder's spec does not set them.
@@ -31,6 +31,9 @@ SENDER = re.compile(r"^[a-z][a-z0-9-]*(:\*|:[a-z0-9-]+)?$")
 MEMBRANE_LINE = re.compile(r"^(\S+)\s+may\s+send\s+(.+)$")
 RECALL_LINE = re.compile(r"^(\S+)\s+may\s+recall\s+(.+)$")
 REPORT_LINE = re.compile(r"^(\S+)\s+may\s+report\s+(.+)$")
+ROOM_LINE = re.compile(r"^the\s+room\s+is\s+(.+)$")
+HELD_LINE = re.compile(r"^(\S+)\s+is\s+held\s+by\s+(.+)$")
+TALK_LINE = re.compile(r"^(\S+)\s+may\s+talk\s+with\s+(.+)$")
 READS = ("SELECT", "WITH", "FROM", "VALUES", "TABLE", "DESCRIBE", "SUMMARIZE", "SHOW", "EXPLAIN", "PIVOT", "UNPIVOT")
 
 
@@ -68,6 +71,9 @@ class Spec:
     rules: dict = field(default_factory=dict)
     reports: dict = field(default_factory=dict)
     questions: dict = field(default_factory=dict)     # name -> Record: what the decision model may be asked
+    room: list = field(default_factory=list)          # (line, [who]): ## PEOPLE, the room is ...
+    held: list = field(default_factory=list)          # (line, agent, [who]): <agent> is held by ...
+    talks: list = field(default_factory=list)         # (line, who, [agents or people]): <who> may talk with ...
     other: dict = field(default_factory=dict)         # full-spec sections, kept as text
     line_of: dict = field(default_factory=dict)       # (section, key) -> line
 
@@ -114,6 +120,17 @@ def parse(text: str) -> tuple[Spec, list]:
             problems.append(Problem(n, "text before the first ## section"))
             continue
         if section in FULL_ONLY or section not in KNOWN:
+            continue
+        if section == "PEOPLE":
+            s = line.strip()
+            if m := ROOM_LINE.match(s):
+                spec.room.append((n, split_list(m.group(1))))
+            elif m := HELD_LINE.match(s):
+                spec.held.append((n, m.group(1), split_list(m.group(2))))
+            elif m := TALK_LINE.match(s):
+                spec.talks.append((n, m.group(1), split_list(m.group(2))))
+            else:
+                problems.append(Problem(n, "a PEOPLE line reads: the room is <who>, or <agent> is held by <who>, or <who> may talk with <agent or who>"))
             continue
         if section == "MEMBRANE":
             rp = REPORT_LINE.match(line.strip())
@@ -288,6 +305,25 @@ def check(text: str) -> tuple[Spec, list]:
                 p(Problem(n, f"{sender} may send {kind}, but no agent accepts it"))
             elif len(receivers[kind]) > 1:
                 p(Problem(n, f"{kind} from outside would reach {' and '.join(receivers[kind])}. Exactly one agent may accept it"))
+
+    # PEOPLE: who holds which agent, and who may talk with whom. Chat never decides: no rule reads it
+    held = {}
+    for n, agent, who in spec.held:
+        if agent not in spec.agents:
+            p(Problem(n, f"{agent} is held by someone, but {agent} is not an agent"))
+        held.setdefault(agent, []).extend(who)
+    for n, who in spec.room:
+        for w in who:
+            if not SENDER.match(w):
+                p(Problem(n, f"'{w}' in the room reads name, name:* or name:id in lowercase"))
+    for n, who, withs in spec.talks:
+        if not SENDER.match(who):
+            p(Problem(n, f"sender '{who}' reads name, name:* or name:id in lowercase"))
+        for w in withs:
+            if w in spec.agents and w not in held:
+                p(Problem(n, f"{who} may talk with {w}, but no one holds {w} to answer: add {w} is held by <who>"))
+            elif w not in spec.agents and not SENDER.match(w):
+                p(Problem(n, f"{who} may talk with {w}: an agent, or a person as owner or staff:*"))
 
     for n, sender, reports in spec.report_mandate:
         for r in reports:
