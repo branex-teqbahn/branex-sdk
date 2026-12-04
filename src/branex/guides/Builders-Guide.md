@@ -16,7 +16,7 @@ Every Brane is the Theorem, in two statements:
 
 And one consequence: **a message never grants authority by its content alone.** The membrane checks who may send what. The receiving agent decides what it may do.
 
-You don't write servers, routes, queues, schemas or databases. You write a spec.
+You don't write servers, routes, queues, schemas or databases, and you don't run VMs or containers: no images, no clusters, no pipelines. You write a spec, and deploying it is a message.
 
 ## 2. Five minutes to a living Brane
 

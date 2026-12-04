@@ -42,7 +42,7 @@ branex check anas-bakery/anas-bakery.brane
 branex deploy anas-bakery/anas-bakery.brane
 ```
 
-`check` runs on your machine and says what is inside: agents, messages, memory, and every rule with its tests. `deploy` sends the spec as a message, and BraneX runs every rule's tests again before the Brane comes alive:
+`check` runs on your machine and says what is inside: agents, messages, memory, and every rule with its tests. `deploy` sends the spec as a message: no image to build, no container, no VM. BraneX runs every rule's tests again before the Brane comes alive:
 
 ```
 anas-bakery is alive. Its one door: https://door.branex.cloud/message

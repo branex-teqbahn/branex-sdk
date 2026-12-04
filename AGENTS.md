@@ -24,7 +24,7 @@ The `<…>` parts are yours to fill in: never type the angle brackets themselves
 
 1. Write or change the spec.
 2. Run `branex check` until it says `ok`. Each problem is `line N: reason`, and every rule's tests run here too. Fix that line; don't guess elsewhere.
-3. Deploy. BraneX runs every rule's tests and every report against empty tables. A refused deploy lists each problem.
+3. Deploy. BraneX runs every rule's tests and every report against empty tables. A refused deploy lists each problem. There is nothing to containerise or provision: no Dockerfile, no VM, no cluster, no pipeline. Deploy is a message.
 4. Prove it: send the messages the spec's `acceptance_test` describes, then read the journal. A refusal you expected is a pass.
 5. Change and redeploy. State, memory and tables are kept.
 

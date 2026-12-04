@@ -67,7 +67,7 @@ Under the dome, the Actor is its state space. At its edge, the Message is the bo
 
 ## Close to zero code
 
-You write one spec, plain text, and a few rules with their tests. From that file, the same core gives every Brane the rest: the living Brane behind its door, its page, its simulation, its ontology, its record, its guides, its pause and return. Nothing is generated for you to maintain.
+You write one spec, plain text, and a few rules with their tests. From that file, the same core gives every Brane the rest: the living Brane behind its door, its page, its simulation, its ontology, its record, its guides, its pause and return. Nothing is generated for you to maintain, and nothing runs as a machine of yours: no VMs, no containers, no images to build, no clusters or pipelines to keep up. A Brane lives inside BraneX, and deploying it is a message.
 
 The fourteen starts in the Library are fourteen spec files, and not one line of new engine code. The rule that keeps it that way: **when the same thing is needed in a second Brane, it moves down a level.** Archetype, then SDK, then BraneX: each level down, it is written once and every Brane above it has it. Code doesn't grow with the domains. The core gets better, and every Brane inherits it.
 

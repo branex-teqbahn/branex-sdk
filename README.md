@@ -1,6 +1,6 @@
 <h1 align="center">BraneX</h1>
 
-<p align="center"><b>Platforms, assembled from messages.</b><br>Write one file. It comes alive behind one door.</p>
+<p align="center"><b>Platforms, assembled from messages.</b><br>Write one file. It comes alive behind one door.<br>No VMs, no containers, no DevOps.</p>
 
 <p align="center"><b><i>The Actor is its state space. The Message is the boundary.</i></b></p>
 
@@ -79,7 +79,7 @@ Security isn't added. It follows:
 
 <p align="center"><img src="docs/img/one-file.svg" width="900" alt="A Builder writes one spec file and its rules. One message, deploy, brings it alive. From the same file every Brane gets a living Brane behind one door, its page, its story, its ontology, its record, and its pause and return. Fourteen starts in the Library are fourteen spec files and no new engine code."></p>
 
-You write one plain-text file and a few rules with their tests. You don't write servers, routes, queues, schemas or databases, and nothing is generated for you to maintain. From the same file, the same core gives every Brane its page, its story, its ontology and its record.
+You write one plain-text file and a few rules with their tests. You don't write servers, routes, queues, schemas or databases, and nothing is generated for you to maintain. You don't run anything either: no VMs, no containers, no images to build, no clusters or pipelines to keep up. A Brane lives inside BraneX, and deploying it is a message. From the same file, the same core gives every Brane its page, its story, its ontology and its record.
 
 Code doesn't grow with the domains. When something is needed in a second Brane, it moves down into BraneX, written once, for every Brane, yours included.
 
