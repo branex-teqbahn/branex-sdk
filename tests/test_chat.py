@@ -91,3 +91,40 @@ class TestSayAndChat(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestChatOnThePage(unittest.TestCase):
+    def setUp(self):
+        from branex.spec import parse
+        self.spec, _ = parse(BAKERY)
+
+    def test_the_page_knows_the_people(self):
+        from branex.ui import model
+        people = model(self.spec)["people"]
+        self.assertEqual(people["room"], ["owner", "staff:*"])
+        self.assertEqual(people["held"]["baker"], ["owner", "staff:*"])
+        self.assertIn(["supplier", ["baker"]], people["talks"])
+        self.assertIn("staff:*", model(self.spec)["senders"])
+
+    def test_the_page_has_a_chat_panel(self):
+        from branex.ui import render
+        page = render(self.spec, "https://door.branex.cloud")
+        self.assertIn('id="chatcard"', page)
+        self.assertIn('type: "say"', page)
+
+    def test_story_steps_may_chat(self):
+        import json
+        from branex.guide import check_steps
+        steps = json.loads((Path(__file__).resolve().parent.parent / "src/branex/examples/bakery/dataset.json").read_text())["steps"]
+        self.assertEqual(check_steps(self.spec, steps), [])
+        chats = [s for s in steps if "chat" in s]
+        self.assertEqual(len(chats), 6)
+        self.assertTrue(any(s.get("speak_as") == "baker" for s in chats))
+        self.assertEqual(check_steps(self.spec, [{"as": "owner", "chat": "hello"}]), ['step 1: a chat step says who it is to, with "to"'])
+
+    def test_simulate_says_where_it_was_said(self):
+        from branex.simulate import story
+        s = {"chat": "Rye is short", "to": "room", "got": {"code": 200, "body": {"decision": "accepted", "fields": {"party": "room", "with": "room"}}}}
+        self.assertEqual(story(self.spec, s), "said in the room")
+        s = {"chat": "hi", "to": "owner", "got": {"code": 200, "body": {"decision": "refused", "reason": "refused at the membrane: 'stranger' may not talk with 'owner'"}}}
+        self.assertIn("REFUSED", story(self.spec, s))

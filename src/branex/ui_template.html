@@ -19,6 +19,7 @@ main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;p
 @media (max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:6px 16px 20px}header{padding:16px}}
 .copy{float:right;font-size:12px;padding:2px 10px;margin:-4px 0 0 8px}.card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.card h2{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .memwho{margin:10px 0 2px;font-size:14px}.steer{border-left:3px solid var(--accent);padding-left:10px}td.accent{color:var(--accent);font-weight:600}details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:8px}.codewrap{position:relative}.codewrap .copy{position:absolute;top:6px;right:6px;font-size:12px;padding:2px 10px;border-radius:6px;border:1px solid #c9d6d2;background:#fff;color:#1a7a66;cursor:pointer;opacity:.85}.codewrap .copy:hover{opacity:1}@media (prefers-color-scheme:dark){.codewrap .copy{background:#202421;border-color:#3a443f;color:#5cc3a8}}input.locked{background:transparent;border-color:transparent;cursor:default}#cy{height:400px;border-radius:8px}@media (max-width:600px){#cy{height:320px}}.span{grid-column:1/-1}.stack{display:grid;gap:14px;align-content:start}
+.talk{margin:10px 0;padding:6px 10px;border-left:3px solid var(--accent)}.talk>div{margin:3px 0}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.row>*{flex:1 1 140px}.row button{flex:0 0 auto}.row>.fl{flex:0 0 96px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}input[readonly]{background:var(--bg);color:var(--muted);cursor:default}
 .out{margin-top:6px;font-size:13px;color:var(--muted);min-height:1.2em;overflow-wrap:anywhere}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}
@@ -86,6 +87,13 @@ button:disabled{opacity:.45;cursor:default}
       <div class="out" id="constout"></div><div id="consttable"></div>
     </section>
   </div>
+  <section class="card span" id="chatcard"><h2>Chat: the Brane's people</h2>
+    <div class="hint" id="chathint">What the sender above may read: their own lines, the agents they hold, and the room if they are in it. No rule ever reads chat.</div>
+    <div class="row"><span class="fl">To</span><input id="chatto" list="chattos" placeholder="room, owner, an agent, or a sender" aria-label="To"><datalist id="chattos"></datalist><select id="chatas" aria-label="Speak as"></select></div>
+    <div class="row"><input id="chattext" placeholder="say something" maxlength="2000" aria-label="What to say"><button id="chatsay">Say</button></div>
+    <div class="out" id="chatout"></div>
+    <div id="chatlines"></div>
+  </section>
   <section class="card span"><button class="ghost copy" id="copyjournal" title="Copy the journal as rows, to paste into a spreadsheet or a note">Copy</button><h2>Journal: every message, accepted or refused</h2>
     <div class="hint" id="jhint"></div>
     <div class="jwrap"><table><thead><tr><th>#</th><th>From</th><th>To</th><th>Kind</th><th>Decision</th><th>Fields or reason</th></tr></thead><tbody id="journal"></tbody></table></div>
@@ -465,6 +473,7 @@ async function poll() {
       else if (l.decision === "accepted" && (l.kind === "Recall" || l.kind === "Report")) later(() => flash(cy.$id("brane"), "flash"));
       else if (l.decision === "refused") later(() => flash(from && from.id().startsWith("a:") ? from : (from || cy.$id("brane")), "refusedflash"));
     }
+    if (first || lines.some(l => l.kind === "Say")) loadChat();
     first = false;
     refreshCounter();
   } catch (e) { pollWait = 5000; /* BraneX unreachable: try again */ }
@@ -497,6 +506,7 @@ else if (SPEC.members) {
 } else $("playsay").textContent = STORY.about || `${STORY.steps.length} steps, from dataset.json`;
 function stepBody(s) {
   if (s.send) return { type: "message", kind: s.send, fields: s.fields || {} };
+  if (s.chat) return { type: "say", to: s.to, text: s.chat, ...(s.speak_as ? { as: s.speak_as } : {}) };
   if (s.report) return { type: "report", report: s.report, cap: 100 };
   return { type: "recall", graph: s.recall, question: s.question || "", k: s.k || 3 };
 }
@@ -524,7 +534,7 @@ async function play() {
     if (paused) { playing = false; $("play").disabled = false; $("play").textContent = "Resume"; return; }
     const s = STORY.steps[at];
     $("playn").textContent = `${at + 1}/${STORY.steps.length}`;
-    $("playsay").innerHTML = `<b>${esc(s.as)}</b> · ${esc(s.say || s.send || s.report || s.recall)}`;
+    $("playsay").innerHTML = `<b>${esc(s.as)}</b> · ${esc(s.say || s.send || s.chat || s.report || s.recall)}`;
     try {
       const r = await asWho(s.as, stepBody(s));
       // the membrane or a rule refusing is part of the story; the door refusing the call itself is not: stop, and say why
@@ -548,6 +558,58 @@ async function play() {
   $("playsay").innerHTML = `Played ${STORY.steps.length} steps: ${lines.length} lines in the journal, ${refused} refused and ${held} held, each with its reason below${tally.other ? `; ${tally.other} not answered` : ""}. Played again, a number the story already used is refused: it belongs to whoever used it first.`;
 }
 $("play").onclick = () => { if (!playing) play(); };
+
+// ---- chat: the Brane's people, through the same door. No rule ever reads it ----
+const PEOPLE = SPEC.people || { room: [], held: {}, talks: [] };
+const hasPeople = PEOPLE.room.length > 0 || PEOPLE.talks.length > 0;
+if (!hasPeople) $("chatcard").style.display = "none";
+const fits = (pat, who) => pat.endsWith(":*") ? who.startsWith(pat.slice(0, -1)) : pat === who;
+const chatParties = new Set();
+function chatChoices() {
+  const me = $("sender").value.trim(), was = $("chatas").value;
+  const held = Object.entries(PEOPLE.held).filter(([, ws]) => ws.some(w => fits(w, me))).map(([a]) => a);
+  $("chatas").innerHTML = `<option value="">as ${esc(me || "the sender")}</option>` + held.map(a => `<option value="${esc(a)}">as ${esc(a)}</option>`).join("");
+  if (held.includes(was)) $("chatas").value = was;
+  const tos = new Set();
+  if (PEOPLE.room.some(w => fits(w, me))) tos.add("room");
+  for (const [who, withs] of PEOPLE.talks) if (fits(who, me)) withs.forEach(w => tos.add(w));
+  chatParties.forEach(p => tos.add(p));
+  $("chattos").innerHTML = [...tos].map(t => `<option value="${esc(t)}">`).join("");
+}
+async function loadChat() {
+  const me = $("sender").value.trim();
+  if (!hasPeople || !me || me.includes("*") || (!KEY && !$("mtoken").value.trim())) { chatChoices(); return; }
+  try {
+    const r = await asSender({ type: "chat", since: 0 });
+    if (r.ok === false) { $("chatlines").innerHTML = `<div class="hint">${esc(reason(r))}</div>`; return; }
+    const talks = new Map();
+    for (const l of r.chat || []) {
+      const k = l.party + "\u0000" + l.with;
+      if (!talks.has(k)) talks.set(k, []);
+      talks.get(k).push(l);
+      if (l.party !== "room") chatParties.add(l.party);
+    }
+    $("chatlines").innerHTML = [...talks.entries()].reverse().map(([k, ls]) => {
+      const [p, w] = k.split("\u0000");
+      return `<div class="talk"><b>${p === "room" ? "the room" : esc(p) + " with " + esc(w)}</b>` +
+        ls.map(l => `<div><span class="mono">#${l.seq}</span> <b>${esc(l.from)}${l.as ? " as " + esc(l.as) : ""}</b>: ${esc(l.text)}</div>`).join("") + `</div>`;
+    }).join("") || `<div class="hint">${esc(r.sender || me)} has nothing to read in the chat yet.</div>`;
+  } catch (e) { /* BraneX unreachable: the journal's poll says so */ }
+  chatChoices();
+}
+$("chatsay").onclick = async () => {
+  const to = $("chatto").value.trim(), text = $("chattext").value.trim();
+  if (!to || !text) { $("chatout").textContent = "Say who it is to, and what."; return; }
+  const body = { type: "say", to, text };
+  if ($("chatas").value) body.as = $("chatas").value;
+  const r = await asSender(body);
+  $("chatout").innerHTML = r.decision === "accepted" ? "Said." : `<span style="color:var(--refused)">${esc(reason(r))}</span>`;
+  if (r.decision === "accepted") $("chattext").value = "";
+  loadChat();
+};
+$("chattext").onkeydown = e => { if (e.key === "Enter") $("chatsay").click(); };
+$("sender").addEventListener("change", loadChat);
+chatChoices();
 $("pause").onclick = () => { if (playing) { paused = true; $("pause").hidden = true; } };
 poll();
 

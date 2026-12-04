@@ -702,7 +702,7 @@ supplier    may talk with  baker
 - **An agent is held by** the people who speak as it, and read what is said to it. Priya holds the baker: `branex say corner-bakery staff:priya supplier "rye by Friday?" --as baker`.
 - **May talk with** gives each such sender their own private line with an agent or a person. Ana asks the owner: `branex say corner-bakery customer:ana owner "can I collect at 6?"`, and the owner answers on her line: `branex say corner-bakery owner customer:ana "yes, see you at 6"`.
 
-Each line crosses the membrane, and a stranger is refused unread, as for any message. The journal keeps each as a `Say`. A chat line never reaches an agent, and no rule ever reads one: chat sits beside the business, it doesn't run it. `branex chat <brane> <sender>` reads what that sender may see, and nothing else: Ben never reads Ana's line. Erasing Ana takes her chat too, what she said and what was said to her on her own line.
+Each line crosses the membrane, and a stranger is refused unread, as for any message. The journal keeps each as a `Say`. A chat line never reaches an agent, and no rule ever reads one: chat sits beside the business, it doesn't run it. `branex chat <brane> <sender>` reads what that sender may see, and nothing else: Ben never reads Ana's line. On the Brane's page, the **Chat** panel does the same for whoever is in the Send as box, with the agents they hold to speak as. A story's step can chat too: `{"say": "...", "as": "staff:priya", "chat": "Friday works", "to": "supplier", "speak_as": "baker"}`. The bakery's story has six. Erasing Ana takes her chat too, what she said and what was said to her on her own line.
 
 ### Erasing a person
 

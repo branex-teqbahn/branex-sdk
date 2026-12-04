@@ -38,6 +38,9 @@ def story(spec: Spec, s: dict) -> str:
         return f"{len(mems)} memor{'y' if len(mems) == 1 else 'ies'}; nearest from {who} ({mems[0].get('score', 0):.2f})"
     if body.get("decision") == "refused":
         return "REFUSED at the membrane: " + body.get("reason", "")
+    if "chat" in s:
+        f = body.get("fields") or {}
+        return "said in the room" if f.get("party") == "room" else f"said on {f.get('party')}'s line with {f.get('with')}"
     parts = []
     for l in s.get("then", []):
         dec, f = l.get("decision"), l.get("fields") or {}
@@ -118,7 +121,9 @@ def make(spec_path: Path, spec: Spec, dataset: str) -> int:
     run_live(spec, steps)
     width = len(str(len(steps)))
     for i, s in enumerate(steps, 1):
-        what = s.get("send") or ("report " + s["report"] if "report" in s else "recall " + s.get("recall", ""))
+        what = s.get("send") or ("report " + s["report"] if "report" in s else
+                                 "say to " + s["to"] + (f" as {s['speak_as']}" if s.get("speak_as") else "") if "chat" in s else
+                                 "recall " + s.get("recall", ""))
         print(f"  {i:>{width}}  {s['as'][:16]:16} {what[:30]:30} {story(spec, s)}"[:230])
     code, body = client.journal(spec.brane_id, 0)
     if code == 200:

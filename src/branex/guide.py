@@ -53,8 +53,12 @@ def check_steps(spec: Spec, steps: list) -> list:
             problems.append(f"step {i}: the spec has no report {s['report']}")
         elif "recall" in s and s["recall"] not in spec.graphs:
             problems.append(f"step {i}: the spec has no graph {s['recall']}")
-        elif not any(k in s for k in ("send", "report", "recall")):
-            problems.append(f"step {i}: a step sends, reports or recalls")
+        elif "chat" in s and not s.get("to"):
+            problems.append(f"step {i}: a chat step says who it is to, with \"to\"")
+        elif "chat" in s and not (spec.room or spec.talks):
+            problems.append(f"step {i}: the spec has no ## PEOPLE to chat with")
+        elif not any(k in s for k in ("send", "report", "recall", "chat")):
+            problems.append(f"step {i}: a step sends, reports, recalls or chats")
     return problems
 
 
@@ -132,6 +136,9 @@ def run_live(spec: Spec, steps: list) -> None:
                     s["then"] = follow(b, body)
             elif "report" in s:
                 code, body = client.report(b, s["as"], s["report"], 20)
+                s["got"] = {"code": code, "body": body}
+            elif "chat" in s:
+                code, body = client.say(b, s["as"], s["to"], s["chat"], s.get("speak_as", ""))
                 s["got"] = {"code": code, "body": body}
             else:
                 code, body = client.recall(b, s["as"], s["recall"], s.get("question", ""), s.get("k", 3))

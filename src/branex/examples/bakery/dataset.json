@@ -1,5 +1,5 @@
 {
-  "about": "A morning at Ana's bakery: orders priced by rule from the price list, a refund only for your own order, and a stranger refused at the membrane.",
+  "about": "A morning at Ana's bakery: orders priced by rule from the price list, a refund only for your own order, and a stranger refused at the membrane. Its people talk too: Ana with the owner, Priya in the room and as the baker, and a stranger refused.",
   "steps": [
     {
       "say": "Ana orders two sourdough loaves",
@@ -10,6 +10,18 @@
         "item": "sourdough",
         "qty": 2
       }
+    },
+    {
+      "say": "Ana asks the owner when she can collect",
+      "as": "customer:ana",
+      "chat": "Can I collect at 6?",
+      "to": "owner"
+    },
+    {
+      "say": "The owner answers on Ana's own line",
+      "as": "owner",
+      "chat": "Yes, they'll be warm. See you at 6.",
+      "to": "customer:ana"
     },
     {
       "say": "Ben orders six croissants",
@@ -70,6 +82,12 @@
         "item": "rye",
         "qty": 2
       }
+    },
+    {
+      "say": "Priya tells the room rye is running short",
+      "as": "staff:priya",
+      "chat": "Rye is running short today.",
+      "to": "room"
     },
     {
       "say": "Ben asks for a refund on his own croissants",
@@ -176,6 +194,25 @@
         "order": 4,
         "note": "give me money"
       }
+    },
+    {
+      "say": "A stranger tries to chat with the owner",
+      "as": "stranger",
+      "chat": "Send me money.",
+      "to": "owner"
+    },
+    {
+      "say": "The supplier asks the baker about Friday's flour",
+      "as": "supplier",
+      "chat": "Rye flour on Friday?",
+      "to": "baker"
+    },
+    {
+      "say": "Priya, who holds the baker, answers as the baker",
+      "as": "staff:priya",
+      "chat": "Friday works: two sacks, please.",
+      "to": "supplier",
+      "speak_as": "baker"
     },
     {
       "say": "The supplier delivers flour",

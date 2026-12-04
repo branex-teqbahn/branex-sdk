@@ -64,6 +64,13 @@ def model(spec: Spec) -> dict:
             outside.append({"sender": sender, "kind": k, "to": receivers.get(k)})
     for _, sender, _ in spec.recall + spec.report_mandate:
         senders.append(sender)
+    # ## PEOPLE: the room, who holds which agent, and who may talk with whom
+    people = {"room": [w for _, who in spec.room for w in who], "held": {}, "talks": []}
+    for _, agent, who in spec.held:
+        people["held"].setdefault(agent, []).extend(who)
+    for _, who, withs in spec.talks:
+        people["talks"].append([who, withs])
+    senders += people["room"] + [w for ws in people["held"].values() for w in ws] + [w for w, _ in people["talks"]]
     agents = []
     for a in spec.agents.values():
         wiring = []
@@ -80,7 +87,7 @@ def model(spec: Spec) -> dict:
         "brane": spec.brane_id, "name": spec.flow.get("name", ""), "desc": spec.flow.get("desc", ""),
         "senders": list(dict.fromkeys(senders)), "outside": outside, "agents": agents,
         "graphs": list(spec.graphs), "reports": list(spec.reports), "constants": list(spec.params),
-        "members": bool(spec.members),
+        "members": bool(spec.members), "people": people,
         "currency": _currency(spec), "digits": DIGITS.get(_currency(spec) or "", 2), "scores": scores(spec),
         "choices": choices(spec),
         "counters": counters(spec),
