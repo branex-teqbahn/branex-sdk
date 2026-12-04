@@ -124,6 +124,8 @@ Every Builder gets the same room: three Branes per key (retire one, restore it l
 
 What BraneX keeps, why, and what you and your users can ask of us, erasure included: the [privacy notice](PRIVACY.md).
 
+What no Brane may be built for, and what every Brane that decides about people owes them: [acceptable use](ACCEPTABLE-USE.md).
+
 ## Go deeper
 
 | | |
