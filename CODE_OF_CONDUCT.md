@@ -21,7 +21,7 @@ Everything you'd like us to know comes as an issue. An issue is a message: it cr
 - **A question or an idea.** Open an issue and ask. If something should change, describe it; the Wright who owns it will make the change if it belongs in BraneX.
 - **A security problem.** Not in an issue: see [SECURITY.md](SECURITY.md).
 
-Never put a Builder's key, a member token or anyone's personal data in an issue. A key's fingerprint is safe to share; the key itself never is.
+Never put a Builder's key, a member token or anyone's personal data in an issue. A key's fingerprint can't become the key, and BraneX takes it out of your early-access issue once your key is added; the key itself never goes in an issue.
 
 ## What we ask of everyone
 

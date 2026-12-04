@@ -118,7 +118,7 @@ BraneX runs on servers with no GPU, on processors nine and fourteen years old. O
 
 1. `branex key new --name <you>` prints one line: your name and your key's fingerprint. The key never leaves your machine except to BraneX's door, over HTTPS.
 2. [Open an early-access issue](../../issues/new?template=early-access.md) with that line.
-3. Within a minute your key is added, named after your GitHub account, and the issue says so and closes. Then `branex deploy`.
+3. Within a minute your key is added, named after your GitHub account, its line is taken out of the issue, and the issue says so and closes. Then `branex deploy`.
 
 Every Builder gets the same room: three Branes per key (retire one, restore it later), 120 calls a minute, and per Brane 300 memories, 2,000 kept rows and 60 decision-model asks an hour. Every limit says so in the journal when you reach it.
 

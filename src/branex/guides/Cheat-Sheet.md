@@ -28,11 +28,11 @@ To ask for early access, open an issue with only this line in it:
   ana 0ea9ea229349659199a299deeae6ab01ab2282b61ed0f2838b494aa9a3372825
 ```
 
-The line is your key's fingerprint, a one-way hash. It can check your key, never become it, so it is safe to share. The key itself stays in `~/.branex/key` and goes only to BraneX's door, over HTTPS.
+The line is your key's fingerprint, a one-way hash. It can check your key, never become it, and it stays in your issue only until your key is added: then BraneX takes it out. The key itself stays in `~/.branex/key` and goes only to BraneX's door, over HTTPS.
 
 ## 3. Early access
 
-Open an [early-access issue](https://github.com/branex-teqbahn/branex-sdk/issues/new?template=early-access.md) and paste that one line. You need a GitHub account. Within a minute your key is added, named after your GitHub account, and the issue says so and closes.
+Open an [early-access issue](https://github.com/branex-teqbahn/branex-sdk/issues/new?template=early-access.md) and paste that one line. You need a GitHub account. Within a minute your key is added, named after your GitHub account, its line is taken out of the issue, and the issue says so and closes.
 
 ## 4. Your first Brane
 
