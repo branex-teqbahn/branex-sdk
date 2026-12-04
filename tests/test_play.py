@@ -46,7 +46,7 @@ class TestPlay(unittest.TestCase):
         said = out.getvalue()
         self.assertIn("Press Play its story", said)
         self.assertIn("Key box", said)                      # the step people miss, said plainly
-        self.assertIn("my-desk/my-desk.html", said)
+        self.assertIn(os.path.join("my-desk", "my-desk.html"), said)   # as the Builder's own system writes a path
         self.assertIn('id="play"', page)
         self.assertIn('id="keyhint"', page)                 # a start-here line until a key is in
         self.assertIn("/^bxk_[0-9a-f]{64}$/", page)          # a fingerprint pasted as a key is never sent
